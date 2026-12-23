@@ -1,4 +1,5 @@
 import { P, RACINE, DEPART, FAMILLES, LIGNEES, ROGER } from "./donnees.js";
+import { ANECDOTES, DEGRES } from "./anecdotes.js";
 
 const $ = (s) => document.querySelector(s);
 const main = $("#contenu");
@@ -168,6 +169,8 @@ function toutVoir() {
   appliquerVue();
 }
 
+const anecdote = ([, degre, texte, source]) => `<p>${esc(texte)}</p><p class="preuve"><b class="${degre}">${DEGRES[degre]}</b>${source ? ` <a href="${esc(source[1])}" target="_blank" rel="noopener noreferrer">${esc(source[0])}</a>` : ""}</p>`;
+
 // ---------- Vue : fiche ----------
 function vueFiche(id) {
   const p = P[id], g = profondeur[id], m = maillon(id), e = enfant[id];
@@ -189,6 +192,7 @@ function vueFiche(id) {
     ${avis ? `<p class="avis">${avis}</p>` : ""}
     ${p.n ? "" : `<p>On ne connaît pas encore cette personne.</p>`}
     <dl class="dates">${dates.filter((d) => d[1]).map(([t, v]) => `<div><dt>${t}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+    ${ANECDOTES.some((a) => a[0] === id) ? `<h2>Anecdotes</h2><ul class="anecdotes">${ANECDOTES.filter((a) => a[0] === id).map((a) => `<li>${anecdote(a)}</li>`).join("")}</ul><h2>Sa vie</h2>` : ""}
     ${p.f ? `<ul class="faits">${p.f.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
     <a class="bouton plein" href="#/arbre/${id}">Voir dans l'arbre</a>
     ${p.par ? `<h2>Ses parents</h2><div class="famille">${p.par.map((x, i) => lienPersonne(x, [i ? "Mère" : "Père", x && annees(x)].filter(Boolean).join(" · "))).join("")}</div>` : ""}
@@ -212,7 +216,7 @@ function lister() {
   const ids = connus.filter((id) => {
     const p = P[id];
     if (filtre && p.c !== filtre) return false;
-    const foin = sansAccent([p.n, p.b, p.m, p.d, p.j, p.y?.join(" "), ...(p.t || []), ...(p.f || [])].join(" "));
+    const foin = sansAccent([p.n, p.b, p.m, p.d, p.j, p.y?.join(" "), ...(p.t || []), ...(p.f || []), ...ANECDOTES.filter((a) => a[0] === id).map((a) => a[2])].join(" "));
     return mots.every((m) => foin.includes(m));
   }).sort((a, b) => profondeur[a] - profondeur[b]);
   // Ceux dont le nom correspond passent avant ceux dont seule la fiche correspond.
@@ -220,6 +224,14 @@ function lister() {
   ids.sort((a, b) => parNom(a) - parNom(b));
   $("#compte").textContent = ids.length ? `${ids.length} personne${ids.length > 1 ? "s" : ""}` : "Personne ne correspond. Essayez un autre mot.";
   $(".liste").innerHTML = ids.map((id) => lienPersonne(id, [annees(id), lienDe(id)].filter(Boolean).join(" · "))).join("");
+}
+
+// ---------- Vue : anecdotes ----------
+function vueAnecdotes() {
+  const ids = [...new Set(ANECDOTES.map((a) => a[0]))];
+  main.innerHTML = `<div class="cadre"><h1>Anecdotes</h1>
+    <p class="pale">${ANECDOTES.length} histoires sur ${ids.length} personnes. « ${DEGRES.contexte} » veut dire que l'événement est réel, mais que la source ne nomme pas la personne.</p>
+    ${ids.map((id) => `<section class="qui">${lienPersonne(id, [annees(id), lienDe(id)].filter(Boolean).join(" · "))}<ul class="anecdotes">${ANECDOTES.filter((a) => a[0] === id).map((a) => `<li>${anecdote(a)}</li>`).join("")}</ul></section>`).join("")}</div>`;
 }
 
 // ---------- Vues : lignées et Roger ----------
@@ -243,11 +255,12 @@ function router() {
   let titre = "";
   if (page === "p" && connu) { vueFiche(id); titre = nom(id); }
   else if (page === "personnes") { vuePersonnes(); titre = "Personnes"; }
+  else if (page === "anecdotes") { vueAnecdotes(); titre = "Anecdotes"; }
   else if (page === "lignees") { vueLignees(); titre = "Lignées"; }
   else if (page === "roger") { vueRoger(); titre = "D'où venait Roger?"; }
   else { if (connu && id !== centre) { centre = id; if (mode !== "complet") vue = null; } vueArbre(); }
   document.title = (titre ? titre + " · " : "") + "L'arbre des Quessy";
-  const actif = page === "p" ? "" : ["personnes", "lignees", "roger"].includes(page) ? page : "arbre";
+  const actif = page === "p" ? "" : ["personnes", "anecdotes", "lignees", "roger"].includes(page) ? page : "arbre";
   document.querySelectorAll("[data-onglet]").forEach((a) => a.dataset.onglet === actif ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   scrollTo(0, 0);
   if (!premiere) main.focus({ preventScroll: true });

@@ -257,7 +257,7 @@ export const P = {
     "Veuf de Marie-Louise Rousseau, il se remarie avec Mathilde Périgny.",
     "Après sa mort, Mathilde se remarie à son tour avec Joseph Dessureau, en 1877."],
     s: no("Bonenfant_Jean-Baptiste&pid=981384") },
-  alexisb: { c: "s", n: "Alexis Bonenfant", y: [1768, 1850], par: ["ajbon", null], m: "19 janvier 1795, Sainte-Geneviève-de-Batiscan", d: "27 novembre 1850, Saint-Stanislas", f: [
+  alexisb: { c: "s", n: "Alexis Bonenfant", y: [1768, 1850], par: ["ajbon", "jcossette"], m: "19 janvier 1795, Sainte-Geneviève-de-Batiscan", d: "27 novembre 1850, Saint-Stanislas", f: [
     "Il épouse Catherine Veillette, probablement fille d'une Catherine Ayotte. Les Ayotte reviennent souvent dans cet arbre!",
     "Trois de ses enfants sont morts en bas âge, chose courante à l'époque."],
     s: no("Bonenfant_Alexis&pid=555057") },
@@ -289,10 +289,10 @@ export const P = {
     "Il épouse Charlotte Bouchard, une veuve de quinze ans son aînée!",
     "Le prénom Achille revient trois générations plus tard avec Achille Jean, son arrière-petit-fils."],
     s: no("Perron_Achille&pid=763915") },
-  etiennep: { c: "j", n: "Étienne Perron", y: [1775, 1840], par: ["jbperron", null], b: "20 avril 1775, Les Éboulements", m: "2 novembre 1796, Les Éboulements", d: "24 mai 1840, Les Éboulements", f: [
+  etiennep: { c: "j", n: "Étienne Perron", y: [1775, 1840], par: ["jbperron", "mjbouchard"], b: "20 avril 1775, Les Éboulements", m: "2 novembre 1796, Les Éboulements", d: "24 mai 1840, Les Éboulements", f: [
     "Il épouse Hélène Pilote. Les Perron et les Pilote se marient entre eux bien avant Achille et Pamela!"],
     s: no("Perron_Etienne&pid=362934") },
-  jbperron: { c: "j", n: "Jean-Baptiste Perron", y: [1737, 1825], par: ["pierrep", null], b: "26 janvier 1737, Baie-Saint-Paul", m: "1er mai 1759, Isle-aux-Coudres", d: "13 mars 1825, Les Éboulements", f: [
+  jbperron: { c: "j", n: "Jean-Baptiste Perron", y: [1737, 1825], par: ["pierrep", "fbouchard"], b: "26 janvier 1737, Baie-Saint-Paul", m: "1er mai 1759, Isle-aux-Coudres", d: "13 mars 1825, Les Éboulements", f: [
     "Il se marie à l'Isle-aux-Coudres en mai 1759, quelques semaines avant l'arrivée de la flotte britannique qui allait assiéger Québec.",
     "Il vit jusqu'à 88 ans."],
     s: no("Perron_Jean-Baptiste&pid=68619") },
@@ -321,7 +321,7 @@ export const P = {
   fbpilote: { c: "p", n: "François-Bernard Pilote", y: [1750, 1826], par: ["charlesp", "utremblay"], b: "19 mai 1750, Les Éboulements", m: "26 novembre 1787, Les Éboulements", d: "20 avril 1826, Les Éboulements", f: [
     "Sa femme, Julie Tremblay, meurt moins d'un mois avant lui, en mars 1826."],
     s: no("Pilote_Francois-Bernard&pid=362804") },
-  charlesp: { c: "p", n: "Charles Pilote", par: ["jeanp", null], b: "4 juillet 1703, Saint-Nicolas (Lévis)", m: "22 octobre 1730, Québec", f: [
+  charlesp: { c: "p", n: "Charles Pilote", par: ["jeanp", "mfgaudry"], b: "4 juillet 1703, Saint-Nicolas (Lévis)", m: "22 octobre 1730, Québec", f: [
     "Il épouse Ursule Tremblay de Baie-Saint-Paul et s'installe dans Charlevoix, où la famille restera près de deux siècles."],
     s: no("Pilote_Charles&pid=32274") },
   jeanp: { c: "p", n: "Jean Pilote", y: [1657, 1738], par: ["leonardp", "dgauthier"], b: "16 septembre 1657, La Rochelle (France)", m: "27 juin 1678, Québec", d: "15 mai 1738, Québec", f: [
@@ -363,6 +363,17 @@ for (const [id, n, mari, extra] of [
     `Son nom vient de la fiche de son mari, ${h.n}. Ses propres dates restent à trouver.`] };
 }
 
+// Mères absentes de Nos Origines, trouvées dans d'autres arbres en ligne.
+const GP = "https://greenerpasture.com/Ancestors/Details/";
+Object.assign(P, {
+  fbouchard: { c: "j", n: "Félicité Bouchard", m: P.pierrep.m, d: "16 décembre 1757, Baie-Saint-Paul", s: [["Greener Pasture (fiche de Pierre Perron)", GP + "15069"]], f: ["Avec Pierre Perron, elle a eu au moins huit enfants entre 1729 et 1748."] },
+  mjbouchard: { c: "j", n: "Marie-Josephe Bouchard", m: P.jbperron.m, s: [["Greener Pasture (fiche d'Hélène Pilote)", GP + "249291"]], f: ["Son nom vient de la fiche de sa belle-fille, Hélène Pilote. Ses propres dates restent à trouver."] },
+  jcossette: { c: "s", n: "Josephte Cossette", m: P.ajbon.m, s: [["Greener Pasture (fiche d'André Bonenfant)", GP + "72591"]], f: ["Son nom vient de la fiche de son beau-père, André Bonenfant. Ses propres dates restent à trouver."] },
+  mfgaudry: { c: "p", n: "Marie-Françoise Gaudry", m: P.jeanp.m, s: [["McCurdy Family Lineage (fiche de Jean Pilote)", "https://mccurdyfamilylineage.com/ancestry/p11286.htm"]], f: ["Avec Jean Pilote, elle a eu au moins quatorze enfants, dont plusieurs sont morts jeunes."] },
+});
+Object.assign(P.hpilote, { y: [1780, 1850], b: "7 juillet 1780, Les Éboulements", d: "10 février 1850, Les Éboulements",
+  s: [...P.hpilote.s, ["Greener Pasture", GP + "249291"]], f: ["Fille de Jean-François Pilote et de Marie-Philotée Tremblay."] });
+
 export const LIGNEES = [
   { c: "q", n: "Quessy", o: "D'Irlande, puis d'Acadie", ids: ["roger", "jean2", "jean3", "josephq", "joachim", "lubin", "gedeon", "po", "walter", "benoit", "robert", "nathalie", "marc"] },
   { c: "j", n: "Perron dit Suire", o: "De La Rochelle, en France", ids: ["danielp", "antoinep", "pierrep", "jbperron", "etiennep", "achillep", "casimir", "mvperron"] },
@@ -378,6 +389,7 @@ export const ROGER = {
   points: [
     ["Solide", "Il était irlandais", "En 1685, à Beaubassin, son témoignage est inscrit au nom de « Roger Kessy, de nationalité irlandaise », âgé d'environ 35 ans. C'est le seul document qui le dit."],
     ["Solide", "Il était à Port-Royal en 1671", "Le recensement de 1671 nomme « Roger Kriessy », laboureur, 25 ans, avec sa femme Marie Poirier (22 ans), leur fille Marie (2 ans), 3 bêtes à cornes et 2 moutons. En 1686, il est rendu à Beaubassin."],
+    ["Solide", "Il a témoigné dans un procès pour sorcellerie", "En 1684, à Beaubassin, des vaches des Kessy tombent malades après que Mme Kessy a refusé la main de sa fille à Jean Campagna. Celui-ci est accusé de sorcellerie, et la famille fait des dépositions. C'est probablement ce témoignage qui dit Roger irlandais."],
     ["Probable", "Il est venu par la Nouvelle-Angleterre, pas par la France", "Port-Royal était sous domination anglaise de 1654 à 1670 et commerçait surtout avec Boston. Il apparaît à cette période, et aucun navire ni contrat français ne le nomme. L'historien Bona Arsenault en fait un jeune réfugié irlandais arrivé vers 1665."],
     ["Plausible", "Il est arrivé comme serviteur engagé ou forcé", "Entre 1652 et 1659, le régime de Cromwell a envoyé des dizaines de milliers d'Irlandais aux colonies, dont beaucoup d'enfants. Le Goodfellow a amené de jeunes Irlandais à Boston en 1654, pour des termes de 9 à 11 ans. Un garçon né vers 1646 aurait pu finir un tel terme, puis monter en Acadie. Les dates concordent, mais aucun document ne le relie à un navire."],
     ["Supposition", "Kessy était d'abord Casey ou Cassidy", "Les greffiers ont écrit Kessy, Kuessy, Kriessy, Karsy et Quessy. Casey (Ó Cathasaigh) est le plus proche à l'oreille, et des descendants américains ont repris Casey. On propose aussi Cassidy. Rien ne tranche, et on ne peut nommer aucun comté d'Irlande."],
@@ -385,6 +397,7 @@ export const ROGER = {
   ],
   s: [
     ["WeRelate : recensements, témoignage de 1685, avis d'Arsenault et de White", "https://www.werelate.org/wiki/Person:Roger_Caissie_(1)"],
+    ["Jean Campagna le sorcier (Musée des Acadiens des Pubnicos)", "https://www.museeacadien.ca/post/74-jean-campagna-the-sorcerer"],
     ["L'Acadie de 1654 à 1670", "https://freepages.rootsweb.com/~acadiancajun/genealogy/acadia2.htm"],
     ["Les serviteurs irlandais du Goodfellow", "https://historicipswich.net/2022/12/23/samuel-symonds-servants"],
     ["Serviteurs engagés irlandais (Wikipédia)", "https://www.wikipedia.org/wiki/Irish_indentured_servants"],
