@@ -11,6 +11,10 @@ export const DEGRES = {
 };
 
 const S = {
+  isaie: ["Nos Origines, Isaïe Beaumier", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Beaumier_Isaie&pid=1669619"],
+  masse: ["Nos Origines, Jacques Massé", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Masse_Jacques&pid=21794"],
+  naufrages: ["L'Encyclopédie canadienne, catastrophes maritimes", "https://www.thecanadianencyclopedia.ca/article/marine-disasters/"],
+  chamois: ["Dossier sur François Frigon et Marie-Claude Chamois", "https://dubuc-landry.ca/autres/Frigon-Francois-Marie-Claude-Chamois.pdf"],
   musee: ["Musée des Acadiens des Pubnicos", "https://www.museeacadien.ca/post/74-jean-campagna-the-sorcerer"],
   proces6: ["Beaubassin 1684, d'après les dépositions du procès", "https://ancestory.substack.com/p/beaubassin-1684-part-6-curses-and"],
   proces7: ["Beaubassin 1684, d'après la transcription du procès par Gagnon et Pépin (2008)", "https://ancestory.substack.com/p/beaubassin-1684-part-7-hes-a-witch"],
@@ -88,4 +92,11 @@ export const ANECDOTES = [
   ["cveillette", "doc", "Tous les Veillette d'Amérique descendent d'un seul homme : Jean Veillet, un soldat né à Niort et arrivé à Québec en 1687.", S.veillet],
   ["veillette", "doc", "Comme tous les Veillette d'Amérique, elle descend de Jean Veillet, un soldat né à Niort et arrivé à Québec en 1687.", S.veillet],
   ["jeannedarc", "contexte", "Deux ans après son mariage, le peintre Ozias Leduc commence à décorer l'église de Shawinigan-Sud. Il y travaille de 1942 à 1955.", S.shawsud],
+  ["isaie", "doc", "Timonier sur le vapeur Montréal, il meurt à 31 ans dans l'incendie du navire, le 26 juin 1857. Le drame fait 253 victimes.", S.isaie],
+  ["isaie", "contexte", "Le Montréal avait déjà pris feu au moins trois fois avant ce jour-là, et l'équipage a tardé à réagir.", S.naufrages],
+  ["henri", "deduit", "Il n'a que sept mois quand son père, Isaïe, meurt dans l'incendie du vapeur Montréal."],
+  ["mcguillet", "doc", "Elle a 13 ans à son mariage avec Jacques Massé, en 1669. Il en a environ 28.", S.masse],
+  ["chamois", "doc", "Repartie à Paris réclamer l'héritage de son père, elle se bute à sa propre mère, qui la traite d'usurpatrice. Elle gagne son procès en 1693.", S.chamois],
+  ["ffrigon", "doc", "Voyageur de la traite des fourrures, il est engagé pour Détroit en 1701, 1704, 1705 et 1707.", S.chamois],
+  ["achillej", "deduit", "Sa femme et lui étaient aussi parents d'une autre façon : son arrière-grand-mère Charlotte Bouchard et celle de Pamela, Modeste Bouchard, étaient sœurs."],
 ];

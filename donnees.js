@@ -119,12 +119,12 @@ export const P = {
     "Elle a quitté Charlevoix avec Achille pour s'installer en Mauricie, où ses enfants ont grandi.",
     "Sa fille Gabrielle a vécu jusqu'à 90 ans et ses funérailles ont eu lieu en 2015 à l'église Sainte-Jeanne-d'Arc de Shawinigan-Sud."],
     s: [["Avis de décès de Gabrielle Jean", "https://www.cooperativefunerairemauricie.com/avis-de-deces/defunt/gabrielle-jean/1678"]] },
-  tancrede: { c: "b", cert: "hypothese", n: "Tancrède Beaumier", y: [1894, 1983], par: ["henri", "azilda"], b: "2 avril 1894, Shawinigan-Sud (Notre-Dame-de-la-Présentation)", m: "mai 1916, Shawinigan-Sud", d: "26 octobre 1983, Notre-Dame-du-Mont-Carmel", t: ["9 enfants"], f: [
+  tancrede: { c: "b", cert: "hypothese", n: "Tancrède Beaumier", y: [1894, 1983], par: ["henri", "azilda"], b: "2 avril 1894, Notre-Dame-du-Mont-Carmel", m: "2 mai 1916, Shawinigan-Sud", d: "26 octobre 1983, Shawinigan-Sud", j: "Cultivateur", t: ["9 enfants"], f: [
     "Pourquoi lui? Jeanne d'Arc a été baptisée « Alma-Jeanne-d'Arc » à Shawinigan-Sud en 1921. Or Tancrède avait épousé Marie-Alma Drolet en 1916 et ils ont eu neuf enfants à Shawinigan-Sud, dont Léontine en 1918 et Germain en 1923. Le prénom Alma, comme celui de la mère, et les dates concordent.",
     "C'est une hypothèse solide, mais pas une preuve : il faudrait le baptême de 1921 ou le mariage de 1940 pour le confirmer.",
     "Il a vécu jusqu'à 89 ans."],
     s: gn("BEAUMIER&prenom=Tancrede&size=50") },
-  almadrolet: { c: "b", cert: "hypothese", n: "Marie-Alma Drolet", par: ["peredrolet", "meredrolet"], m: "mai 1916, Shawinigan-Sud", f: [
+  almadrolet: { c: "b", cert: "hypothese", n: "Marie-Alma Drolet", y: [1892, 1964], par: ["arthurd", "mbedard"], b: "14 septembre 1892, Notre-Dame-du-Mont-Carmel", m: "2 mai 1916, Shawinigan-Sud", d: "25 avril 1964, Trois-Rivières", f: [
     "Son prénom, Alma, se retrouve dans celui de sa fille probable : Alma-Jeanne-d'Arc.",
     "Les Drolet et les Beaumier se sont souvent mariés entre eux à Shawinigan-Sud : sa belle-sœur Élia Beaumier a épousé un Lucien Drolet en 1923."],
     s: gn("BEAUMIER" + SHAWINIGAN) },
@@ -149,19 +149,19 @@ export const P = {
     "Elle a donné à Annette un frère nommé Benoit, qui a probablement inspiré le prénom de son petit-fils Benoit Quessy.",
     "Ses parents sont probablement Adrien Bonenfant et Prudence Cossette."],
     s: no("Bonenfant_Amanda&pid=1134976") },
-  josephadam: { c: "a", cert: "probable", n: "Joseph Adam", m: "4 novembre 1879, Saint-Narcisse", f: [
+  josephadam: { c: "a", cert: "probable", n: "Joseph Adam", y: [1851, 1919], par: ["josephadam2", "mrousseau"], b: "14 septembre 1851, Sainte-Geneviève-de-Batiscan", m: "4 novembre 1879, Saint-Narcisse", d: "2 décembre 1919, Saint-Narcisse", f: [
     "Selon les arbres en ligne, il épouse Caroline Veillette à Saint-Narcisse en 1879.",
-    "Ses parents seraient Joseph Adam et Marguerite Rousseau."],
+    "Il meurt en décembre 1919, quelques mois après la naissance de sa petite-fille Catherine."],
     s: gn("ADAM&prenom=Joseph" + NARCISSE) },
-  veillette: { c: "a", cert: "probable", n: "Caroline Veillette", y: [1851, 1919], b: "14 septembre 1851, Sainte-Geneviève-de-Batiscan", m: "4 novembre 1879, Saint-Narcisse", d: "2 décembre 1919, Saint-Narcisse", f: [
-    "Elle meurt en décembre 1919, quelques mois après la naissance de sa petite-fille Catherine.",
+  veillette: { c: "a", cert: "probable", n: "Caroline Veillette", y: [1852, 1920], b: "22 août 1852, Saint-Stanislas", m: "4 novembre 1879, Saint-Narcisse", d: "27 mars 1920, Saint-Narcisse", f: [
+    "Ses dates viennent d'un seul arbre en ligne. Son père y est Pierre-Adrien Veillette (1814-1900).",
     "Encore des Veillette! La famille revient aussi chez les Bonenfant et les St-Arnaud : tout le monde est un peu cousin à Batiscan."],
     s: gn("ADAM&prenom=Joseph" + NARCISSE) },
-  josephayotte: { c: "a", cert: "probable", n: "Joseph Ayotte", f: [
+  josephayotte: { c: "a", cert: "probable", n: "Joseph Ayotte", y: [1849, 1927], par: ["ptayotte", "hstarnaud"], m: "8 février 1876, Saint-Prosper", f: [
     "Père d'au moins trois filles mariées à des Adam : Alice, Annette et Delvina.",
     "Les Ayotte de Saint-Narcisse descendent probablement des mêmes Ayotte de Batiscan qu'on retrouve dans la lignée St-Arnaud."],
     s: gn("AYOTTE" + NARCISSE) },
-  annafrigon: { c: "a", cert: "probable", n: "Anna Frigon", f: [
+  annafrigon: { c: "a", cert: "probable", n: "Anna Frigon", y: [1855, 1920], par: ["fxfrigon", "mgagnon"], b: "26 février 1855, Saint-Prosper", m: "8 février 1876, Saint-Prosper", d: "8 mai 1920, Saint-Narcisse", f: [
     "Selon un arbre en ligne, elle est la mère d'Alice, d'Annette et de Delvina Ayotte."],
     s: gn("AYOTTE" + NARCISSE) },
   ernest: { c: "j", n: "Ernest Jean", y: [1863, 1955], par: ["boniface", "erochefort"], b: "16 octobre 1863, Les Éboulements", m: "21 janvier 1884, Les Éboulements", d: "14 janvier 1955, Shawinigan", t: ["10 enfants"], f: [
@@ -173,21 +173,19 @@ export const P = {
     "Née aux Éboulements, face au fleuve et à l'Isle-aux-Coudres, elle finit ses jours à Shawinigan.",
     "Ses parents sont probablement Casimir Perron et Prudentienne Claveau."],
     s: no("Jean_Ernest&pid=876239") },
-  louispilote: { c: "p", cert: "probable", n: "Louis Pilote", y: [1856, 1936], par: ["barnabe2", "phebee"], t: ["Saint-Hilarion"], f: [
-    "Nos Origines le place comme père de Pamela, mais sans le dire clairement : c'est donc probable, pas confirmé.",
+  louispilote: { c: "p", n: "Louis Pilote", y: [1856, 1936], par: ["barnabe2", "phebee"], b: "9 février 1856, Sainte-Agnès", m: "16 septembre 1879, Saint-Hilarion", d: "13 juin 1936, Saint-Hilarion", t: ["Saint-Hilarion"], f: [
+    "Nos Origines compte parmi ses enfants « Pomela », née le 16 décembre 1887 et mariée à Achille Jean.",
     "Il vivait à Saint-Hilarion, un village agricole perché dans l'arrière-pays de Charlevoix."],
     s: no("Pilote_Pomela&pid=2161789") },
-  monique: { c: "p", cert: "probable", n: "Monique Coulombe", b: "1857", par: ["norbert", "lbouchard"], f: [
-    "Comme pour Louis, son lien avec Pamela est probable, mais pas confirmé."],
-    s: no("Pilote_Pomela&pid=2161789") },
-  henri: { c: "b", cert: "hypothese", n: "Henri Beaumier", f: [
+  monique: { c: "p", n: "Monique Coulombe", b: "10 septembre 1857, Les Éboulements", m: "16 septembre 1879, Saint-Hilarion", par: ["norbert", "lbouchard"], f: [
+    "Nos Origines compte Pamela (« Pomela ») parmi ses enfants."],
+    s: no("Coulombe_Monique&pid=975410") },
+  henri: { c: "b", n: "Henri Beaumier", y: [1856, 1929], par: ["isaie", "sloranger"], b: "7 novembre 1856, Cap-de-la-Madeleine", m: "26 juin 1883, Notre-Dame-du-Mont-Carmel", d: "3 octobre 1929, Notre-Dame-du-Mont-Carmel", f: [
     "Appelé aussi François-Xavier Henri Beaumier. Plusieurs de ses enfants se marient à Shawinigan-Sud entre 1916 et 1923."],
     s: gn("BEAUMIER" + SHAWINIGAN) },
-  azilda: { c: "b", cert: "hypothese", n: "Azilda Lambert", f: [
+  azilda: { c: "b", n: "Azilda Lambert", y: [1862, 1952], par: ["honore", "svezina"], b: "8 juin 1862, Notre-Dame-du-Mont-Carmel", m: "26 juin 1883, Notre-Dame-du-Mont-Carmel", d: "12 juin 1952", f: [
     "Son prénom varie selon les arbres : Azilda, Exilda ou Marie-Florentine."],
     s: gn("BEAUMIER" + SHAWINIGAN) },
-  peredrolet: { c: "b", n: "" },
-  meredrolet: { c: "b", n: "" },
 
   // --- Lignée Quessy
   gedeon: { c: "q", n: "Gédéon Quessy dit Leblond", y: [1840, 1901], par: ["lubin", "victoire"], b: "16 octobre 1840, Sainte-Geneviève-de-Batiscan", m: "21 septembre 1863, Saint-Narcisse", d: "24 janvier 1901, Saint-Narcisse", t: ["Dit Leblond"], f: [
@@ -234,8 +232,8 @@ export const P = {
     "Il arrive probablement en Acadie par la Nouvelle-Angleterre, pendant l'occupation anglaise de 1654 à 1670.",
     "Il épouse Marie-Françoise Poirier à Port-Royal en 1668, puis s'établit à Beaubassin."],
     s: no("Cassie_Roger&pid=18609") },
-  jbergeron: { c: "q", n: "Joseph Bergeron", f: ["Les sources gratuites s'arrêtent à lui pour l'instant."], s: no("Bergeron_Eugenie-Virginie&pid=1142349") },
-  mdessureault: { c: "q", n: "Marie Dessureault", f: ["Les Dessureault sont une vieille famille de Saint-Stanislas et de Saint-Narcisse."], s: no("Bergeron_Eugenie-Virginie&pid=1142349") },
+  jbergeron: { c: "q", n: "Joseph Bergeron", y: [1832, 1905], par: ["thomasb", "mlacroix"], b: "23 août 1832, Batiscan", m: "1868, Sainte-Geneviève-de-Batiscan", d: "26 juillet 1905", f: ["Veuf de Rose-de-Lima Rouillard, il épouse Marie Dessureault en 1868. Les arbres en ligne hésitent entre janvier et juillet."], s: no("Bergeron_Eugenie-Virginie&pid=1142349") },
+  mdessureault: { c: "q", n: "Marie Dessureault", y: [1830, 1918], b: "26 mai 1830, Sainte-Anne-de-la-Pérade", m: "1868, Sainte-Geneviève-de-Batiscan", d: "23 avril 1918, Saint-Narcisse", f: ["Veuve de Joseph Massicotte, elle a 45 ans à la naissance d'Eugénie-Virginie. Ses parents seraient Laurent Dessureault et Marguerite Tousignant-Lapointe.", "Les Dessureault sont une vieille famille de Saint-Stanislas et de Saint-Narcisse."], s: no("Bergeron_Eugenie-Virginie&pid=1142349") },
 
   // --- Lignée Bertrand dit St-Arnaud
   jbsa: { c: "s", n: "Jean-Baptiste Bertrand dit St-Arnaud", y: [1815, 1897], par: ["josbertrand", "mgermain"], b: "8 septembre 1815, Sainte-Geneviève-de-Batiscan", m: "28 septembre 1841, Sainte-Geneviève-de-Batiscan", d: "16 juillet 1897, Sainte-Geneviève-de-Batiscan", j: "Cultivateur", t: ["Jumeau"], f: [
@@ -286,9 +284,9 @@ export const P = {
     s: no("Bonenfant_Andre&pid=413423") },
 
   // --- Lignée Jean
-  boniface: { c: "j", n: "Boniface Jean", y: [1811, 1895], b: "22 novembre 1811, La Malbaie", m: "26 avril 1842, Les Éboulements", d: "21 octobre 1895, Les Éboulements", j: "Cultivateur", f: [
+  boniface: { c: "j", n: "Boniface Jean", y: [1811, 1895], par: ["francoisj", "jgirard"], b: "22 novembre 1811, La Malbaie", m: "26 avril 1842, Les Éboulements", d: "21 octobre 1895, Les Éboulements", j: "Cultivateur", f: [
     "Cultivateur aux Éboulements, sur les hauteurs qui dominent le fleuve.",
-    "Ses parents ne sont pas indiqués dans les sources gratuites : la lignée Jean s'arrête ici pour l'instant."],
+    "Ses parents, François Jean et Juste Girard, se sont mariés aux Éboulements en 1809."],
     s: no("Jean_Boniface&pid=891723") },
   erochefort: { c: "j", n: "Émilie Rochefort", y: [1819, 1909], b: "8 novembre 1819, Les Éboulements", m: "26 avril 1842, Les Éboulements", d: "5 avril 1909, Les Éboulements", f: [
     "Fille d'Augustin Rochefort et de Modeste Tremblay.",
@@ -347,8 +345,8 @@ export const P = {
     "L'ancêtre des Pilote d'Amérique, venu de France, probablement de La Rochelle, avec sa femme Denise Gauthier.",
     "Il meurt en 1665 ; Denise lui survit trente ans."],
     s: no("Pilote_Jean&pid=32489") },
-  norbert: { c: "p", cert: "probable", n: "Norbert Coulombe", y: [1821, 1891], f: ["Probablement le père de Monique, avec Louise Bouchard. À confirmer."], s: no("Pilote_Louis&pid=960422") },
-  lbouchard: { c: "p", cert: "probable", n: "Louise Bouchard", y: [1832, 1903], f: ["Probablement la mère de Monique. À confirmer."], s: no("Pilote_Louis&pid=960422") },
+  norbert: { c: "p", n: "Norbert Coulombe", y: [1821, 1891], par: ["jcoulombe", "modesteb"], b: "4 mai 1821", m: "11 février 1850, Les Éboulements", d: "2 novembre 1891, Saint-Hilarion", f: ["Il a eu au moins dix enfants avec Louise Bouchard, dont Monique et l'abbé Joseph-Onias."], s: no("Coulombe_Norbert&pid=441531") },
+  lbouchard: { c: "p", n: "Louise Bouchard", y: [1832, 1903], b: "8 avril 1832, Les Éboulements", m: "11 février 1850, Les Éboulements", d: "1er février 1903, Saint-Hilarion", f: ["Elle se marie à 17 ans. Ses parents sont Joseph Bouchard et Claire Gagnon."], s: no("Coulombe_Norbert&pid=441531") },
 };
 
 // Mères nommées dans la fiche de leur mari, sans fiche à elles dans les sources consultées.
@@ -390,13 +388,84 @@ Object.assign(P, {
 Object.assign(P.hpilote, { y: [1780, 1850], b: "7 juillet 1780, Les Éboulements", d: "10 février 1850, Les Éboulements",
   s: [...P.hpilote.s, ["Greener Pasture", GP + "249291"]], f: ["Fille de Jean-François Pilote et de Marie-Philotée Tremblay."] });
 
+// Générations ajoutées du côté de Nathalie. Les liens tirés seulement d'arbres Geneanet sont marqués probables.
+Object.assign(P, {
+  francoisj: { c: "j", n: "François Jean", y: [1771, 1831], par: ["fxjean", "abelanger"], b: "7 juillet 1771, Saint-Jean-Port-Joli", m: "25 mai 1809, Les Éboulements", d: "19 février 1831, La Malbaie", f: ["Il quitte la Côte-du-Sud pour Charlevoix, de l'autre côté du fleuve."], s: no("Jean_Francois&pid=296494") },
+  jgirard: { c: "j", n: "Juste Girard", y: [1782, 1850], b: "17 avril 1782, Les Éboulements", m: "25 mai 1809, Les Éboulements", d: "décembre 1850, Les Éboulements", f: ["Fille d'Augustin Girard et de Geneviève Guay."], s: no("Jean_Francois&pid=296494") },
+  fxjean: { c: "j", n: "François-Xavier Jean", y: [1744, 1799], par: ["pierrej2", "mmignier"], b: "vers 1744", m: "2 octobre 1770, L'Islet", d: "23 octobre 1799, Cap-Saint-Ignace", s: no("Jean_Francois-Xavier&pid=611719") },
+  abelanger: { c: "j", n: "Angélique-Marguerite Bélanger", y: [1748, 1816], b: "25 mars 1748, L'Islet", m: "2 octobre 1770, L'Islet", d: "13 mars 1816, Les Éboulements", f: ["Veuve, elle se remarie en 1803 avec Jean-Baptiste-Benjamin Dupont."], s: no("Jean_Francois-Xavier&pid=611719") },
+  pierrej2: { c: "j", n: "Pierre Jean", y: [1715, 1788], par: ["pierrej1", "mprinseau"], b: "octobre 1715, L'Islet", m: "6 février 1742, La Pocatière", d: "22 janvier 1788, Saint-Jean-Port-Joli", s: no("Jean_Pierre&pid=980814") },
+  mmignier: { c: "j", n: "Marie-Josephte Mignier", y: [1722, 1786], b: "1er octobre 1722, La Pocatière", m: "6 février 1742, La Pocatière", d: "9 mars 1786, Saint-Jean-Port-Joli", s: no("Jean_Pierre&pid=980814") },
+  pierrej1: { c: "j", n: "Pierre Jean", par: ["pierrej0", "ffavreau"], b: "11 mars 1676, Charlesbourg", m: "1er juin 1700, Québec", f: ["La fiche de sa famille compte treize enfants."], s: no("Jean_Pierre&pid=980819") },
+  mprinseau: { c: "j", n: "Marie-Madeleine Prinseau", b: "16 janvier 1680, Neuville", m: "1er juin 1700, Québec", f: ["Fille de Louis Prinseau et de Marie-Reine Charpentier."], s: no("Jean_Pierre&pid=980819") },
+  pierrej0: { c: "j", n: "Pierre Jean", b: "1645", f: ["Le plus ancien Jean trouvé pour l'instant."], s: no("Jean_Pierre&pid=980819") },
+  ffavreau: { c: "j", n: "Françoise Favreau", y: [1642, 1723], s: no("Jean_Pierre&pid=980819") },
+  jcoulombe: { c: "p", n: "Jean Coulombe", y: [1786, 1849], s: no("Coulombe_Norbert&pid=441531") },
+  modesteb: { c: "p", n: "Modeste Bouchard", y: [1797, 1872], f: ["Ses parents, François-Bernard Bouchard et Félicité Tremblay, sont aussi ceux de Charlotte Bouchard, l'épouse d'Achille Perron. Les deux branches se rejoignent ici."], s: no("Coulombe_Norbert&pid=441531") },
+  isaie: { c: "b", n: "Isaïe Beaumier", y: [1826, 1857], par: ["fbeaumier", "mgendron"], b: "11 janvier 1826, Cap-de-la-Madeleine", m: "6 février 1855, Cap-de-la-Madeleine", d: "26 juin 1857, sur le fleuve Saint-Laurent", j: "Timonier", s: no("Beaumier_Isaie&pid=1669619") },
+  sloranger: { c: "b", n: "Sarah Loranger", y: [1835, 1913], b: "6 novembre 1835, Cap-de-la-Madeleine", m: "6 février 1855, Cap-de-la-Madeleine", d: "13 avril 1913, Notre-Dame-du-Mont-Carmel", f: ["Fille de François Loranger et de Marie-Alzire Jourdain. Veuve à 21 ans, elle se remarie en 1860 avec Cléophas Ricard."], s: no("Beaumier_Isaie&pid=1669619") },
+  fbeaumier: { c: "b", n: "François Massé dit Beaumier", y: [1782, 1857], par: ["jmasse2", "jcrevier"], b: "vers 1782", m: "28 septembre 1824, Batiscan", d: "2 septembre 1857, Cap-de-la-Madeleine", j: "Cultivateur", f: ["Il meurt deux mois après son fils Isaïe."], s: no("Beaumier_Francois&pid=908597") },
+  mgendron: { c: "b", n: "Marie-Anne Gendron", y: [1793, 1865], b: "6 avril 1793, Champlain", m: "28 septembre 1824, Batiscan", d: "21 mars 1865, Cap-de-la-Madeleine", s: no("Beaumier_Francois&pid=908597") },
+  jmasse2: { c: "b", n: "Jacques Massé", y: [1731, 1811], par: ["jbmasse", "gleblanc"], s: no("Beaumier_Francois&pid=908597") },
+  jcrevier: { c: "b", n: "Josephte Crevier", y: [1749, 1835], s: no("Beaumier_Francois&pid=908597") },
+  jbmasse: { c: "b", n: "Jean-Baptiste Massé", y: [1687, 1754], par: ["jmasse1", "mcguillet"], b: "9 août 1687", d: "17 avril 1754", s: no("Masse_Jacques&pid=21794") },
+  gleblanc: { c: "b", n: "Geneviève Leblanc", b: "1694", s: no("Masse_Jacques&pid=21794") },
+  jmasse1: { c: "b", n: "Jacques Massé", y: [1641, 1687], b: "vers 1641, Cholet (France)", m: "18 novembre 1669", d: "22 novembre 1687, Cap-de-la-Madeleine", f: ["L'ancêtre venu de France. La famille prend plus tard le nom de Beaumier."], s: no("Masse_Jacques&pid=21794") },
+  mcguillet: { c: "b", n: "Marie-Catherine Guillet", b: "8 février 1656, Québec", m: "18 novembre 1669", f: ["Fille de Pierre-Simon Guillet et de Jeanne St-Père. Veuve, elle se remarie en 1691 avec Sébastien Provencher."], s: no("Masse_Jacques&pid=21794") },
+  honore: { c: "b", n: "Honoré Lambert", y: [1835, 1909], b: "2 août 1835, Sainte-Croix", m: "24 janvier 1859, Saint-Maurice", d: "7 août 1909, Notre-Dame-du-Mont-Carmel", f: ["Fils de Louis Lambert et de Domithilde Legendre."], s: no("Lambert_Honore&pid=708492") },
+  svezina: { c: "b", n: "Marie-Sophie Vézina", y: [1843, 1883], m: "24 janvier 1859, Saint-Maurice", f: ["Fille d'Antoine Vézina et de Marguerite Toutant."], s: no("Lambert_Honore&pid=708492") },
+  arthurd: { c: "b", n: "Arthur Drolet", y: [1864, 1939], par: ["charlesd", "mlaperriere"], b: "25 avril 1864, Notre-Dame-du-Mont-Carmel", m: "4 mai 1886, Notre-Dame-du-Mont-Carmel", d: "25 juin 1939, Shawinigan-Sud", f: ["Il se remarie à 66 ans, en 1930, avec Emma Bourque."], s: no("Drolet_Arthur&pid=1818445") },
+  mbedard: { c: "b", n: "Marie Bédard", b: "18 octobre 1866", m: "4 mai 1886, Notre-Dame-du-Mont-Carmel", f: ["Fille de Jean-Baptiste Bédard et de Célina Linteau."], s: no("Drolet_Arthur&pid=1818445") },
+  charlesd: { c: "b", n: "Charles Drolet", y: [1839, 1915], par: ["micheld", "eleclerc"], b: "25 février 1839, Sainte-Catherine-de-Fossambault", m: "29 octobre 1861, Neuville", d: "3 février 1915, Shawinigan", s: no("Drolet_Charles&pid=353744") },
+  mlaperriere: { c: "b", n: "Marie-Élisabeth Laperrière", b: "30 décembre 1841, Neuville", m: "29 octobre 1861, Neuville", f: ["Fille de Joseph Laperrière et de Marie-Josephe Duchesne."], s: no("Drolet_Charles&pid=353744") },
+  micheld: { c: "b", n: "Michel Drolet", y: [1809, 1860], s: no("Drolet_Charles&pid=353744") },
+  eleclerc: { c: "b", n: "Esther Leclerc", b: "30 août 1817", s: no("Drolet_Charles&pid=353744") },
+  josephadam2: { c: "a", n: "Joseph Adam", y: [1820, 1913], par: ["louisadam", "lgrimard"], b: "30 octobre 1820 (un autre arbre dit 21 septembre 1821)", m: "16 novembre 1847, Sainte-Geneviève-de-Batiscan", d: "4 mars 1913, Saint-Narcisse", f: ["Il a vécu plus de 90 ans."], s: [["Geneanet (arbre familial)", "https://gw.geneanet.org/belierlion1?lang=fr&n=adam&oc=3&p=joseph"]] },
+  mrousseau: { c: "a", n: "Marguerite Rousseau", y: [1825, 1909], m: "16 novembre 1847, Sainte-Geneviève-de-Batiscan", s: [["Geneanet (arbre familial)", "https://gw.geneanet.org/belierlion1?lang=fr&n=adam&oc=3&p=joseph"]] },
+  louisadam: { c: "a", n: "Louis Adam", par: ["josephadam3", "fbertrand"], b: "12 octobre 1795, Sainte-Geneviève-de-Batiscan (un autre arbre dit 1799)", m: "27 février 1821, Sainte-Anne-de-la-Pérade", s: [["Geneanet (arbre familial)", "https://gw.geneanet.org/perron?lang=fr&n=adam&oc=1&p=louis"]] },
+  lgrimard: { c: "a", n: "Louise Brière dite Grimard", m: "27 février 1821, Sainte-Anne-de-la-Pérade", s: [["Geneanet (arbre familial)", "https://gw.geneanet.org/perron?lang=fr&n=adam&oc=1&p=louis"]] },
+  josephadam3: { c: "a", n: "Joseph Adam", y: [1768, 1849], par: ["josephadam4", "cthiffault"], b: "7 avril 1768, Sainte-Geneviève-de-Batiscan", m: "26 janvier 1795, Batiscan", d: "5 novembre 1849", s: [["Geneanet (arbre familial)", "https://gw.geneanet.org/perron?lang=fr&n=adam&oc=10&p=joseph"]] },
+  fbertrand: { c: "a", n: "Françoise Bertrand dite St-Arnaud", b: "1774", m: "26 janvier 1795, Batiscan", s: [["Geneanet (arbre familial)", "https://gw.geneanet.org/perron?lang=fr&n=adam&oc=10&p=joseph"]] },
+  josephadam4: { c: "a", n: "Joseph Adam", y: [1739, 1796], par: ["ignacea", "fbaribeau"], s: [["Geneanet (arbre familial)", "https://gw.geneanet.org/perron?lang=fr&n=adam&oc=10&p=joseph"]] },
+  cthiffault: { c: "a", n: "Marie-Charlotte Thiffault", y: [1745, 1775], b: "vers 1745", s: [["Geneanet (arbre familial)", "https://gw.geneanet.org/perron?lang=fr&n=adam&oc=10&p=joseph"]] },
+  ignacea: { c: "a", n: "Ignace Adam", y: [1710, 1792], par: ["jbadam", "cguillet"], b: "24 novembre 1710, Batiscan", m: "3 février 1736, Batiscan", d: "8 août 1792, Sainte-Geneviève-de-Batiscan", s: [["Geneanet (arbre familial)", "https://gw.geneanet.org/perron?lang=fr&n=adam&p=ignace"]] },
+  fbaribeau: { c: "a", n: "Françoise Baribeau", y: [1714, 1749], m: "3 février 1736, Batiscan", s: [["Geneanet (arbre familial)", "https://gw.geneanet.org/perron?lang=fr&n=adam&p=ignace"]] },
+  jbadam: { c: "a", n: "Jean-Baptiste Adam", y: [1678, 1730], par: ["jeanadam", "mmezeray"], b: "10 décembre 1678, Lauzon", m: "16 avril 1708, Batiscan", d: "7 septembre 1730, Batiscan", s: [["Geneanet (arbre familial)", "https://gw.geneanet.org/perron?lang=fr&n=adam&p=ignace"]] },
+  cguillet: { c: "a", n: "Catherine Guillet dite St-Mars", y: [1689, 1752], m: "16 avril 1708, Batiscan", s: [["Geneanet (arbre familial)", "https://gw.geneanet.org/perron?lang=fr&n=adam&p=ignace"]] },
+  jeanadam: { c: "a", n: "Jean Adam", y: [1644, 1711], b: "vers 1644", m: "1673", f: ["Le plus ancien Adam trouvé pour l'instant."], s: [["Geneanet (arbre familial)", "https://gw.geneanet.org/perron?lang=fr&n=adam&p=ignace"]] },
+  mmezeray: { c: "a", n: "Marie Mezeray dite Nopces", y: [1657, 1714], m: "1673", f: ["Fille de René Mezeray et de Nicole-Madeleine Gareman."], s: [["Geneanet (arbre familial)", "https://gw.geneanet.org/perron?lang=fr&n=adam&p=ignace"]] },
+  ptayotte: { c: "a", n: "Pierre-Télesphore Ayotte", y: [1815, 1899], par: ["josephay3", "jrouillard"], b: "11 mai 1815, Sainte-Geneviève-de-Batiscan", m: "2 février 1836 (un autre arbre dit 1839), Sainte-Geneviève-de-Batiscan", d: "23 août 1899, Sainte-Geneviève-de-Batiscan", j: "Cultivateur", s: [["Geneanet (arbre familial)", "https://gw.geneanet.org/dany0125?lang=fr&n=ayotte&p=pierre+telesphore"]] },
+  hstarnaud: { c: "a", n: "Henriette St-Arnaud", y: [1818, 1886], s: [["Geneanet (arbre familial)", "https://gw.geneanet.org/dany0125?lang=fr&n=ayotte&p=pierre+telesphore"]] },
+  josephay3: { c: "a", n: "Joseph Ayotte", y: [1783, 1846], b: "24 mai 1783, Sainte-Geneviève-de-Batiscan", m: "1808, Sainte-Geneviève-de-Batiscan", d: "29 octobre 1846, Sainte-Geneviève-de-Batiscan", f: ["Les arbres en ligne ne s'entendent pas sur lui : l'un le remplace par un Joseph-Simon né en 1756. La lignée s'arrête donc ici."], s: [["Geneanet (arbre familial)", "https://gw.geneanet.org/dany0125?lang=fr&n=ayotte&oc=3&p=joseph"]] },
+  jrouillard: { c: "a", n: "Josephte Rouillard dite Pronovost", m: "1808, Sainte-Geneviève-de-Batiscan", s: [["Geneanet (arbre familial)", "https://gw.geneanet.org/dany0125?lang=fr&n=ayotte&oc=3&p=joseph"]] },
+  fxfrigon: { c: "a", n: "François-Xavier Frigon", y: [1821, 1897], par: ["ignacef", "mrouillard"], b: "4 avril 1821, Sainte-Anne-de-la-Pérade", m: "13 juillet 1841", d: "14 avril 1897, Saint-Prosper", s: [["Geneanet (arbre familial)", "https://gw.geneanet.org/perron?lang=fr&n=frigon&oc=2&p=francois"]] },
+  mgagnon: { c: "a", n: "Marie Gagnon", y: [1820, 1857], m: "13 juillet 1841", s: [["Geneanet (arbre familial)", "https://gw.geneanet.org/perron?lang=fr&n=frigon&oc=2&p=francois"]] },
+  ignacef: { c: "a", n: "Ignace Frigon", y: [1781, 1863], par: ["antoinef", "jmassicotte"], s: [["Geneanet (arbre familial)", "https://gw.geneanet.org/perron?lang=fr&n=frigon&oc=2&p=francois"]] },
+  mrouillard: { c: "a", n: "Marguerite Rouillard dite Pronovost", d: "1855", s: [["Geneanet (arbre familial)", "https://gw.geneanet.org/perron?lang=fr&n=frigon&oc=2&p=francois"]] },
+  antoinef: { c: "a", n: "Antoine Frigon", y: [1750, 1809], par: ["antoinepf", "matrottier"], b: "7 janvier 1750, Batiscan", m: "31 janvier 1774, Sainte-Geneviève-de-Batiscan", d: "24 novembre 1809 (un autre arbre dit 1808)", s: [["Geneanet (arbre familial)", "https://gw.geneanet.org/perron?lang=fr&n=frigon&p=antoine"]] },
+  jmassicotte: { c: "a", n: "Josèphe Massicotte", b: "1754", m: "31 janvier 1774, Sainte-Geneviève-de-Batiscan", s: [["Geneanet (arbre familial)", "https://gw.geneanet.org/perron?lang=fr&n=frigon&p=antoine"]] },
+  antoinepf: { c: "a", n: "Antoine-Pierre Frigon", y: [1716, 1802], par: ["jffrigon", "gperrot"], b: "26 avril 1716, Batiscan", m: "26 février 1748, Batiscan", d: "22 mai 1802, Sainte-Geneviève-de-Batiscan", s: [["Geneanet (arbre familial)", "https://gw.geneanet.org/perron?lang=fr&n=frigon&p=antoine"]] },
+  matrottier: { c: "a", n: "Marie-Anne Trottier", y: [1721, 1786], m: "26 février 1748, Batiscan", s: [["Geneanet (arbre familial)", "https://gw.geneanet.org/perron?lang=fr&n=frigon&p=antoine"]] },
+  jffrigon: { c: "a", n: "Jean-François Frigon", y: [1674, 1755], par: ["ffrigon", "chamois"], b: "vers 1674", m: "1715", s: [["Geneanet (arbre familial)", "https://gw.geneanet.org/perron?lang=fr&n=frigon&p=antoine"]] },
+  gperrot: { c: "a", n: "Marie-Gertrude Perrot", y: [1688, 1773], m: "1715", s: [["Geneanet (arbre familial)", "https://gw.geneanet.org/perron?lang=fr&n=frigon&p=antoine"]] },
+  ffrigon: { c: "a", n: "François Frigon", m: "1670, Batiscan", d: "mai 1724, Batiscan", j: "Fermier et voyageur", f: ["Son origine est inconnue. Il arrive vers 1665, d'abord comme domestique."], s: [["Dossier sur François Frigon et Marie-Claude Chamois", "https://dubuc-landry.ca/autres/Frigon-Francois-Marie-Claude-Chamois.pdf"]] },
+  chamois: { c: "a", n: "Marie-Claude Chamois", b: "1656, Paris", m: "1670, Batiscan", f: ["Une Fille du Roi. On ignore où et quand elle est morte."], s: [["Dossier sur François Frigon et Marie-Claude Chamois", "https://dubuc-landry.ca/autres/Frigon-Francois-Marie-Claude-Chamois.pdf"]] },
+  thomasb: { c: "q", cert: "probable", n: "Thomas Bergeron", y: [1804, 1883], par: ["josephb1", "matrottier2"], b: "15 octobre 1804, Batiscan", m: "7 juin 1830, Batiscan", d: "25 février 1883, Saint-Narcisse", s: [["Geneanet (arbre familial)", "https://gw.geneanet.org/bergeron2?lang=fr&n=bergeron&oc=2&p=thomas"]] },
+  mlacroix: { c: "q", cert: "probable", n: "Marguerite Lacroix", y: [1804, 1877], m: "7 juin 1830, Batiscan", s: [["Geneanet (arbre familial)", "https://gw.geneanet.org/bergeron2?lang=fr&n=bergeron&oc=2&p=thomas"]] },
+  josephb1: { c: "q", n: "Joseph Bergeron", y: [1776, 1854], m: "1800", f: ["Fils de Joseph Bergeron (1745-1816) et de Marguerite-Françoise Rivard."], s: [["Geneanet (arbre familial)", "https://gw.geneanet.org/bergeron2?lang=fr&n=bergeron&oc=2&p=thomas"]] },
+  matrottier2: { c: "q", n: "Marie-Anne Trottier", m: "1800", s: [["Geneanet (arbre familial)", "https://gw.geneanet.org/bergeron2?lang=fr&n=bergeron&oc=2&p=thomas"]] },
+});
+
 export const LIGNEES = [
   { c: "q", n: "Quessy", o: "D'Irlande, puis d'Acadie", ids: ["roger", "jean2", "jean3", "josephq", "joachim", "lubin", "gedeon", "po", "walter", "benoit", "robert", "nathalie", "marc"] },
   { c: "j", n: "Perron dit Suire", o: "De La Rochelle, en France", ids: ["danielp", "antoinep", "pierrep", "jbperron", "etiennep", "achillep", "casimir", "mvperron"] },
   { c: "p", n: "Pilote", o: "De La Rochelle, en France", ids: ["leonardp", "jeanp", "charlesp", "fbpilote", "barnabe1", "barnabe2", "louispilote", "pamela"] },
   { c: "s", n: "Bertrand dit St-Arnaud", o: "De Normandie, en France", ids: ["pjbertrand", "jbbertrand", "ljbertrand", "josbertrand", "jbsa", "ferdinand", "annette"] },
   { c: "s", n: "Bonenfant", o: "De Vendée, en France", ids: ["andreb", "ajbon", "alexisb", "jbbon", "adrien", "amanda"] },
-  { c: "j", n: "Jean", o: "De Charlevoix", ids: ["boniface", "ernest", "achillej", "fernand", "nicole"] },
+  { c: "j", n: "Jean", o: "De la Côte-du-Sud, puis de Charlevoix", ids: ["pierrej0", "pierrej1", "pierrej2", "fxjean", "francoisj", "boniface", "ernest", "achillej", "fernand", "nicole"] },
+  { c: "a", n: "Adam", o: "De Batiscan et de Saint-Narcisse (probable)", ids: ["jeanadam", "jbadam", "ignacea", "josephadam4", "josephadam3", "louisadam", "josephadam2", "josephadam", "alfred", "catherine"] },
+  { c: "a", n: "Frigon", o: "De Batiscan (probable)", ids: ["ffrigon", "jffrigon", "antoinepf", "antoinef", "ignacef", "fxfrigon", "annafrigon", "alice", "catherine"] },
+  { c: "b", n: "Massé dit Beaumier", o: "De Cholet, en France (hypothèse)", ids: ["jmasse1", "jbmasse", "jmasse2", "fbeaumier", "isaie", "henri", "tancrede", "jeannedarc", "nicole"] },
 ];
 
 // Ce qu'on sait, et ce qu'on devine, sur l'origine de Roger.

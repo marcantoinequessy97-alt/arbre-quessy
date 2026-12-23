@@ -192,7 +192,7 @@ function vueFiche(id) {
     ${avis ? `<p class="avis">${avis}</p>` : ""}
     ${p.n ? "" : `<p>On ne connaît pas encore cette personne.</p>`}
     <dl class="dates">${dates.filter((d) => d[1]).map(([t, v]) => `<div><dt>${t}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
-    ${ANECDOTES.some((a) => a[0] === id) ? `<h2>Anecdotes</h2><ul class="anecdotes">${ANECDOTES.filter((a) => a[0] === id).map((a) => `<li>${anecdote(a)}</li>`).join("")}</ul><h2>Sa vie</h2>` : ""}
+    ${ANECDOTES.some((a) => a[0] === id) ? `<h2>Anecdotes</h2><ul class="anecdotes">${ANECDOTES.filter((a) => a[0] === id).map((a) => `<li>${anecdote(a)}</li>`).join("")}</ul>${p.f ? "<h2>Sa vie</h2>" : ""}` : ""}
     ${p.f ? `<ul class="faits">${p.f.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
     <a class="bouton plein" href="#arbre-${id}">Voir dans l'arbre</a>
     ${p.par ? `<h2>Ses parents</h2><div class="famille">${p.par.map((x, i) => lienPersonne(x, [i ? "Mère" : "Père", x && annees(x)].filter(Boolean).join(" · "))).join("")}</div>` : ""}
@@ -236,7 +236,7 @@ function vueAnecdotes() {
 
 // ---------- Vues : lignées et Roger ----------
 function vueLignees() {
-  main.innerHTML = `<div class="cadre"><h1>Lignées</h1><p class="pale">Six branches, chacune de son ancêtre le plus lointain jusqu'à nous.</p>
+  main.innerHTML = `<div class="cadre"><h1>Lignées</h1><p class="pale">${LIGNEES.length} branches, chacune de son ancêtre le plus lointain jusqu'à nous.</p>
     ${LIGNEES.map((l) => `<section class="lignee" style="--f:${FAMILLES[l.c][1]}"><h2>${esc(l.n)}</h2><div class="pale">${esc(l.o)} · ${l.ids.length} générations</div>
       <ol>${l.ids.map((id) => `<li><a href="#p-${id}">${esc(nom(id))}<span>${esc(annees(id))}</span></a></li>`).join("")}</ol></section>`).join("")}</div>`;
 }
