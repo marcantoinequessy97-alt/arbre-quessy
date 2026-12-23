@@ -10,3 +10,7 @@ Application web de l'arbre généalogique des Quessy : treize générations, de 
 Il n'y a rien à compiler. Pour l'essayer sur un ordinateur : `python3 -m http.server`, puis ouvrir http://localhost:8000.
 
 Les liens marqués « probable » ou « hypothèse » ne sont pas confirmés par un acte. Les polices Playfair Display et Source Sans 3 sont sous licence SIL OFL (voir `fonts/`).
+
+## Copie dans Claude
+
+Le même site est aussi publié comme artefact Claude. `sh artefact.sh DOSSIER` prépare cette copie : elle est identique, sans l'installation ni le mode hors ligne. Il faut la republier après chaque modification.

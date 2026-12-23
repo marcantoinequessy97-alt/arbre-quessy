@@ -4,6 +4,7 @@
   --fond:light-dark(#fff,#0a1a3f);--encre:light-dark(#0f1a33,#eef2fb);--champ:light-dark(#003da5,#06215c);
   --carte:light-dark(#fff,#13285a);--doux:light-dark(#eef3fc,#102552);--trait:light-dark(#c3d0ec,#3a5596);
   --pale:light-dark(#53607a,#a9b6d6);--lien:light-dark(#003da5,#a9c4ff);--or:#e8b100;--bas:64px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.5 "Source Sans 3",system-ui,sans-serif;padding-bottom:calc(var(--bas) + env(safe-area-inset-bottom))}

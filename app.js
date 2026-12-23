@@ -43,7 +43,7 @@ function maillon(id) {
 let centre = DEPART, mode = "eventail", filtre = "", recherche = "", vue = null;
 
 const lienPersonne = (id, sous) => id
-  ? `<a class="lienp" href="#/p/${id}" style="--f:${couleur(id)}"><span class="rond ${P[id].n ? "" : "vide"}" aria-hidden="true">${esc(initiales(id))}</span><span><b>${esc(nom(id))}</b><small>${esc(sous)}</small></span></a>`
+  ? `<a class="lienp" href="#p-${id}" style="--f:${couleur(id)}"><span class="rond ${P[id].n ? "" : "vide"}" aria-hidden="true">${esc(initiales(id))}</span><span><b>${esc(nom(id))}</b><small>${esc(sous)}</small></span></a>`
   : `<div class="lienp"><span class="rond vide" aria-hidden="true">?</span><span><b>À trouver</b><small>${esc(sous)}</small></span></div>`;
 
 // ---------- Vue : arbre ----------
@@ -58,7 +58,7 @@ function vueArbre() {
   <section class="resume" aria-live="polite">
     <h1>${esc(nom(centre))}</h1>
     <p class="pale">${esc([lienDe(centre), an].filter(Boolean).join(" · "))}</p>
-    <div class="actions"><a class="bouton plein" href="#/p/${centre}">Lire sa fiche</a>${e ? `<a class="bouton" href="#/arbre/${e}">Redescendre à ${esc(prenom(e))}</a>` : ""}</div>
+    <div class="actions"><a class="bouton plein" href="#p-${centre}">Lire sa fiche</a>${e ? `<a class="bouton" href="#arbre-${e}">Redescendre à ${esc(prenom(e))}</a>` : ""}</div>
     ${p.par ? "" : `<p class="pale" style="margin-top:14px">Les recherches s'arrêtent ici sur cette branche.</p>`}
   </section>`;
   mode === "eventail" ? dessinerEventail() : dessinerComplet();
@@ -182,7 +182,7 @@ function vueFiche(id) {
     const mot = P[m].cert === "hypothese" ? "une hypothèse" : "probable";
     avis = m === id
       ? `Son lien avec ${esc(nom(e))} est ${mot}${mot === "probable" ? ", pas confirmé" : ", pas une preuve"}.`
-      : `Plus près de nous sur cette branche, le lien entre <a href="#/p/${m}">${esc(nom(m))}</a> et ${esc(nom(enfant[m]))} est ${mot}. Tant qu'il n'est pas confirmé, cette lignée ne l'est pas non plus.`;
+      : `Plus près de nous sur cette branche, le lien entre <a href="#p-${m}">${esc(nom(m))}</a> et ${esc(nom(enfant[m]))} est ${mot}. Tant qu'il n'est pas confirmé, cette lignée ne l'est pas non plus.`;
   }
   const conj = e && P[e].par.find((x) => x && x !== id && P[x].n);
   main.innerHTML = `<article class="cadre fiche" style="--f:${couleur(id)}">
@@ -194,11 +194,11 @@ function vueFiche(id) {
     <dl class="dates">${dates.filter((d) => d[1]).map(([t, v]) => `<div><dt>${t}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
     ${ANECDOTES.some((a) => a[0] === id) ? `<h2>Anecdotes</h2><ul class="anecdotes">${ANECDOTES.filter((a) => a[0] === id).map((a) => `<li>${anecdote(a)}</li>`).join("")}</ul><h2>Sa vie</h2>` : ""}
     ${p.f ? `<ul class="faits">${p.f.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
-    <a class="bouton plein" href="#/arbre/${id}">Voir dans l'arbre</a>
+    <a class="bouton plein" href="#arbre-${id}">Voir dans l'arbre</a>
     ${p.par ? `<h2>Ses parents</h2><div class="famille">${p.par.map((x, i) => lienPersonne(x, [i ? "Mère" : "Père", x && annees(x)].filter(Boolean).join(" · "))).join("")}</div>` : ""}
     ${e ? `<h2>Sa famille</h2><div class="famille">${conj ? lienPersonne(conj, "En couple" + (annees(conj) ? " · " + annees(conj) : "")) : ""}${lienPersonne(e, "Enfant" + (annees(e) ? " · " + annees(e) : ""))}</div>` : ""}
     ${p.s ? `<h2>Sources</h2><ul class="sources">${p.s.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a></li>`).join("")}</ul>` : ""}
-    ${id === "roger" ? `<div class="actions"><a class="bouton" href="#/roger">D'où venait Roger?</a></div>` : ""}
+    ${id === "roger" ? `<div class="actions"><a class="bouton" href="#roger">D'où venait Roger?</a></div>` : ""}
   </article>`;
 }
 
@@ -238,19 +238,20 @@ function vueAnecdotes() {
 function vueLignees() {
   main.innerHTML = `<div class="cadre"><h1>Lignées</h1><p class="pale">Six branches, chacune de son ancêtre le plus lointain jusqu'à nous.</p>
     ${LIGNEES.map((l) => `<section class="lignee" style="--f:${FAMILLES[l.c][1]}"><h2>${esc(l.n)}</h2><div class="pale">${esc(l.o)} · ${l.ids.length} générations</div>
-      <ol>${l.ids.map((id) => `<li><a href="#/p/${id}">${esc(nom(id))}<span>${esc(annees(id))}</span></a></li>`).join("")}</ol></section>`).join("")}</div>`;
+      <ol>${l.ids.map((id) => `<li><a href="#p-${id}">${esc(nom(id))}<span>${esc(annees(id))}</span></a></li>`).join("")}</ol></section>`).join("")}</div>`;
 }
 function vueRoger() {
   main.innerHTML = `<div class="cadre"><h1>D'où venait Roger?</h1><p>${esc(ROGER.intro)}</p>
     <ul class="preuves">${ROGER.points.map(([d, t, x]) => `<li><div class="degre">${esc(d)}</div><h2>${esc(t)}</h2><p>${esc(x)}</p></li>`).join("")}</ul>
-    <a class="bouton plein" href="#/p/roger">Lire sa fiche</a>
+    <a class="bouton plein" href="#p-roger">Lire sa fiche</a>
     <h2>Sources</h2><ul class="sources">${ROGER.s.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a></li>`).join("")}</ul></div>`;
 }
 
 // ---------- Navigation ----------
 let premiere = true;
 function router() {
-  const [, page = "arbre", id] = location.hash.split("/");
+  // Adresses : #personnes, #p-roger, #arbre-benoit. L'ancienne forme #/p/roger marche encore.
+  const [page = "arbre", id] = location.hash.replace(/^#\/?/, "").split(/[/-]/);
   const connu = Object.hasOwn(P, id ?? "");
   let titre = "";
   if (page === "p" && connu) { vueFiche(id); titre = nom(id); }
@@ -272,8 +273,8 @@ document.addEventListener("click", (e) => {
   if (!c) return;
   const d = c.dataset;
   if (c.matches(".saut")) { e.preventDefault(); main.focus(); }
-  else if (d.va) { if (d.va === centre) location.hash = `#/p/${d.va}`; else location.hash = `#/arbre/${d.va}`; }
-  else if (d.fiche) location.hash = `#/p/${d.fiche}`;
+  else if (d.va) { if (d.va === centre) location.hash = `#p-${d.va}`; else location.hash = `#arbre-${d.va}`; }
+  else if (d.fiche) location.hash = `#p-${d.fiche}`;
   else if (d.mode) { mode = d.mode; vue = null; vueArbre(); $(`[data-mode=${mode}]`).focus(); }
   else if (d.zoom) { const r = $("#carte").getBoundingClientRect(); d.zoom === "tout" ? toutVoir() : zoomer(+d.zoom, r.width / 2, r.height / 2); }
   else { filtre = d.filtre; document.querySelectorAll("[data-filtre]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.filtre === filtre)); lister(); }
@@ -284,4 +285,5 @@ document.addEventListener("keydown", (e) => {
 let large = innerWidth >= 760;
 addEventListener("resize", () => { if ((innerWidth >= 760) !== large) { large = !large; if ($("#eventail")) dessinerEventail(); } });
 router();
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+// Dans l'artefact Claude, le service worker est refusé : l'arbre marche sans lui, mais pas hors ligne.
+try { navigator.serviceWorker?.register("sw.js").catch(() => {}); } catch {}
