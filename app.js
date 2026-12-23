@@ -196,7 +196,7 @@ function vueFiche(id) {
     ${p.f ? `<ul class="faits">${p.f.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
     <a class="bouton plein" href="#arbre-${id}">Voir dans l'arbre</a>
     ${p.par ? `<h2>Ses parents</h2><div class="famille">${p.par.map((x, i) => lienPersonne(x, [i ? "Mère" : "Père", x && annees(x)].filter(Boolean).join(" · "))).join("")}</div>` : ""}
-    ${e ? `<h2>Sa famille</h2><div class="famille">${conj ? lienPersonne(conj, "En couple" + (annees(conj) ? " · " + annees(conj) : "")) : ""}${lienPersonne(e, "Enfant" + (annees(e) ? " · " + annees(e) : ""))}</div>` : ""}
+    ${e ? `<h2>Sa famille</h2><div class="famille">${conj ? lienPersonne(conj, (e === RACINE ? "Autre parent" : "En couple") + (annees(conj) ? " · " + annees(conj) : "")) : ""}${lienPersonne(e, "Enfant" + (annees(e) ? " · " + annees(e) : ""))}</div>` : ""}
     ${p.s ? `<h2>Sources</h2><ul class="sources">${p.s.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a></li>`).join("")}</ul>` : ""}
     ${id === "roger" ? `<div class="actions"><a class="bouton" href="#roger">D'où venait Roger?</a></div>` : ""}
   </article>`;

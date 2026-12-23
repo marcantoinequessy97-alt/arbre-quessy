@@ -9,7 +9,7 @@ const NARCISSE = "&place__0__=St-Narcisse&size=50";
 const SHAWINIGAN = "&place__0__=Shawinigan-Sud&size=50";
 
 export const RACINE = "marc";
-export const DEPART = "nathalie";
+export const DEPART = "marc";
 
 export const FAMILLES = {
   q: ["Quessy", "#2563c9"],
@@ -18,15 +18,31 @@ export const FAMILLES = {
   j: ["Jean", "#92600a"],
   b: ["Beaumier", "#7440d6"],
   p: ["Pilotte", "#b8185a"],
+  l: ["Lamothe", "#3f7d20"],
 };
 
 export const P = {
-  marc: { c: "q", n: "Marc-Antoine Quessy", b: "1er avril 1997", par: [null, "nathalie"], t: ["13e génération"], f: [
+  marc: { c: "q", n: "Marc-Antoine Quessy", b: "1er avril 1997", par: ["robertl", "nathalie"], t: ["13e génération"], f: [
     "La 13e génération des Quessy en Amérique, depuis Roger, marié en Acadie en 1668.",
-    "Le nom Quessy lui vient de sa mère, Nathalie. Le côté de son père reste à documenter."] },
+    "Le nom Quessy lui vient de sa mère, Nathalie. Son père est Robert Lamothe."] },
   nathalie: { c: "q", n: "Nathalie Quessy", par: ["robert", "nicole"], t: ["12e génération"], f: [
     "C'est elle qui a passé le nom Quessy à Marc-Antoine, au bout d'une lignée qui commence en Acadie en 1668.",
     "Elle est la petite-fille de Benoit et Catherine, et l'arrière-petite-fille de Walter, le patriarche aux 19 enfants de Saint-Narcisse."] },
+
+  // --- Côté paternel. Seuls Robert et les défunts paraissent, au choix de la famille.
+  robertl: { c: "l", n: "Robert Lamothe", par: ["yvan", "desneiges"], f: [
+    "Père de Marc-Antoine. Il est un des enfants d'Yvan Lamothe et de Desneiges Martin.",
+    "Son lien avec ses parents vient de l'avis de décès de son frère Gilles et du témoignage de Marc-Antoine. Aucun acte n'a encore été consulté.",
+    "Le nom s'écrit Lamothe dans l'avis de décès. On trouve aussi Lamotte."] },
+  yvan: { c: "l", n: "Yvan Lamothe", d: "avant juin 2023", f: [
+    "Avec Desneiges Martin, il a eu au moins deux fils : Robert et Gilles.",
+    "Gilles Lamothe (1953-2023) demeurait à Shawinigan. Il est mort le 18 juin 2023, à 70 ans.",
+    "Source : avis de décès de Gilles Lamothe, Coopérative funéraire de la Mauricie, 2023. Il nomme Yvan parmi les défunts.",
+    "Ses dates et ses parents restent à trouver. L'acte de mariage serait la meilleure piste."] },
+  desneiges: { c: "l", n: "Desneiges Martin", d: "avant juin 2023", f: [
+    "Elle est nommée « Desneiges Martin Lamothe » dans l'avis de décès de son fils Gilles, en 2023, parmi les défunts.",
+    "Source : avis de décès de Gilles Lamothe, Coopérative funéraire de la Mauricie, 2023.",
+    "Ses dates et ses parents restent à trouver."] },
 
   // --- Grands-parents
   robert: { c: "q", n: "Robert Quessy", par: ["benoit", "catherine"], m: "1965, Shawinigan-Sud", t: ["Un de 8 enfants", "Marié en 1965"], f: [
