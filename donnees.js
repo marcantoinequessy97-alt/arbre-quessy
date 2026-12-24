@@ -1615,7 +1615,9 @@ export const ROGER = {
     ["Supposition", "Kessy était d'abord Casey ou Cassidy", "Les greffiers ont écrit Kessy, Kuessy, Kriessy, Karsy et Quessy. Casey (Ó Cathasaigh) est le plus proche à l'oreille, et des descendants américains ont repris Casey. On propose aussi Cassidy. Un dictionnaire irlandais des noms donne aussi l'ancienne forme « O Cahessy », très proche de Kessy. Mais il compte six familles Casey sans parenté entre elles, à Dublin et Meath, Limerick, Cork, Mayo, Roscommon et Fermanagh. On ne peut donc pas choisir un comté."],
     ["Non prouvé", "Son père était un Michael Caissie", "Des arbres en ligne lui donnent pour père « Michael Caissie, né vers 1623 », sans citer de document. Le dictionnaire des familles acadiennes de Stephen White, la référence, ne nomme pas ses parents et n'affirme même pas une naissance en Irlande."],
     ["Impasse", "Son baptême dans un registre irlandais", "Le plus ancien registre catholique connu en Irlande, celui de la ville de Wexford, commence en 1671, plus de vingt ans après la naissance de Roger. Ceux de Dublin et de Limerick commencent vers 1740-1745. Son baptême n'y sera donc pas."],
-    ["Piste", "L'ADN de la lignée des pères", "Le chromosome Y passe de père en fils, comme le nom. Un homme né Quessy, de père en fils depuis Roger, pourrait le comparer à celui des Casey d'Irlande et peut-être trouver de quelle famille il vient. Aucun résultat publié pour un descendant de Roger n'a été trouvé."],
+    ["Probable", "Son ADN le place dans le nord de Munster", "Quatre descendants de Roger, de père en fils, ont fait analyser leur chromosome Y. Le généalogiste Denis Beauregard publie le résultat : le groupe R1b-L226, appelé « type irlandais III ». Ce groupe est presque uniquement irlandais et se concentre dans les comtés de Clare, de Limerick et de Tipperary. C'est celui des Dál gCais, la parenté du roi Brian Boru. Beauregard note que la signature est déduite par convergence entre les quatre tests, pas établie par un seul test complet."],
+    ["Supposition", "Les Casey de Liscannon, au comté de Limerick", "Si le L226 est bien le sien, il réduit beaucoup le champ : parmi les six familles Casey sans parenté entre elles, seule celle du nord de Munster appartient aux Dál gCais, en particulier les Casey de Liscannon, près de Bruff, au comté de Limerick. Le lien reste à prouver."],
+    ["Piste", "Un test plus précis", "Un homme né Quessy, de père en fils depuis Roger, pourrait faire un test Y complet (Big Y). Il donnerait une branche précise sous L226, et la comparaison avec les Casey d'Irlande pourrait nommer la famille et le coin de pays."],
   ],
   s: [
     ["WeRelate : recensements, témoignage de 1685, avis d'Arsenault et de White", "https://www.werelate.org/wiki/Person:Roger_Caissie_(1)"],
@@ -1626,5 +1628,8 @@ export const ROGER = {
     ["L'Acadie de 1654 à 1670", "https://freepages.rootsweb.com/~acadiancajun/genealogy/acadia2.htm"],
     ["Les serviteurs irlandais du Goodfellow", "https://historicipswich.net/2022/12/23/samuel-symonds-servants"],
     ["Serviteurs engagés irlandais (Wikipédia)", "https://www.wikipedia.org/wiki/Irish_indentured_servants"],
+    ["FrancoGène, fiche ADN de Roger Quessy et Marie-Françoise Poirier", "https://www.francogene.com/ymtx/gfangfna.php?no=84041"],
+    ["Projet R-L226 de FamilyTreeDNA", "https://www.familytreedna.com/groups/r-l226-project/about/background"],
+    ["Brian Boru Millennium, le nom Casey", "https://www.brianborumillennium.ie/surnames-casey/"],
   ],
 };
