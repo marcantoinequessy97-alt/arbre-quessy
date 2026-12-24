@@ -253,7 +253,7 @@ function vuePersonne(id) {
       ${histoires.length || p.f ? `<h2>Son histoire</h2><ul class="histoires">${histoires.map(histoire).join("")}${(p.f || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
       ${id === "roger" ? `<a class="bouton" href="#roger">D'où venait Roger?</a>` : ""}
       ${p.s ? `<details><summary>D'où viennent ces informations?</summary><ul class="sources">${p.s.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a></li>`).join("")}</ul></details>` : ""}
-      ${id === RACINE ? `<a class="bouton" href="#complet">Voir tout l'arbre d'un coup</a>` : `<a class="bouton" href="#p-${RACINE}">Revenir à ${esc(prenom(RACINE))}</a>`}
+      ${id === RACINE ? `<a class="bouton" href="#complet">Voir tout l'arbre</a>` : `<a class="bouton" href="#p-${RACINE}">Revenir à ${esc(prenom(RACINE))}</a>`}
     </article>`;
 }
 
@@ -299,44 +299,158 @@ function vueRoger() {
 }
 
 // ---------- Tout l'arbre d'un coup ----------
+// À la verticale, comme les fiches : la personne en bas, ses parents au-dessus. Les branches s'ouvrent une à la fois.
+const L = 88, H = 84, ENTRE = 72, PY = H + ENTRE;
+const RANGS = [prenom(RACINE), "Parents", "Grands-parents", "Arrière-grands-parents"];
+const rangDe = (g) => RANGS[g] || `${g} générations plus tôt`;
+const parentsNotes = (id) => (P[id].par || []).filter((x) => x && P[x]);
+const aParents = (id) => parentsNotes(id).some((x) => P[x].n);
+// Une même personne peut paraître dans deux branches : chaque case est donc repérée par son chemin depuis le bas.
+const DEBUT = [RACINE, ...parentsNotes(RACINE).map((x) => `${RACINE}/${x}`)];
+let ouverts = new Set(DEBUT), sens = -1, plan = null, glisse = 0;
 function vueComplet() {
-  main.innerHTML = `<section class="bande"><p class="aide">Glissez pour vous déplacer, pincez pour zoomer. Touchez une personne pour l'ouvrir. Cette vue montre seulement les ancêtres directs.</p>
-    <div class="complet"><svg id="carte" role="group" aria-label="Tout l'arbre"><g id="plan"></g></svg><div class="zoom"><button data-zoom="1.4" aria-label="Agrandir">+</button><button data-zoom="0.71" aria-label="Réduire">−</button><button data-zoom="tout">Tout voir</button></div></div>
-    <p class="aide">Contour pointillé : lien pas certain.</p></section>`;
+  main.innerHTML = `<section class="bande"><p class="aide">Touchez <b>+</b> pour voir les parents d'une personne, ou son nom pour lire sa fiche.</p>
+    <div class="complet"><svg id="plan-arbre" role="group" aria-label="Tout l'arbre"><g id="plan"></g></svg><div id="rangs" aria-hidden="true"></div></div>
+    <div class="commandes loupe"><button data-zoom="1.4" aria-label="Agrandir">+</button><button data-zoom="0.71" aria-label="Réduire">−</button><button data-zoom="tout">Recentrer</button></div>
+    <div class="commandes"><button data-arbre="quessy">Remonter jusqu'à Roger</button><button data-arbre="plus">Une génération de plus</button><button data-arbre="debut">Refermer</button><button data-arbre="sens">Inverser le sens</button></div>
+    <p class="aide">Contour pointillé : lien pas certain. Cette vue montre seulement les ancêtres directs.</p></section>`;
   dessinerComplet();
+  return () => cancelAnimationFrame(glisse);
 }
-
-// Arbre complet : déplacement au doigt, zoom à deux doigts ou à la molette
-const L = 176, H = 40, PX = 212, PY = 48;
-let plan = null;
+// Place les cases : chaque personne est centrée sous ses parents, et les branches se serrent sans se toucher.
 function calculerPlan() {
-  const pos = {}; let rang = 0;
-  (function placer(id) {
-    if (pos[id]) return pos[id].y; // ancêtre présent dans deux branches : une seule case
-    const ps = (P[id].par || []).filter(Boolean);
-    const ys = ps.map(placer);
-    const y = ys.length ? (ys[0] + ys[ys.length - 1]) / 2 : rang++ * PY;
-    pos[id] = { x: profondeur[id] * PX, y };
-    return y;
-  })(RACINE);
-  let h = "";
-  for (const id in pos) for (const x of (P[id].par || []).filter(Boolean)) {
-    const a = pos[id], b = pos[x];
-    h += `<path class="fil" d="M${a.x + L},${a.y + H / 2}H${a.x + (L + PX) / 2}V${b.y + H / 2}H${b.x}"/>`;
-  }
-  for (const id in pos) {
-    const n = nom(id);
-    h += `<g class="case ${P[id].n ? "" : "vide"} ${douteux(id) ? "incertain" : ""}" data-va="${id}" tabindex="0" role="link" aria-label="${esc(n + ", " + lienDe(id))}" style="--f:${couleur(id)}" transform="translate(${pos[id].x},${pos[id].y})"><rect width="${L}" height="${H}" rx="6"/><text x="10" y="17">${esc(n.length > 26 ? n.slice(0, 25) + "…" : n)}</text><text class="an" x="10" y="32">${esc(annees(id))}</text></g>`;
-  }
-  plan = { pos, h, w: Math.max(...Object.values(pos).map((p) => p.x)) + L, ht: rang * PY };
+  const cases = {};
+  // bords[n] = [gauche, droite] de la branche, n générations plus haut, par rapport à la personne
+  const placer = (id, cle, g) => {
+    const c = (cases[cle] = { id, cle, g, dx: 0, parents: [] });
+    const bords = [[0, L]];
+    if (!ouverts.has(cle)) return { c, bords };
+    const branches = parentsNotes(id).map((x) => placer(x, `${cle}/${x}`, g + 1));
+    if (!branches.length) return { c, bords };
+    let ecart = 0;
+    if (branches[1]) branches[0].bords.forEach((b, n) => { const d = branches[1].bords[n]; if (d) ecart = Math.max(ecart, b[1] - d[0] + (n ? 20 : 8)); });
+    branches.forEach((b, i) => {
+      b.c.dx = branches[1] ? (i ? ecart / 2 : -ecart / 2) : 0;
+      c.parents.push(b.c.cle);
+      b.bords.forEach(([a, z], n) => {
+        const v = (bords[n + 1] ??= [Infinity, -Infinity]);
+        v[0] = Math.min(v[0], a + b.c.dx); v[1] = Math.max(v[1], z + b.c.dx);
+      });
+    });
+    return { c, bords };
+  };
+  const { bords } = placer(RACINE, RACINE, 0);
+  (function poser(c, x) { c.x = x; c.y = sens * c.g * PY; for (const k of c.parents) poser(cases[k], x + cases[k].dx); })(cases[RACINE], 0);
+  const x0 = Math.min(...bords.map((b) => b[0])), x1 = Math.max(...bords.map((b) => b[1])), n = bords.length;
+  // Une génération de plus en hauteur laisse la place aux boutons « + »
+  plan = { cases, n, x: x0, w: x1 - x0, y: sens < 0 ? -(n - 1) * PY - 40 : -8, h: (n - 1) * PY + H + 48 };
 }
+// Le nom sur trois lignes au plus, coupé aux espaces et aux traits d'union
+function lignesNom(id) {
+  const l = [""];
+  for (const m of nomCourt(id).match(/[^\s-]+-?|-/g)) {
+    const d = l[l.length - 1], colle = !d || d.endsWith("-") ? d + m : `${d} ${m}`;
+    if (!d || colle.length <= 12) l[l.length - 1] = colle; else l.push(m);
+  }
+  if (l.length > 3) { l.length = 3; l[2] += "…"; }
+  return l.map((t) => (t.length > 14 ? t.slice(0, 13) + "…" : t));
+}
+function peindrePlan(anciennes = {}) {
+  const { cases, n } = plan, or = new Set(cheminVers("roger"));
+  let fonds = "", fils = "", dores = "", h = "";
+  for (let g = 0; g < n; g++) fonds += `<rect class="rangee ${g % 2 ? "" : "claire"}" x="-60000" width="120000" y="${sens * g * PY - (sens < 0 ? 44 : 28)}" height="${PY}"/>`;
+  for (const cle in cases) {
+    const c = cases[cle], { id } = c, neuve = cle in anciennes ? "" : "neuve";
+    const haut = sens < 0 ? c.y : c.y + H, mx = c.x + L / 2;
+    for (const k of c.parents) {
+      const p = cases[k], trait = `M${mx},${haut}V${haut + sens * 44}H${p.x + L / 2}V${sens < 0 ? p.y + H : p.y}`;
+      if (or.has(k)) dores += `<path class="fil dore ${k in anciennes ? "" : "neuve"}" d="${trait}"/>`;
+      else fils += `<path class="fil ${k in anciennes ? "" : "neuve"}" d="${trait}"/>`;
+    }
+    const lignes = P[id].n ? lignesNom(id) : ["?", "À trouver"], y0 = 48 - lignes.length * 8 - (annees(id) ? 8 : 0);
+    h += `<g class="case ${P[id].n ? "" : "vide"} ${douteux(id) ? "incertain" : ""} ${neuve}" ${P[id].n ? `data-va="${id}" tabindex="0" role="link" aria-label="${esc(`${nom(id)}, ${parente(id)}`)}"` : ""} style="--f:${couleur(id)}"><rect x="${c.x}" y="${c.y}" width="${L}" height="${H}" rx="9"/>${lignes.map((t, i) => `<text x="${mx}" y="${c.y + y0 + i * 16}">${esc(t)}</text>`).join("")}<text class="an" x="${mx}" y="${c.y + H - 9}"${annees(id).length > 14 ? ` textLength="${L - 10}" lengthAdjust="spacingAndGlyphs"` : ""}>${esc(annees(id))}</text></g>`;
+    if (aParents(id)) {
+      const ouvert = ouverts.has(cle), cy = haut + sens * 19;
+      h += `<g class="plier ${ouvert ? "ouvert" : ""} ${neuve}" data-plier="${cle}" tabindex="0" role="button" aria-expanded="${ouvert}" aria-label="Parents ${esc(de(nom(id)))}"><rect x="${c.x}" y="${sens < 0 ? haut - 42 : haut}" width="${L}" height="42"/><circle cx="${mx}" cy="${cy}" r="14"/><path d="M${mx - 6},${cy}h12${ouvert ? "" : `M${mx},${cy - 6}v12`}"/></g>`;
+    }
+  }
+  $("#plan").innerHTML = fonds + fils + dores + h;
+  $("#rangs").innerHTML = Array.from({ length: n }, (_, g) => `<span>${esc(rangDe(g))}</span>`).join("");
+}
+// Les chemins à ouvrir pour aller de la racine jusqu'à une personne
+function cheminVers(id) {
+  const suite = [id];
+  while (enfant(suite[0])) suite.unshift(enfant(suite[0]));
+  return suite.map((_, i) => suite.slice(0, i + 1).join("/"));
+}
+const cadrePlan = () => $("#plan-arbre").getBoundingClientRect();
+const appliquerVue = () => {
+  $("#plan").setAttribute("transform", `translate(${vue.x},${vue.y}) scale(${vue.k})`);
+  const { height } = cadrePlan(), serre = PY * vue.k < 34;
+  [...$("#rangs").children].forEach((s, g) => {
+    const y = vue.y + (sens * g * PY + (sens < 0 ? H + 5 : -25)) * vue.k;
+    s.hidden = serre || y < 0 || y > height - 20;
+    s.style.transform = `translateY(${y}px)`;
+  });
+};
+function allerA(but, duree = 450) {
+  cancelAnimationFrame(glisse);
+  if (!vue || matchMedia("(prefers-reduced-motion: reduce)").matches) { vue = but; return appliquerVue(); }
+  const de0 = vue, t0 = performance.now();
+  (function pas(t) {
+    const u = Math.min(1, Math.max(0, (t - t0) / duree)), e = u < 0.5 ? 2 * u * u : 1 - (2 - 2 * u) ** 2 / 2;
+    vue = { k: de0.k + (but.k - de0.k) * e, x: de0.x + (but.x - de0.x) * e, y: de0.y + (but.y - de0.y) * e };
+    appliquerVue();
+    if (u < 1) glisse = requestAnimationFrame(pas);
+  })(t0);
+}
+// La vue qui place une case au milieu, et à la hauteur voulue (0 en haut, 1 en bas)
+const vueSur = (c, k, part) => { const r = cadrePlan(); return { k, x: r.width / 2 - (c.x + L / 2) * k, y: r.height * part - (c.y + H / 2) * k }; };
+function vueEntiere() {
+  const r = cadrePlan(), kh = (r.height - 12) / plan.h, k = Math.min(1.15, kh, (r.width - 12) / plan.w);
+  // Trop large pour l'écran : on garde toute la hauteur, centrée sur la racine, et on glisse de côté.
+  if (k < 0.3) return { ...vueSur(plan.cases[RACINE], Math.max(kh, 0.2), 0), y: sens < 0 ? r.height - 6 - H * Math.max(kh, 0.2) : 6 };
+  return { k, x: (r.width - plan.w * k) / 2 - plan.x * k, y: (r.height - plan.h * k) / 2 - plan.y * k };
+}
+function redessiner() { const avant = plan?.cases; calculerPlan(); peindrePlan(avant); }
+function plier(cle) {
+  const avant = plan.cases[cle], ouvre = !ouverts.has(cle);
+  if (ouvre) ouverts.add(cle); else for (const k of [...ouverts]) if (k === cle || k.startsWith(cle + "/")) ouverts.delete(k);
+  redessiner();
+  // La case touchée ne bouge pas sous le doigt, puis la vue glisse pour montrer ses parents.
+  const c = plan.cases[cle];
+  cancelAnimationFrame(glisse);
+  vue = { k: vue.k, x: vue.x + (avant.x - c.x) * vue.k, y: vue.y };
+  appliquerVue();
+  if (ouvre) allerA(vueSur(c, Math.max(vue.k, 0.85), sens < 0 ? 0.68 : 0.32));
+  $(`[data-plier="${cle}"]`)?.focus({ preventScroll: true });
+}
+function commanderArbre(quoi) {
+  // Sur un petit écran, les boutons sont sous l'arbre : on le ramène à la vue.
+  $("#plan-arbre").scrollIntoView({ block: "nearest" });
+  if (quoi === "sens") sens = -sens;
+  if (quoi === "debut") ouverts = new Set(DEBUT);
+  if (quoi === "plus") {
+    // On ouvre toutes les cases fermées de la génération fermée la plus proche.
+    const fermees = Object.values(plan.cases).filter((c) => !ouverts.has(c.cle) && aParents(c.id)), g = Math.min(...fermees.map((c) => c.g));
+    for (const c of fermees) if (c.g === g) ouverts.add(c.cle);
+  }
+  if (quoi !== "quessy") { redessiner(); return allerA(vueEntiere()); }
+  const cles = cheminVers("roger");
+  ouverts = new Set([...DEBUT, ...cles.slice(0, -1)]);
+  redessiner();
+  cancelAnimationFrame(glisse);
+  vue = vueSur(plan.cases[RACINE], 0.95, sens < 0 ? 0.8 : 0.2);
+  allerA(vueSur(plan.cases[cles[cles.length - 1]], 0.95, sens < 0 ? 0.3 : 0.7), 4500);
+}
+// Déplacement au doigt, zoom à deux doigts ou à la molette
 function dessinerComplet() {
-  if (!plan) calculerPlan();
-  $("#plan").innerHTML = plan.h;
-  const svg = $("#carte");
-  vue ? appliquerVue() : toutVoir();
+  calculerPlan(); peindrePlan(plan.cases);
+  const svg = $("#plan-arbre");
+  if (!vue) vue = vueEntiere();
+  appliquerVue();
   const doigts = new Map(); let bouge = 0;
-  svg.onpointerdown = (e) => { if (!doigts.size) bouge = 0; doigts.set(e.pointerId, [e.clientX, e.clientY]); };
+  svg.onpointerdown = (e) => { cancelAnimationFrame(glisse); if (!doigts.size) bouge = 0; doigts.set(e.pointerId, [e.clientX, e.clientY]); };
   svg.onpointermove = (e) => {
     const av = doigts.get(e.pointerId);
     if (!av) return;
@@ -356,25 +470,19 @@ function dessinerComplet() {
     }
   };
   svg.onpointerup = svg.onpointercancel = svg.onpointerleave = (e) => doigts.delete(e.pointerId);
-  svg.addEventListener("click", (e) => { if (bouge > 8) e.stopPropagation(); }, true);
+  svg.addEventListener("click", (e) => { if (bouge > 8 && e.isTrusted) e.stopPropagation(); }, true);
   svg.addEventListener("wheel", (e) => {
     e.preventDefault();
     const b = svg.getBoundingClientRect();
     zoomer(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX - b.left, e.clientY - b.top);
   }, { passive: false });
 }
-const appliquerVue = () => $("#plan").setAttribute("transform", `translate(${vue.x},${vue.y}) scale(${vue.k})`);
 function zoomer(f, x, y) {
+  cancelAnimationFrame(glisse);
   const k = Math.min(3, Math.max(0.08, vue.k * f)); f = k / vue.k;
   vue = { k, x: x - (x - vue.x) * f, y: y - (y - vue.y) * f };
   appliquerVue();
 }
-function toutVoir() {
-  const r = $("#carte").getBoundingClientRect(), k = Math.min((r.width - 16) / plan.w, (r.height - 16) / plan.ht);
-  vue = { k, x: (r.width - plan.w * k) / 2, y: (r.height - plan.ht * k) / 2 };
-  appliquerVue();
-}
-
 
 // ---------- Navigation ----------
 // Adresses : #accueil, #arbre, #p-roger (fiche), #f-roger (famille), #chercher, #histoires, #roger, #voyage, #carte, #quiz, #complet. Les anciennes marchent encore.
@@ -394,7 +502,7 @@ function router() {
   else if (page === "carte") { quitter = carteFamille(outils); titre = "La carte de la famille"; }
   else if (page === "quiz") { quitter = quiz(outils); titre = "Le quiz de la famille"; onglet = "accueil"; }
   else if (!page || page === "accueil") { vueAccueil(); onglet = "accueil"; }
-  else if (page === "complet") { vueComplet(); titre = "Tout l'arbre"; onglet = "arbre"; }
+  else if (page === "complet") { quitter = vueComplet(); titre = "Tout l'arbre"; onglet = "arbre"; }
   else {
     const qui = Object.hasOwn(P, id ?? "") && connus.includes(id) ? id : RACINE;
     page === "f" ? vueFamille(qui) : vuePersonne(qui); titre = nom(qui); onglet = "arbre";
@@ -415,17 +523,19 @@ addEventListener("hashchange", () => {
 });
 document.addEventListener("click", (e) => {
   touchee = e.target.closest?.("a.carte") || null;
-  const c = e.target.closest?.("[data-va],[data-zoom],[data-autre],[data-hasard],.saut");
+  const c = e.target.closest?.("[data-va],[data-zoom],[data-plier],[data-arbre],[data-autre],[data-hasard],.saut");
   if (!c) return;
   const d = c.dataset;
   if (d.va) { if (P[d.va].n) location.hash = `#p-${d.va}`; }
   else if ("autre" in d) { const v = c.closest(".vedette"); v.innerHTML = auHasard(); v.querySelector("button").focus({ preventScroll: true }); }
   else if ("hasard" in d) rencontrer(c);
-  else if (d.zoom) { const r = $("#carte").getBoundingClientRect(); d.zoom === "tout" ? toutVoir() : zoomer(+d.zoom, r.width / 2, r.height / 2); }
+  else if (d.plier) plier(d.plier);
+  else if (d.arbre) commanderArbre(d.arbre);
+  else if (d.zoom) { const r = cadrePlan(); d.zoom === "tout" ? allerA(vueEntiere()) : zoomer(+d.zoom, r.width / 2, r.height / 2); }
   else { e.preventDefault(); main.focus(); }
 });
 document.addEventListener("keydown", (e) => {
-  if ((e.key === "Enter" || e.key === " ") && e.target.matches?.(".case")) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent("click", { bubbles: true })); }
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches?.(".case,.plier")) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent("click", { bubbles: true })); }
 });
 router();
 // Dans l'artefact Claude, le service worker est refusé : l'arbre marche sans lui, mais pas hors ligne.
