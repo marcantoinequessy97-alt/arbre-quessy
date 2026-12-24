@@ -1558,6 +1558,9 @@ complete("n1354", { m: "29 novembre 1649, Québec" });
 complete("n5008", { m: "9 janvier 1640, Québec", d: "24 juin 1675, Québec", j: "Sage-femme", s: [dbc("Hélène Desportes", "desportes_helene_1E")] });
 complete("n5007", { m: "9 janvier 1640, Québec", j: "Charron" });
 for (const id of ["pdesportes", "flanglois"]) P[id].s = [dbc("Hélène Desportes", "desportes_helene_1E")];
+// Marie-Françoise Gaudry relie la lignée des mères à Hélène Desportes : baptême et mariage relevés par le PRDH et l'Institut Drouin, cités par McCurdy.
+P.ngaudry = { c: "p", n: "Nicolas Gaudry dit Bourbonnière", s: P.mfgaudry.s };
+Object.assign(P.mfgaudry, { b: "27 août 1662", par: ["ngaudry", "n6726"] });
 complete("n7778", { b: "1631, Poitou (France)", m: "vers 1660", d: "26 décembre 1704, Port-Royal (Prée-Ronde)", j: "Meunier", s: [dbc("Pierre Tibaudeau", "tibaudeau_pierre_2E")] });
 complete("n1214", { m: "2 octobre 1657, Québec", d: "entre 1687 et 1689", f: ["Avec Ozanne, il a eu au moins douze enfants."], s: P.mjtremblay.s });
 complete("n1215", { m: "2 octobre 1657, Québec", s: P.mjtremblay.s });

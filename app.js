@@ -3,6 +3,7 @@ import { PROCHES } from "./proches.js";
 import { ANECDOTES, DEGRES } from "./anecdotes.js";
 import { PORTRAITS, IMAGES } from "./photos.js";
 import { voyage, carteFamille, quiz } from "./interactif.js";
+import { ongletAdn, signatureDe } from "./adn.js";
 
 const $ = (s) => document.querySelector(s);
 const main = $("#contenu");
@@ -228,6 +229,8 @@ function vueFamille(id) {
       ${id === RACINE ? "" : `<a class="bouton" href="#f-${RACINE}">Revenir à ${esc(prenom(RACINE))}</a>`}</div>`;
 }
 
+// La signature ADN publiée pour cet ancêtre, s'il y en a une
+const ligneAdn = (id) => { const s = signatureDe(id); return s ? `<a class="ligne une" href="#adn"><b>Signature ADN de sa lignée ${s.sorte === "pere" ? "paternelle" : "maternelle"} : ${esc(s.signature)}</b><span>Voir ce que dit l'ADN</span></a>` : ""; };
 function vuePersonne(id) {
   const p = P[id], f = fragilite(id), es = enfants[id] || [], g = groupes(id);
   const autres = g.enfants[1].filter(([x]) => !es.includes(x));
@@ -251,6 +254,7 @@ function vuePersonne(id) {
       ${chemin(id)}
       ${groupe(g.fratrie)}${groupe([es.length ? "Ses autres enfants" : "Ses enfants", autres])}${groupe(g.oncles)}
       ${histoires.length || p.f ? `<h2>Son histoire</h2><ul class="histoires">${histoires.map(histoire).join("")}${(p.f || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+      ${ligneAdn(id)}
       ${id === "roger" ? `<a class="bouton" href="#roger">D'où venait Roger?</a>` : ""}
       ${p.s ? `<details><summary>D'où viennent ces informations?</summary><ul class="sources">${p.s.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a></li>`).join("")}</ul></details>` : ""}
       ${id === RACINE ? `<a class="bouton" href="#complet">Voir tout l'arbre</a>` : `<a class="bouton" href="#p-${RACINE}">Revenir à ${esc(prenom(RACINE))}</a>`}
@@ -294,6 +298,7 @@ function vueHistoires() {
 function vueRoger() {
   main.innerHTML = `<div class="cadre"><h1>D'où venait Roger?</h1><p>${esc(ROGER.intro)}</p>
     <ul class="preuves">${ROGER.points.map(([d, t, x]) => `<li><div class="degre">${esc(d)}</div><h2>${esc(t)}</h2><p>${esc(x)}</p></li>`).join("")}</ul>
+    <a class="bouton" href="#adn-pere">Voir ce que dit l'ADN</a>
     <a class="bouton" href="#p-roger">Voir Roger dans l'arbre</a>
     <details><summary>D'où viennent ces informations?</summary><ul class="sources">${ROGER.s.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a></li>`).join("")}</ul></details></div>`;
 }
@@ -485,10 +490,10 @@ function zoomer(f, x, y) {
 }
 
 // ---------- Navigation ----------
-// Adresses : #accueil, #arbre, #p-roger (fiche), #f-roger (famille), #chercher, #histoires, #roger, #voyage, #carte, #quiz, #complet. Les anciennes marchent encore.
+// Adresses : #accueil, #arbre, #p-roger (fiche), #f-roger (famille), #chercher, #histoires, #roger, #voyage, #carte, #quiz, #adn, #complet. Les anciennes marchent encore.
 const ANCIENNES = { personnes: "chercher", lignees: "chercher", anecdotes: "histoires" };
 let premiere = true, quitter = null;
-const outils = { P, RACINE, ANECDOTES, IMAGES, main, connus, esc, sansAccent, nom, nomCourt, genre, parente, annees, medaillon, image, imageDe, ligne };
+const outils = { P, RACINE, ANECDOTES, IMAGES, main, connus, esc, sansAccent, nom, nomCourt, genre, parente, annees, medaillon, image, imageDe, ligne, enfant };
 function router() {
   quitter?.(); quitter = null;
   $(".confettis")?.remove();
@@ -501,6 +506,7 @@ function router() {
   else if (page === "voyage") { quitter = voyage(outils); titre = "Le voyage des Quessy"; onglet = "histoires"; }
   else if (page === "carte") { quitter = carteFamille(outils); titre = "La carte de la famille"; }
   else if (page === "quiz") { quitter = quiz(outils); titre = "Le quiz de la famille"; onglet = "accueil"; }
+  else if (page === "adn") { ongletAdn(outils, id); titre = "Ce que dit l'ADN"; }
   else if (!page || page === "accueil") { vueAccueil(); onglet = "accueil"; }
   else if (page === "complet") { quitter = vueComplet(); titre = "Tout l'arbre"; onglet = "arbre"; }
   else {
