@@ -30,7 +30,7 @@ export const P = {
     "C'est elle qui a passé le nom Quessy à Marc-Antoine, au bout d'une lignée qui commence en Acadie en 1668.",
     "Elle est la petite-fille de Benoit et Catherine, et l'arrière-petite-fille de Walter, le patriarche aux 19 enfants de Saint-Narcisse."] },
 
-  // --- Côté paternel. Seuls Robert et les défunts paraissent, au choix de la famille.
+  // --- Côté paternel. Les frères et la sœur de Robert sont dans proches.js, le nom seulement pour les vivants, au choix de la famille.
   robertl: { c: "l", n: "Robert Lamothe", par: ["yvan", "desneiges"], f: [
     "Père de Marc-Antoine. Il est un des enfants d'Yvan Lamothe et de Desneiges Martin.",
     "Son lien avec ses parents vient de l'avis de décès de son frère Gilles et du témoignage de Marc-Antoine. Aucun acte n'a encore été consulté.",
@@ -781,78 +781,6 @@ for (const [id, par, note] of [
   if (par) P[id].par = par;
   if (note) P[id].f = [...(P[id].f || []), note];
 }
-
-// Frères et sœurs des personnes de l'arbre : [nom, note]. Personnes possiblement vivantes : le nom seulement, avec l'accord de la famille.
-export const FRATRIES = {
-  nathalie: [["Steve Quessy", ""], ["Manon Quessy", ""]],
-  benoit: [
-    ["Lucien-Ferdinand Quessy", "1918, n'a vécu qu'un jour"],
-    ["Aurore Quessy", "1920 – 2011, religieuse dominicaine sous le nom de sœur Marguerite de Hongrie"],
-    ["Léon Quessy", "1921 – 1991, marié à Marcelle Cossette"],
-    ["Clovis Quessy", "1922 – 1974, marié à Louise Cossette"],
-    ["Raymond Quessy", "1923 – 2014"],
-    ["Hermyle Quessy", "1924 – 1994"],
-    ["Irène Quessy", "née en 1925, religieuse dominicaine"],
-    ["Éva Quessy", "1926 – 2019, mariée à Uldoric Cloutier, puis à Jules Toutant"],
-    ["Marie Quessy", "jumelle d'Éva, morte à la naissance en 1926"],
-    ["Luc Quessy", "1931 – 1992"],
-    ["Roch Quessy", "1933 – 2020, enseignant à Trois-Rivières"],
-    ["Charles Quessy", "1936 – 2022, de Saint-Narcisse"],
-    ["Hervé-Gaston Quessy", "1937, mort à sept semaines"],
-    ["Julien Quessy", "mort en 2022, le 19e enfant"],
-  ],
-  walter: [
-    ["Donat Quessy", "1894 – 1969, marié à Alice Lanouette"],
-    ["Arthur Quessy", "1898 – 1899"],
-    ["Antoinette Quessy", "1902 – 1932, demi-sœur, fille d'Éléonore Cossette, mariée à Samuel Trépanier"],
-  ],
-  po: [
-    ["Adeline Quessy", "née vers 1865, mariée à François Cossette"],
-    ["Louis Quessy", "1868 – 1943, marié à Mélanda Jacob, puis à Audiana Tessier"],
-  ],
-  gedeon: [
-    ["Léger Quessy dit Leblond", "1842 – 1911, cultivateur, mort à Lac-à-la-Tortue"],
-    ["Eugène Quessy", "né en 1844, marié à Angèle Arsenault, puis à Rose-Délima Veillette"],
-    ["Elzire Quessy", "née en 1847, mariée à Édouard Bissonnette"],
-    ["Marcellin Quessy", "1849 – 1914, marié à Philomène Rousseau"],
-    ["Olive Quessy", "1851 – 1853"],
-    ["Vitaline Quessy", "1852 – 1885"],
-    ["Joseph Quessy", "1853 – 1936, marié à Jeanne Veillette"],
-    ["Basiliste Quessy", "1855 – 1856"],
-    ["Elmire Quessy", "née en 1858, mariée à Joseph Lacerte"],
-  ],
-  lubin: [
-    ["Julie Quessy", "1795 – 1847"],
-    ["Marie-Christine Quessy", "née en 1798, mariée à Augustin Baribeau, puis à Charles Bourgault"],
-    ["Louise Quessy", "née en 1800, mariée à François, puis à Michel Massicotte"],
-    ["Marie-Barbe Quessy", "1802 – 1817"],
-    ["Thérèse Quessy", "1804 – 1876, mariée à Jean-Baptiste Godin"],
-    ["Dominique Quessy", "1808 – 1883, marié à Josephte Quessy. Ancêtre d'une autre grande branche de Saint-Narcisse"],
-    ["François-Noël Quessy", "1810 – 1822"],
-    ["Opportune Quessy", "1813 – 1847, mariée à Laurent Quessy"],
-    ["Pierre Quessy", "1815 – 1889, marié à Émilie Brunelle, puis à Émilie Turcotte"],
-  ],
-  joachim: [
-    ["Joseph Quessy", "né en 1767, marié à Josephte Lafond"],
-    ["Nicolas Quessy", "1769 – 1770"],
-    ["Marguerite Quessy", "1774 – 1834, mariée à Pierre Gouin, puis à Joseph Tousignant"],
-    ["Pierre Quessy", "1777 – 1802"],
-    ["Louis Quessy", "né en 1780, marié à Madeleine Généreux"],
-    ["Marie-Josephe Quessy", "née en 1780"],
-    ["Louise Quessy", "1781 – 1856, mariée à Joseph Veillette"],
-    ["Geneviève Quessy", "née en 1782"],
-    ["Jean-Baptiste Quessy", "né en 1784, marié à Marie Bigot, puis à Marguerite Perron"],
-    ["Rosalie Quessy", "1784 – 1804, jumelle de Jean-Baptiste, mariée à Michel Lefebvre"],
-    ["Antoine Quessy", "né en 1785"],
-    ["François Quessy dit Leblond", "né en 1787, marié à Marguerite Houle"],
-  ],
-  josephq: [
-    ["Armand Quessy", "1732 – 1776, pilote, mort à Québec. Marié à Marguerite Mouton"],
-    ["Luce Caissie", "née en 1734, mariée à Jean-Baptiste Cyr, puis à Jean-Baptiste-Guillaume Leprevost"],
-    ["Jean Quessy", "1736 – 1786, mort à Québec. Marié à Louise Forton"],
-    ["Nicolas Quessy", "1743 – 1813, cultivateur à Batiscan. Marié à Isabelle Bourque"],
-  ],
-};
 
 export const LIGNEES = [
   { c: "q", n: "Quessy", o: "D'Irlande, puis d'Acadie", ids: ["roger", "jean2", "jean3", "josephq", "joachim", "lubin", "gedeon", "po", "walter", "benoit", "robert", "nathalie", "marc"] },

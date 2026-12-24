@@ -3,6 +3,7 @@
 Application web de l'arbre généalogique des Quessy : treize générations, de l'Irlande à l'Acadie, puis à la Mauricie.
 
 - `donnees.js` contient toutes les fiches. C'est le fichier à modifier pour ajouter ou corriger quelqu'un.
+- `proches.js` contient les frères et sœurs, oncles, tantes et cousins, reliés par leurs parents (« par »).
 - `anecdotes.js` contient les anecdotes, chacune avec sa source et son degré de certitude.
 - `app.js` et `style.css` contiennent l'affichage.
 - `sw.js` permet de consulter l'arbre hors ligne.

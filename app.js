@@ -1,7 +1,7 @@
-import * as DONNEES from "./donnees.js";
+import { P, RACINE, FAMILLES, LIGNEES, ROGER } from "./donnees.js";
+import { PROCHES } from "./proches.js";
 import { ANECDOTES, DEGRES } from "./anecdotes.js";
 
-const { P, RACINE, FAMILLES, LIGNEES, ROGER, FRATRIES = {} } = DONNEES;
 const $ = (s) => document.querySelector(s);
 const main = $("#contenu");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]).replace(/« /g, "«\u00a0").replace(/ ([»:;])/g, "\u00a0$1");
@@ -20,7 +20,22 @@ for (const file = [RACINE]; file.length;) {
   });
 }
 const enfant = (id) => enfants[id]?.[0];
-const connus = Object.keys(P).filter((id) => P[id].n && id in profondeur);
+
+// Les proches (frères, sœurs, oncles, tantes, cousins) rejoignent les ancêtres : tout le monde a sa fiche.
+for (const id in PROCHES) if (!(id in P)) P[id] = PROCHES[id];
+const connus = Object.keys(P).filter((id) => P[id].n && (id in profondeur || id in PROCHES));
+const parents = (id) => (P[id].par || []).filter((x) => x && P[x]?.n);
+const sansDouble = (ids) => [...new Set(ids)];
+const naissance = (id) => +(P[id].y?.[0] || P[id].b?.match(/\d{4}/)?.[0] || 9999);
+const tousEnfants = {};
+for (const id of connus) for (const x of parents(id)) (tousEnfants[x] ??= []).push(id);
+for (const x in tousEnfants) tousEnfants[x].sort((a, b) => naissance(a) - naissance(b));
+const enfantsDe = (id) => tousEnfants[id] || [];
+const fratrie = (id) => sansDouble(parents(id).flatMap(enfantsDe)).filter((x) => x !== id).sort((a, b) => naissance(a) - naissance(b));
+const conjoints = (id) => sansDouble(enfantsDe(id).flatMap(parents)).filter((x) => x !== id);
+const demi = (a, b) => [a, b].every((x) => P[x].par?.length === 2) && P[a].par.filter((x) => P[b].par.includes(x)).length < 2;
+// Combien de générations avant Marc-Antoine
+const generation = (id) => profondeur[id] ?? (parents(id).length ? generation(parents(id)[0]) - 1 : 0);
 
 const nom = (id) => P[id].n || "À trouver";
 const nomCourt = (id) => nom(id).replace(/ \(.*\)/, "").replace(/ dit .*/, "");
@@ -28,27 +43,48 @@ const prenom = (id) => (P[id].n || "?").split(" ")[0];
 const couleur = (id) => FAMILLES[P[id].c][1];
 const de = (n) => (/^[aeiouyhâàéèêëîïôœùûü]/i.test(n) ? "d'" : "de ") + n;
 const lienDe = (id) => (enfant(id) ? `${mere[id] ? "Mère" : "Père"} ${de(nom(enfant(id)))}` : "");
+// Le mot juste selon la personne : femme, homme, ou les deux si on ne sait pas
+const genre = (id, f, h, ou = `${h} ou ${f}`) => { const x = id in mere ? (mere[id] ? "f" : "h") : P[id].x; return x === "f" ? f : x === "h" ? h : ou; };
+const majuscule = (t) => t[0].toUpperCase() + t.slice(1);
+const frereDe = (id, x, qui = prenom(x)) => `${demi(id, x) ? "demi-" : ""}${genre(id, "sœur", "frère")} ${de(qui)}`;
+function parenteProche(id) {
+  const qui = de(prenom(RACINE)), ps = parents(id);
+  const frere = fratrie(id).find((x) => x in profondeur);
+  if (frere) {
+    const g = profondeur[frere];
+    if (!g) return majuscule(frereDe(id, RACINE));
+    if (g > 3) return majuscule(`${demi(id, frere) ? "demi-" : ""}${genre(id, "sœur", "frère")} ${de(nomCourt(frere))}`);
+    const t = g === 1 ? genre(id, "tante", "oncle") : "arrière-".repeat(g - 2) + genre(id, "grand-tante", "grand-oncle");
+    return majuscule(`${t} ${qui}`);
+  }
+  const oncle = ps.find((x) => fratrie(x).some((y) => profondeur[y] === 1));
+  if (oncle) return `${genre(id, "Cousine", "Cousin")} ${qui}`;
+  if (ps.length) return `${genre(id, "Fille", "Fils")} ${de(nomCourt(ps[0]))}`;
+  return enfantsDe(id).length ? `${genre(id, "Mère", "Père", "Parent")} ${de(nomCourt(enfantsDe(id)[0]))}` : "";
+}
 // Le lien avec Marc-Antoine, en mots de tous les jours
 function parente(id) {
+  if (!(id in profondeur)) return parenteProche(id);
   const g = profondeur[id], qui = de(prenom(RACINE));
   if (!g) return "Le point de départ de l'arbre";
   if (g === 1) return `${mere[id] ? "Mère" : "Père"} ${qui}`;
   if (g > 4) return `Ancêtre ${qui}, ${g} générations plus tôt`;
   const t = "arrière-".repeat(g - 2) + (mere[id] ? "grand-mère " : "grand-père ") + qui;
-  return t[0].toUpperCase() + t.slice(1);
+  return majuscule(t);
 }
 function annees(id) {
   const p = P[id];
+  if (p.y && p.y[0] === p.y[1]) return `${p.y[0]}`;
   if (p.y) return `${p.y[0]} – ${p.ya || ""}${p.y[1]}`;
-  const an = p.b?.match(/\d{4}/)?.[0];
-  return an ? `${/probabl|vers/.test(p.b) ? "vers " : ""}${an}` : "";
+  const an = p.b?.match(/\d{4}/)?.[0], fin = p.d?.match(/^\d{4}$/)?.[0];
+  return an ? `${/probabl|vers/.test(p.b) ? "vers " : ""}${an}` : fin ? `… – ${fin}` : "";
 }
 // Le lien le plus fragile sur le chemin le plus sûr jusqu'à Marc-Antoine : { force: 0 sûr, 1 probable, 2 hypothèse ; ou }
 const fragilites = {};
 function fragilite(id) {
   if (fragilites[id]) return fragilites[id];
   const force = { probable: 1, hypothese: 2 }[P[id].cert] || 0;
-  const suites = (enfants[id] || []).map(fragilite).sort((a, b) => a.force - b.force);
+  const suites = (id in profondeur ? enfants[id] || [] : parents(id)).map(fragilite).sort((a, b) => a.force - b.force);
   const suite = suites[0] || { force: 0 };
   return (fragilites[id] = suite.force >= force ? suite : { force, ou: id });
 }
@@ -58,11 +94,11 @@ let recherche = "", vue = null;
 
 // ---------- Arbre : une personne, ses parents, ses grands-parents ----------
 const MOT = { probable: "probable", hypothese: "hypothèse" };
-function carte(id, taille = "") {
+function carte(id, taille = "", mode = "p", lien = "") {
   if (!id || !P[id].n) return `<div class="carte vide ${taille}"><b>?</b><span>À trouver</span></div>`;
   // Un mot trop long pour une petite case serait coupé en deux : on réduit les lettres.
   const long = Math.max(...nomCourt(id).split(/[\s-]/).map((m) => m.length)) > 9 ? "long" : "";
-  return `<a class="carte ${taille} ${long} ${P[id].cert ? "incertain" : ""}" href="#p-${id}"><b>${esc(nomCourt(id))}</b><span>${esc(annees(id))}</span>${P[id].cert ? `<i>${MOT[P[id].cert]}</i>` : ""}</a>`;
+  return `<a class="carte ${taille} ${long} ${P[id].cert ? "incertain" : ""}" href="#${mode}-${id}"><b>${esc(nomCourt(id))}</b>${lien ? `<span>${esc(lien)}</span>` : ""}<span>${esc(annees(id))}</span>${P[id].cert ? `<i>${MOT[P[id].cert]}</i>` : ""}</a>`;
 }
 const pont = `<div class="pont"></div><div class="tige"></div>`;
 function schema(id) {
@@ -76,17 +112,56 @@ function schema(id) {
 const mention = ([, degre, , source]) => `<small>${degre === "doc" ? "" : `${DEGRES[degre]}${source ? ". " : ""}`}${source ? `Source : <a href="${esc(source[1])}" target="_blank" rel="noopener noreferrer">${esc(source[0])}</a>` : ""}</small>`;
 const histoire = (a) => `<li>${esc(a[2])}${mention(a)}</li>`;
 
+// ---------- La famille proche, en groupes ----------
+function groupes(id) {
+  const ps = parents(id);
+  // Deux Robert parmi les parents et grands-parents : on écrit alors le nom au complet.
+  const proches = [...ps, ...ps.flatMap(parents)];
+  const court = (x) => proches.filter((y) => prenom(y) === prenom(x)).length > 1 ? nomCourt(x) : prenom(x);
+  const autour = (ids) => ids.flatMap((x) => fratrie(x).map((y) => [y, frereDe(y, x, court(x))]));
+  const seuls = (l) => { const vus = new Set(); return l.filter(([x]) => x !== id && !vus.has(x) && vus.add(x)); };
+  const simples = (ids) => seuls(ids.map((x) => [x, ""]));
+  const enfantDe = (ids) => seuls(ids.flatMap((x) => enfantsDe(x).map((y) => [y, `enfant ${de(prenom(x))}`])));
+  const oncles = seuls(autour(ps));
+  return {
+    parents: ["Parents", ps.map((x) => [x, genre(x, "mère", "père", "parent")])],
+    fratrie: ["Frères et sœurs", simples(fratrie(id)).map(([x]) => [x, demi(x, id) ? genre(x, "demi-sœur", "demi-frère") : ""])],
+    conjoints: ["Autre parent de ses enfants", simples(conjoints(id))],
+    enfants: ["Enfants", simples(enfantsDe(id))],
+    oncles: ["Oncles et tantes", oncles],
+    cousins: ["Cousins et cousines", enfantDe(oncles.map(([x]) => x))],
+    neveux: ["Neveux et nièces", enfantDe(fratrie(id))],
+    aieux: ["Grands-parents", seuls(ps.flatMap((x) => parents(x).map((y) => [y, `${genre(y, "mère", "père", "parent")} ${de(court(x))}`])))],
+    grandsOncles: ["Grands-oncles et grands-tantes", seuls(autour(ps.flatMap(parents)))],
+  };
+}
+const grille = (l, mode) => `<div class="grille">${l.map(([x, lien]) => carte(x, "", mode, lien)).join("")}</div>`;
+// Dans la fiche, un long groupe reste replié pour ne pas cacher l'histoire.
+const groupe = ([titre, l]) => !l.length ? "" : l.length <= 8 ? `<h2>${titre}</h2>${grille(l, "p")}`
+  : `<details class="famille"><summary><b>${titre}</b><span>${l.length} personnes</span></summary>${grille(l, "p")}</details>`;
+const bascule = (id, mode) => `<nav class="bascule" aria-label="Façon de voir">${[["p", "Son arbre"], ["f", "Sa famille"]].map(([m, t]) => `<a href="#${m}-${id}" ${m === mode ? `aria-current="true"` : ""}>${t}</a>`).join("")}</nav>`;
+function vueFamille(id) {
+  const g = Object.values(groupes(id)).filter(([, l]) => l.length);
+  main.innerHTML = `<section class="bande"><div class="schema">${bascule(id, "f")}
+      <div class="ici"><h1>${esc(nom(id))}</h1><p>${esc(parente(id))}</p></div>
+      <p class="aide sous">Touchez quelqu'un pour voir sa famille.</p></div></section>
+    <div class="cadre">${g.map(([titre, l]) => `<h2>${titre}</h2>${grille(l, "f")}`).join("")}
+      <a class="bouton" href="#p-${id}">Lire la fiche ${esc(de(prenom(id)))}</a>
+      ${id === RACINE ? "" : `<a class="bouton" href="#f-${RACINE}">Revenir à ${esc(prenom(RACINE))}</a>`}</div>`;
+}
+
 function vuePersonne(id) {
-  const p = P[id], f = fragilite(id), es = enfants[id] || [];
+  const p = P[id], f = fragilite(id), es = enfants[id] || [], g = groupes(id);
+  const autres = g.enfants[1].filter(([x]) => !es.includes(x));
   const dates = [["Naissance", p.b || (p.y && String(p.y[0]))], ["Mariage", p.m], ["Décès", p.d || (p.y && String(p.y[1]))], ["Métier", p.j]].filter((d) => d[1]);
-  const conjoint = es[0] && P[es[0]].par.find((x) => x && x !== id && P[x].n);
+  const conjoint = es[0] ? parents(es[0]).find((x) => x !== id) : conjoints(id)[0];
   const mot = f.force === 2 ? "une hypothèse" : "seulement probable";
   const avis = !f.ou ? "" : f.ou === id
-    ? `<b>Pas certain.</b> Que cette personne soit ${mere[id] ? "la mère" : "le père"} ${esc(de(nom(es[0])))} est ${mot}.`
+    ? `<b>Pas certain.</b> Que cette personne soit ${es[0] ? `${mere[id] ? "la mère" : "le père"} ${esc(de(nom(es[0])))}` : `l'enfant ${esc(de(nom(parents(id)[0])))}`} est ${mot}.`
     : `<b>Pas certain.</b> Cette branche passe par <a href="#p-${f.ou}">${esc(nom(f.ou))}</a>, dont le lien avec ${esc(nom(enfant(f.ou)))} est ${mot}.`;
   const histoires = ANECDOTES.filter((a) => a[0] === id);
-  main.innerHTML = `<section class="bande"><div class="schema">
-      ${id === RACINE ? `<p class="aide">Touchez une personne pour voir ses parents et lire son histoire.</p>` : ""}
+  main.innerHTML = `<section class="bande"><div class="schema">${bascule(id, "p")}
+      ${id === RACINE ? `<p class="aide">Touchez une personne pour voir ses parents et lire son histoire. Pour les oncles, tantes, frères et sœurs, touchez « Sa famille ».</p>` : ""}
       ${schema(id)}
       <div class="ici"><h1>${esc(nom(id))}</h1><p>${esc(parente(id))}</p></div>
       ${es.length ? `<div class="tige"></div><div class="rang">Son enfant dans l'arbre</div><div class="bas">${es.map((x) => carte(x)).join("")}</div>` : ""}
@@ -94,7 +169,7 @@ function vuePersonne(id) {
     <article class="cadre">
       ${avis ? `<p class="avis">${avis}</p>` : ""}
       ${dates.length ? `<dl class="dates">${dates.map(([t, v]) => `<div><dt>${t}</dt><dd>${esc(v)}</dd></div>`).join("")}${conjoint ? `<div><dt>${es[0] === RACINE ? "Autre parent" : "En couple avec"}</dt><dd><a href="#p-${conjoint}">${esc(nom(conjoint))}</a></dd></div>` : ""}</dl>` : ""}
-      ${FRATRIES[id]?.length ? `<h2>Frères et sœurs</h2><ul class="fratrie">${FRATRIES[id].map(([n, note]) => `<li><b>${esc(n)}</b>${note ? `<span>${esc(note)}</span>` : ""}</li>`).join("")}</ul>` : ""}
+      ${groupe(g.fratrie)}${groupe([es.length ? "Ses autres enfants" : "Ses enfants", autres])}${groupe(g.oncles)}
       ${histoires.length || p.f ? `<h2>Son histoire</h2><ul class="histoires">${histoires.map(histoire).join("")}${(p.f || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
       ${id === "roger" ? `<a class="bouton" href="#roger">D'où venait Roger?</a>` : ""}
       ${p.s ? `<details><summary>D'où viennent ces informations?</summary><ul class="sources">${p.s.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a></li>`).join("")}</ul></details>` : ""}
@@ -120,9 +195,9 @@ function lister() {
     return;
   }
   const contient = (t) => mots.every((m) => sansAccent(t).includes(m));
-  const foin = (id) => { const p = P[id]; return [p.n, p.b, p.m, p.d, p.j, p.y?.join(" "), ...(p.t || []), ...(p.f || []), ...ANECDOTES.filter((a) => a[0] === id).map((a) => a[2]), ...(FRATRIES[id] || []).flat()].join(" "); };
+  const foin = (id) => { const p = P[id]; return [p.n, p.b, p.m, p.d, p.j, p.y?.join(" "), ...(p.t || []), ...(p.f || []), ...ANECDOTES.filter((a) => a[0] === id).map((a) => a[2])].join(" "); };
   // Ceux dont le nom correspond passent avant ceux dont seule l'histoire correspond.
-  const ids = connus.filter((id) => contient(foin(id))).sort((a, b) => contient(nom(b)) - contient(nom(a)) || profondeur[a] - profondeur[b]);
+  const ids = connus.filter((id) => contient(foin(id))).sort((a, b) => contient(nom(b)) - contient(nom(a)) || generation(a) - generation(b));
   $("#compte").textContent = ids.length ? `${ids.length} personne${ids.length > 1 ? "s" : ""}` : "Personne ne correspond. Essayez un autre mot.";
   $("#resultats").innerHTML = ids.map(ligne).join("");
 }
@@ -144,7 +219,7 @@ function vueRoger() {
 
 // ---------- Tout l'arbre d'un coup ----------
 function vueComplet() {
-  main.innerHTML = `<section class="bande"><p class="aide">Glissez pour vous déplacer, pincez pour zoomer. Touchez une personne pour l'ouvrir.</p>
+  main.innerHTML = `<section class="bande"><p class="aide">Glissez pour vous déplacer, pincez pour zoomer. Touchez une personne pour l'ouvrir. Cette vue montre seulement les ancêtres directs.</p>
     <div class="complet"><svg id="carte" role="group" aria-label="Tout l'arbre"><g id="plan"></g></svg><div class="zoom"><button data-zoom="1.4" aria-label="Agrandir">+</button><button data-zoom="0.71" aria-label="Réduire">−</button><button data-zoom="tout">Tout voir</button></div></div>
     <p class="aide">Contour pointillé : lien pas certain.</p></section>`;
   dessinerComplet();
@@ -221,7 +296,7 @@ function toutVoir() {
 
 
 // ---------- Navigation ----------
-// Adresses : #arbre, #p-roger, #chercher, #histoires, #roger, #complet. Les anciennes marchent encore.
+// Adresses : #arbre, #p-roger (fiche), #f-roger (famille), #chercher, #histoires, #roger, #complet. Les anciennes marchent encore.
 const ANCIENNES = { personnes: "chercher", lignees: "chercher", anecdotes: "histoires" };
 let premiere = true;
 function router() {
@@ -233,8 +308,8 @@ function router() {
   else if (page === "roger") { vueRoger(); titre = "D'où venait Roger?"; onglet = "histoires"; }
   else if (page === "complet") { vueComplet(); titre = "Tout l'arbre"; onglet = "arbre"; }
   else {
-    const qui = Object.hasOwn(P, id ?? "") && P[id].n && id in profondeur ? id : RACINE;
-    vuePersonne(qui); titre = qui === RACINE ? "" : nom(qui); onglet = "arbre";
+    const qui = Object.hasOwn(P, id ?? "") && connus.includes(id) ? id : RACINE;
+    page === "f" ? vueFamille(qui) : vuePersonne(qui); titre = qui === RACINE ? "" : nom(qui); onglet = "arbre";
   }
   document.title = (titre ? titre + " · " : "") + "L'arbre des Quessy";
   document.querySelectorAll("[data-onglet]").forEach((a) => a.dataset.onglet === onglet ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));

@@ -1,6 +1,6 @@
 // Réseau d'abord, copie locale si on est hors ligne : une mise à jour paraît dès la prochaine ouverture.
 const CACHE = "arbre-quessy";
-const FICHIERS = ["./", "index.html", "style.css", "app.js", "donnees.js", "anecdotes.js", "manifest.webmanifest", "icone.svg", "icone-192.png", "icone-512.png", "fonts/playfair.woff2", "fonts/source-sans.woff2"];
+const FICHIERS = ["./", "index.html", "style.css", "app.js", "donnees.js", "proches.js", "anecdotes.js", "manifest.webmanifest", "icone.svg", "icone-192.png", "icone-512.png", "fonts/playfair.woff2", "fonts/source-sans.woff2"];
 self.addEventListener("install", (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FICHIERS))); });
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", (e) => {
