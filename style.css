@@ -64,6 +64,34 @@ a.carte:hover{border-color:var(--or);border-style:solid}
 .bascule a[aria-current]{background:#fff;color:#003da5}
 .bascule a:focus-visible{outline-offset:-4px}
 
+/* Médaillons, images et vedettes */
+.medaillon{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;margin:0 auto 2px;object-fit:cover;background:var(--f);color:#fff;font:700 16px/1 "Playfair Display",Georgia,serif}
+.carte{align-items:center;text-align:center;box-shadow:0 1px 3px #0a1a3f26}
+.carte.petite:not(.vide){border-top:4px solid var(--f)}
+.carte.petite.incertain{border-top:2px dashed var(--or)}
+.ici .medaillon{width:64px;height:64px;font-size:26px;margin-bottom:6px;border:2px solid var(--or)}
+.ici{view-transition-name:personne;background:#ffffff12}
+figure{margin:20px 0}
+figure img{display:block;width:100%;height:auto;max-height:420px;object-fit:cover;border-radius:12px;background:var(--doux)}
+figcaption{font-size:15px;color:var(--pale);margin-top:6px}
+figcaption a{color:inherit}
+.vedette{background:var(--doux);border-radius:14px;padding:16px 18px 18px;margin:4px 0 14px}
+.vedette p{margin:10px 0}.vedette>p:not(.etiquette){font-size:18px}
+.vedette small{display:block;font-size:15px;color:var(--pale);overflow-wrap:anywhere}.vedette small a{color:inherit}
+.etiquette{font:800 22px/1.2 "Playfair Display",Georgia,serif;margin-top:0!important}
+.de{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--pale);min-height:48px;line-height:1.25}
+.de .medaillon{margin:0}.de b{display:block;font-size:18px;color:var(--lien)}
+.autre{min-height:48px;margin-top:14px;padding:0 18px;border:2px solid var(--lien);border-radius:10px;background:none;color:var(--lien);font-weight:600;cursor:pointer}
+.invitation{display:block;background:var(--champ);color:#fff;text-decoration:none;border-radius:14px;padding:18px;margin-bottom:24px;border-left:0}
+.invitation b{display:block;font:800 24px/1.2 "Playfair Display",Georgia,serif}.invitation span{color:#dbe4f7}
+.voyage ol{list-style:none;margin:14px 0 0;padding:0}
+.voyage li{position:relative;padding:0 0 22px;margin:0}
+.voyage li::before{content:"";position:absolute;left:19px;top:48px;bottom:0;width:2px;background:var(--trait)}
+.voyage li p{margin:2px 0 0 52px;max-width:56ch}
+.voyage section{margin-top:34px}.voyage h2{font-size:28px;margin:0 0 6px}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+::view-transition-group(personne){animation-duration:.28s}
+
 /* Tout l'arbre */
 .complet{position:relative;max-width:1240px;margin:0 auto 10px}
 #carte{width:100%;height:calc(100dvh - 290px);min-height:320px;display:block;background:#ffffff0d;border-radius:10px;touch-action:none;cursor:grab}
@@ -85,8 +113,7 @@ a.carte:hover{border-color:var(--or);border-style:solid}
 .dates div{display:grid;grid-template-columns:108px 1fr;gap:12px}
 .dates dt{color:var(--pale)}.dates dd{margin:0;font-weight:600}
 .histoires,.preuves,.sources{list-style:none;margin:0;padding:0}
-.histoires li{padding:14px 0;border-top:1px solid var(--trait);max-width:62ch}
-.histoires li:first-child{border-top:0}
+.histoires li{padding:14px 16px;margin-top:10px;background:var(--doux);border-radius:12px}
 .histoires small{display:block;font-size:15px;color:var(--pale);margin-top:4px;overflow-wrap:anywhere}
 .histoires small a{color:inherit}
 .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px;margin:10px 0 4px}

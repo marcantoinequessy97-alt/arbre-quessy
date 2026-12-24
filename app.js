@@ -1,6 +1,7 @@
 import { P, RACINE, FAMILLES, LIGNEES, ROGER } from "./donnees.js";
 import { PROCHES } from "./proches.js";
 import { ANECDOTES, DEGRES } from "./anecdotes.js";
+import { PORTRAITS, IMAGES } from "./photos.js";
 
 const $ = (s) => document.querySelector(s);
 const main = $("#contenu");
@@ -93,12 +94,15 @@ const douteux = (id) => fragilite(id).force > 0;
 let recherche = "", vue = null;
 
 // ---------- Arbre : une personne, ses parents, ses grands-parents ----------
+// La photo de la personne si la famille en a donné une, sinon ses initiales à la couleur de sa famille
+const initiales = (id) => { const m = nomCourt(id).split(" "); return m[0][0] + (m.length > 1 ? m[m.length - 1].replace(/^(d'|St-)/, "")[0] : ""); };
+const medaillon = (id) => PORTRAITS[id] ? `<img class="medaillon" src="${esc(PORTRAITS[id].src)}" alt="">` : `<em class="medaillon" style="--f:${couleur(id)}" aria-hidden="true">${esc(initiales(id))}</em>`;
 const MOT = { probable: "probable", hypothese: "hypothèse" };
 function carte(id, taille = "", mode = "p", lien = "") {
   if (!id || !P[id].n) return `<div class="carte vide ${taille}"><b>?</b><span>À trouver</span></div>`;
   // Un mot trop long pour une petite case serait coupé en deux : on réduit les lettres.
   const long = Math.max(...nomCourt(id).split(/[\s-]/).map((m) => m.length)) > 9 ? "long" : "";
-  return `<a class="carte ${taille} ${long} ${P[id].cert ? "incertain" : ""}" href="#${mode}-${id}"><b>${esc(nomCourt(id))}</b>${lien ? `<span>${esc(lien)}</span>` : ""}<span>${esc(annees(id))}</span>${P[id].cert ? `<i>${MOT[P[id].cert]}</i>` : ""}</a>`;
+  return `<a class="carte ${taille} ${long} ${P[id].cert ? "incertain" : ""}" href="#${mode}-${id}" style="--f:${couleur(id)}">${taille && !PORTRAITS[id] ? "" : medaillon(id)}<b>${esc(nomCourt(id))}</b>${lien ? `<span>${esc(lien)}</span>` : ""}<span>${esc(annees(id))}</span>${P[id].cert ? `<i>${MOT[P[id].cert]}</i>` : ""}</a>`;
 }
 const pont = `<div class="pont"></div><div class="tige"></div>`;
 function schema(id) {
@@ -111,6 +115,45 @@ function schema(id) {
 }
 const mention = ([, degre, , source]) => `<small>${degre === "doc" ? "" : `${DEGRES[degre]}${source ? ". " : ""}`}${source ? `Source : <a href="${esc(source[1])}" target="_blank" rel="noopener noreferrer">${esc(source[0])}</a>` : ""}</small>`;
 const histoire = (a) => `<li>${esc(a[2])}${mention(a)}</li>`;
+
+// ---------- Images et histoires en vedette ----------
+// L'image choisie pour la personne, sinon celle d'un lieu de sa vie
+function imageDe(id) {
+  const p = P[id], lieux = [p.b, p.m, p.d].filter(Boolean);
+  return IMAGES.find((i) => i.qui?.includes(id)) || lieux.map((t) => IMAGES.find((i) => i.lieux?.some((l) => t.split(", ").slice(1).join(", ").startsWith(l)))).find(Boolean);
+}
+const figure = (i) => !i ? "" : `<figure><img src="${esc(i.src)}" alt="${esc(i.alt)}" loading="lazy" width="${i.w}" height="${i.h}"><figcaption>${esc(i.legende)} <a href="${esc(i.credit[1])}" target="_blank" rel="noopener noreferrer">${esc(i.credit[0])}</a></figcaption></figure>`;
+let dernier = -1;
+function auHasard() {
+  let n; do n = Math.floor(Math.random() * ANECDOTES.length); while (n === dernier);
+  dernier = n;
+  const a = ANECDOTES[n];
+  return `<p class="etiquette">Le saviez-vous?</p><a class="de" href="#p-${a[0]}">${medaillon(a[0])}<span><b>${esc(nomCourt(a[0]))}</b>${esc(parente(a[0]))}</span></a><p>${esc(a[2])}</p>${mention(a)}<button class="autre" data-autre>Une autre histoire</button>`;
+}
+const vedettes = () => `<section class="vedette" aria-live="polite">${auHasard()}</section>
+  <a class="invitation" href="#voyage"><b>Le voyage des Quessy</b><span>De l'Irlande à aujourd'hui, une génération à la fois</span></a>`;
+
+// ---------- Le voyage des Quessy ----------
+const CHAPITRES = [
+  ["L'Acadie", "Roger, un Irlandais, se marie à Port-Royal en 1668. La famille vit en Acadie pendant près d'un siècle.", ["roger", "jean2", "jean3"]],
+  ["Batiscan, après la déportation", "Chassés d'Acadie, les Quessy recommencent leur vie au bord du Saint-Laurent.", ["josephq", "joachim"]],
+  ["Saint-Narcisse", "La famille quitte les vieilles terres de Batiscan pour une paroisse toute neuve, un peu plus loin du fleuve.", ["lubin", "gedeon", "po"]],
+  ["Un détour par le Connecticut", "Vers 1896, les parents de Walter sont à Waterbury, aux États-Unis. Ils reviennent ensuite à Saint-Narcisse.", ["walter"]],
+  ["De Shawinigan-Sud à aujourd'hui", "Benoit meurt à Shawinigan-Sud, où son fils Robert s'est marié en 1965.", ["benoit", "robert", "nathalie", "marc"]],
+];
+function vueVoyage() {
+  const vues = new Set();
+  main.innerHTML = `<div class="cadre voyage"><h1>Le voyage des Quessy</h1><p class="pale">Treize générations, de père ou de mère en enfant. Touchez quelqu'un pour ouvrir sa fiche.</p>
+    ${CHAPITRES.map(([titre, texte, ids]) => {
+      const image = ids.map(imageDe).find((i) => i && !vues.has(i));
+      vues.add(image);
+      return `<section><h2>${titre}</h2><p>${esc(texte)}</p>${figure(image)}<ol>${ids.map((id) => {
+        const a = ANECDOTES.find((x) => x[0] === id && x[1] === "doc")?.[2] || P[id].f?.[0] || "";
+        return `<li><a class="de" href="#p-${id}">${medaillon(id)}<span><b>${esc(nomCourt(id))}</b>${esc(annees(id))}</span></a><p>${esc(a)}</p></li>`;
+      }).join("")}</ol></section>`;
+    }).join("")}
+    <a class="bouton" href="#arbre">Revenir à l'arbre</a></div>`;
+}
 
 // ---------- La famille proche, en groupes ----------
 function groupes(id) {
@@ -143,7 +186,7 @@ const bascule = (id, mode) => `<nav class="bascule" aria-label="Façon de voir">
 function vueFamille(id) {
   const g = Object.values(groupes(id)).filter(([, l]) => l.length);
   main.innerHTML = `<section class="bande"><div class="schema">${bascule(id, "f")}
-      <div class="ici"><h1>${esc(nom(id))}</h1><p>${esc(parente(id))}</p></div>
+      <div class="ici">${medaillon(id)}<h1>${esc(nom(id))}</h1><p>${esc(parente(id))}</p></div>
       <p class="aide sous">Touchez quelqu'un pour voir sa famille.</p></div></section>
     <div class="cadre">${g.map(([titre, l]) => `<h2>${titre}</h2>${grille(l, "f")}`).join("")}
       <a class="bouton" href="#p-${id}">Lire la fiche ${esc(de(prenom(id)))}</a>
@@ -163,12 +206,14 @@ function vuePersonne(id) {
   main.innerHTML = `<section class="bande"><div class="schema">${bascule(id, "p")}
       ${id === RACINE ? `<p class="aide">Touchez une personne pour voir ses parents et lire son histoire. Pour les oncles, tantes, frères et sœurs, touchez « Sa famille ».</p>` : ""}
       ${schema(id)}
-      <div class="ici"><h1>${esc(nom(id))}</h1><p>${esc(parente(id))}</p></div>
+      <div class="ici">${medaillon(id)}<h1>${esc(nom(id))}</h1><p>${esc(parente(id))}</p></div>
       ${es.length ? `<div class="tige"></div><div class="rang">Son enfant dans l'arbre</div><div class="bas">${es.map((x) => carte(x)).join("")}</div>` : ""}
     </div></section>
     <article class="cadre">
+      ${id === RACINE ? vedettes() : ""}
       ${avis ? `<p class="avis">${avis}</p>` : ""}
       ${dates.length ? `<dl class="dates">${dates.map(([t, v]) => `<div><dt>${t}</dt><dd>${esc(v)}</dd></div>`).join("")}${conjoint ? `<div><dt>${es[0] === RACINE ? "Autre parent" : "En couple avec"}</dt><dd><a href="#p-${conjoint}">${esc(nom(conjoint))}</a></dd></div>` : ""}</dl>` : ""}
+      ${id === RACINE ? "" : figure(imageDe(id))}
       ${groupe(g.fratrie)}${groupe([es.length ? "Ses autres enfants" : "Ses enfants", autres])}${groupe(g.oncles)}
       ${histoires.length || p.f ? `<h2>Son histoire</h2><ul class="histoires">${histoires.map(histoire).join("")}${(p.f || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
       ${id === "roger" ? `<a class="bouton" href="#roger">D'où venait Roger?</a>` : ""}
@@ -206,7 +251,8 @@ function lister() {
 function vueHistoires() {
   const ids = [...new Set(ANECDOTES.map((a) => a[0]))];
   main.innerHTML = `<div class="cadre"><h1>Histoires</h1>
-    <p class="pale">Ce qu'on a trouvé de plus surprenant sur la famille. Touchez un nom pour voir la personne dans l'arbre.</p>
+    <p class="pale">Touchez un nom pour voir la personne dans l'arbre.</p>
+    ${vedettes()}
     <a class="ligne une" href="#roger"><b>D'où venait Roger, le premier Quessy?</b><span>Ce qu'on sait, et ce qu'on devine</span></a>
     ${ids.map((id) => `<section class="qui">${ligne(id)}<ul class="histoires">${ANECDOTES.filter((a) => a[0] === id).map(histoire).join("")}</ul></section>`).join("")}</div>`;
 }
@@ -296,7 +342,7 @@ function toutVoir() {
 
 
 // ---------- Navigation ----------
-// Adresses : #arbre, #p-roger (fiche), #f-roger (famille), #chercher, #histoires, #roger, #complet. Les anciennes marchent encore.
+// Adresses : #arbre, #p-roger (fiche), #f-roger (famille), #chercher, #histoires, #roger, #voyage, #complet. Les anciennes marchent encore.
 const ANCIENNES = { personnes: "chercher", lignees: "chercher", anecdotes: "histoires" };
 let premiere = true;
 function router() {
@@ -306,6 +352,7 @@ function router() {
   if (page === "chercher") { vueChercher(); titre = "Chercher"; }
   else if (page === "histoires") { vueHistoires(); titre = "Histoires"; }
   else if (page === "roger") { vueRoger(); titre = "D'où venait Roger?"; onglet = "histoires"; }
+  else if (page === "voyage") { vueVoyage(); titre = "Le voyage des Quessy"; onglet = "histoires"; }
   else if (page === "complet") { vueComplet(); titre = "Tout l'arbre"; onglet = "arbre"; }
   else {
     const qui = Object.hasOwn(P, id ?? "") && connus.includes(id) ? id : RACINE;
@@ -317,12 +364,21 @@ function router() {
   if (!premiere) main.focus({ preventScroll: true });
   premiere = false;
 }
-addEventListener("hashchange", router);
+// La case touchée glisse jusqu'à sa place dans la nouvelle page, sauf si l'appareil demande moins d'animations.
+let touchee = null;
+addEventListener("hashchange", () => {
+  const case_ = touchee; touchee = null;
+  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return router();
+  if (case_?.isConnected) { const ici = $(".ici"); if (ici) ici.style.viewTransitionName = "none"; case_.style.viewTransitionName = "personne"; }
+  document.startViewTransition(router).finished.catch(() => {});
+});
 document.addEventListener("click", (e) => {
-  const c = e.target.closest?.("[data-va],[data-zoom],.saut");
+  touchee = e.target.closest?.("a.carte") || null;
+  const c = e.target.closest?.("[data-va],[data-zoom],[data-autre],.saut");
   if (!c) return;
   const d = c.dataset;
   if (d.va) { if (P[d.va].n) location.hash = `#p-${d.va}`; }
+  else if ("autre" in d) { const v = c.closest(".vedette"); v.innerHTML = auHasard(); v.querySelector("button").focus({ preventScroll: true }); }
   else if (d.zoom) { const r = $("#carte").getBoundingClientRect(); d.zoom === "tout" ? toutVoir() : zoomer(+d.zoom, r.width / 2, r.height / 2); }
   else { e.preventDefault(); main.focus(); }
 });
