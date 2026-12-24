@@ -119,9 +119,16 @@ const histoire = (a) => `<li>${esc(a[2])}${mention(a)}</li>`;
 // ---------- Images et histoires en vedette ----------
 // L'image choisie pour la personne, sinon celle d'un lieu de sa vie
 function imageDe(id) {
-  const p = P[id], lieux = [p.b, p.m, p.d].filter(Boolean);
-  return IMAGES.find((i) => i.qui?.includes(id)) || lieux.map((t) => IMAGES.find((i) => i.lieux?.some((l) => t.split(", ").slice(1).join(", ").startsWith(l)))).find(Boolean);
+  const p = P[id], choisie = IMAGES.find((i) => i.qui.includes(id));
+  if (choisie) return choisie;
+  for (const t of [p.b, p.m, p.d]) {
+    const lieu = t?.split(", ").slice(1).join(", ");
+    const ici = lieu ? IMAGES.filter((i) => i.lieux.some((l) => lieu.startsWith(l))) : [];
+    // Plusieurs images d'un même lieu : on les répartit entre les personnes.
+    if (ici.length) return ici[[...id].reduce((n, c) => n + c.charCodeAt(0), 0) % ici.length];
+  }
 }
+const image = (cle) => IMAGES.find((i) => i.id === cle);
 const figure = (i) => !i ? "" : `<figure><img src="${esc(i.src)}" alt="${esc(i.alt)}" loading="lazy" width="${i.w}" height="${i.h}"><figcaption>${esc(i.legende)} <a href="${esc(i.credit[1])}" target="_blank" rel="noopener noreferrer">${esc(i.credit[0])}</a></figcaption></figure>`;
 let dernier = -1;
 function auHasard() {
@@ -131,27 +138,22 @@ function auHasard() {
   return `<p class="etiquette">Le saviez-vous?</p><a class="de" href="#p-${a[0]}">${medaillon(a[0])}<span><b>${esc(nomCourt(a[0]))}</b>${esc(parente(a[0]))}</span></a><p>${esc(a[2])}</p>${mention(a)}<button class="autre" data-autre>Une autre histoire</button>`;
 }
 const vedettes = () => `<section class="vedette" aria-live="polite">${auHasard()}</section>
-  <a class="invitation" href="#voyage"><b>Le voyage des Quessy</b><span>De l'Irlande à aujourd'hui, une génération à la fois</span></a>`;
+  <a class="invitation" href="#voyage"><img src="${image("canot").src}" alt=""><b>Le voyage des Quessy</b><span>De l'Irlande à aujourd'hui, une génération à la fois</span></a>`;
 
 // ---------- Le voyage des Quessy ----------
 const CHAPITRES = [
-  ["L'Acadie", "Roger, un Irlandais, se marie à Port-Royal en 1668. La famille vit en Acadie pendant près d'un siècle.", ["roger", "jean2", "jean3"]],
-  ["Batiscan, après la déportation", "Chassés d'Acadie, les Quessy recommencent leur vie au bord du Saint-Laurent.", ["josephq", "joachim"]],
-  ["Saint-Narcisse", "La famille quitte les vieilles terres de Batiscan pour une paroisse toute neuve, un peu plus loin du fleuve.", ["lubin", "gedeon", "po"]],
-  ["Un détour par le Connecticut", "Vers 1896, les parents de Walter sont à Waterbury, aux États-Unis. Ils reviennent ensuite à Saint-Narcisse.", ["walter"]],
-  ["De Shawinigan-Sud à aujourd'hui", "Benoit meurt à Shawinigan-Sud, où son fils Robert s'est marié en 1965.", ["benoit", "robert", "nathalie", "marc"]],
+  ["L'Acadie", "Roger, un Irlandais, se marie à Port-Royal en 1668. La famille vit en Acadie pendant près d'un siècle.", ["roger", "jean2", "jean3"], "acadie"],
+  ["Batiscan, après la déportation", "Chassés d'Acadie, les Quessy recommencent leur vie au bord du Saint-Laurent.", ["josephq", "joachim"], "deportation"],
+  ["Saint-Narcisse", "La famille quitte les vieilles terres de Batiscan pour une paroisse toute neuve, un peu plus loin du fleuve.", ["lubin", "gedeon", "po"], "narcisse"],
+  ["Un détour par le Connecticut", "Vers 1896, les parents de Walter sont à Waterbury, aux États-Unis. Ils reviennent ensuite à Saint-Narcisse.", ["walter"], "waterbury"],
+  ["De Shawinigan-Sud à aujourd'hui", "Benoit meurt à Shawinigan-Sud, où son fils Robert s'est marié en 1965.", ["benoit", "robert", "nathalie", "marc"], "shawinigan"],
 ];
 function vueVoyage() {
-  const vues = new Set();
   main.innerHTML = `<div class="cadre voyage"><h1>Le voyage des Quessy</h1><p class="pale">Treize générations, de père ou de mère en enfant. Touchez quelqu'un pour ouvrir sa fiche.</p>
-    ${CHAPITRES.map(([titre, texte, ids]) => {
-      const image = ids.map(imageDe).find((i) => i && !vues.has(i));
-      vues.add(image);
-      return `<section><h2>${titre}</h2><p>${esc(texte)}</p>${figure(image)}<ol>${ids.map((id) => {
+    ${CHAPITRES.map(([titre, texte, ids, cle]) => `<section><h2>${titre}</h2><p>${esc(texte)}</p>${figure(image(cle))}<ol>${ids.map((id) => {
         const a = ANECDOTES.find((x) => x[0] === id && x[1] === "doc")?.[2] || P[id].f?.[0] || "";
         return `<li><a class="de" href="#p-${id}">${medaillon(id)}<span><b>${esc(nomCourt(id))}</b>${esc(annees(id))}</span></a><p>${esc(a)}</p></li>`;
-      }).join("")}</ol></section>`;
-    }).join("")}
+      }).join("")}</ol></section>`).join("")}
     <a class="bouton" href="#arbre">Revenir à l'arbre</a></div>`;
 }
 

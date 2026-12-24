@@ -83,6 +83,7 @@ figcaption a{color:inherit}
 .de .medaillon{margin:0}.de b{display:block;font-size:18px;color:var(--lien)}
 .autre{min-height:48px;margin-top:14px;padding:0 18px;border:2px solid var(--lien);border-radius:10px;background:none;color:var(--lien);font-weight:600;cursor:pointer}
 .invitation{display:block;background:var(--champ);color:#fff;text-decoration:none;border-radius:14px;padding:18px;margin-bottom:24px;border-left:0}
+.invitation{overflow:hidden}.invitation img{display:block;width:calc(100% + 36px);max-width:none;height:150px;object-fit:cover;object-position:50% 60%;margin:-18px -18px 14px}
 .invitation b{display:block;font:800 24px/1.2 "Playfair Display",Georgia,serif}.invitation span{color:#dbe4f7}
 .voyage ol{list-style:none;margin:14px 0 0;padding:0}
 .voyage li{position:relative;padding:0 0 22px;margin:0}
