@@ -3,7 +3,8 @@
 :root{color-scheme:light dark;
   --fond:light-dark(#fff,#0a1a3f);--encre:light-dark(#0f1a33,#eef2fb);--champ:light-dark(#003da5,#06215c);
   --carte:light-dark(#fff,#13285a);--doux:light-dark(#eef3fc,#102552);--trait:light-dark(#c3d0ec,#3a5596);
-  --pale:light-dark(#53607a,#a9b6d6);--lien:light-dark(#003da5,#a9c4ff);--or:#e8b100;--bas:64px}
+  --pale:light-dark(#53607a,#a9b6d6);--lien:light-dark(#003da5,#a9c4ff);--or:#ffc233;--bas:64px;
+  --t0:#d9482b;--t1:#0f7f78;--t2:#7a3fc4;--t3:#b9560a;--t4:#e8b100}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -20,8 +21,8 @@ main:focus{outline:none}
 
 .tete{background:var(--champ);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 10px}
 .titre{font:800 24px/1.2 "Playfair Display",Georgia,serif;color:#fff;text-decoration:none}
-.onglets{position:fixed;z-index:5;inset:auto 0 0;height:calc(var(--bas) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(3,1fr);background:var(--carte);border-top:1px solid var(--trait)}
-.onglets a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:15px;text-decoration:none;color:var(--pale)}
+.onglets{position:fixed;z-index:5;inset:auto 0 0;height:calc(var(--bas) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(5,1fr);background:var(--carte);border-top:1px solid var(--trait)}
+.onglets a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13.5px;text-decoration:none;color:var(--pale)}
 .onglets svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .onglets a[aria-current]{color:var(--lien);font-weight:700}
 @media(min-width:760px){
@@ -34,7 +35,7 @@ main:focus{outline:none}
 }
 
 /* Arbre : grands-parents, parents, personne, enfant */
-.bande{background:var(--champ);color:#fff;padding:10px 12px 22px}
+.bande{background:radial-gradient(120% 90% at 50% 0,light-dark(#2a6fe0,#1a4590),transparent 70%),var(--champ);color:#fff;padding:10px 12px 22px}
 .schema{max-width:680px;margin:0 auto;text-align:center}
 .aide{text-align:center;color:#dbe4f7;margin:0 auto 12px;max-width:46ch}
 .rang{font-size:15px;color:#dbe4f7;margin:0 0 6px}
@@ -150,3 +151,108 @@ summary{min-height:48px;display:flex;align-items:center;cursor:pointer;color:var
   .carte.petite b{font-size:13.5px}.carte.petite.long b{font-size:11.5px}
 }
 @media(max-width:345px){.carte.petite b{font-size:12.5px}.carte.petite.long b{font-size:10.5px}.carte.petite span{font-size:12px}}
+
+/* Accueil */
+.gros{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 22px;border:0;border-radius:999px;background:var(--or);color:#2b1c00;font-weight:700;font-size:18px;text-decoration:none;cursor:pointer;transition:transform .15s}
+.gros:active,.tuiles a:active,.carte:active,.choix button:active{transform:scale(.96)}
+.heros{position:relative;overflow:hidden;min-height:min(62dvh,480px);display:flex;align-items:flex-end;background:#0b2f6b;color:#fff}
+.diapos,.diapos img{position:absolute;inset:0;width:100%;height:100%}
+.diapos img{object-fit:cover;opacity:0;animation:diapo calc(var(--total)*6s) infinite;animation-delay:calc(var(--n)*6s - 1s)}
+.heros::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 25%,#07204ed9 85%)}
+.accroche{position:relative;z-index:2;padding:24px 20px 28px;max-width:760px;margin:0 auto;width:100%}
+.accroche{text-shadow:0 1px 12px #07204e}.accroche .gros{text-shadow:none}.accroche h1{font-size:clamp(34px,10vw,56px);font-weight:800}
+.accroche p{font-size:19px;max-width:34ch;margin:10px 0 18px}
+.feuilles svg{position:absolute;z-index:1;top:-30px;left:calc(var(--i)*11.5% + 2%);width:calc(16px + var(--i)*2px);fill:#f0763a;opacity:.85;animation:feuille calc(8s + var(--i)*.9s) linear infinite;animation-delay:calc(var(--i)*-2.3s)}
+.feuilles svg:nth-child(3n){fill:#ffc233}.feuilles svg:nth-child(3n+1){fill:#d9482b}
+@keyframes diapo{0%{opacity:0;transform:scale(1)}4%,20%{opacity:1}25%{opacity:0;transform:scale(1.14)}100%{opacity:0}}
+@keyframes feuille{to{transform:translate(60px,620px) rotate(420deg)}}
+.tuiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tuiles a{position:relative;overflow:hidden;border-radius:18px;background:var(--c);color:#fff;text-decoration:none;padding-bottom:14px;line-height:1.25;transition:transform .15s;animation:monte .5s both}
+.tuiles a:nth-child(2){animation-delay:.08s}.tuiles a:nth-child(3){animation-delay:.16s}.tuiles a:nth-child(4){animation-delay:.24s}
+.tuiles img{display:block;width:100%;height:104px;object-fit:cover;margin-bottom:10px;transition:transform .5s}
+.tuiles a:hover img{transform:scale(1.08)}
+.tuiles b{display:block;font:800 22px/1.15 "Playfair Display",Georgia,serif;padding:0 14px}.tuiles span{display:block;padding:2px 14px 0;font-size:16px}
+@media(min-width:760px){.tuiles{grid-template-columns:repeat(4,1fr)}}
+.chemin{display:flex;gap:6px;overflow-x:auto;margin:10px -16px 6px;padding:6px 16px 12px;scroll-snap-type:x proximity}
+.chemin a{position:relative;flex:0 0 84px;scroll-snap-align:start;text-align:center;text-decoration:none;color:var(--encre);line-height:1.2;animation:monte .45s both;animation-delay:calc(min(var(--i),12)*.07s)}
+.chemin a+a::before{content:"";position:absolute;top:28px;right:calc(50% + 32px);width:26px;height:3px;border-radius:2px;background:var(--or)}
+.chemin.libre a+a::before{display:none}
+.chemin .medaillon{width:58px;height:58px;font-size:21px;margin-bottom:6px;position:relative}
+.chemin b{display:block;font-size:15px;overflow-wrap:anywhere}.chemin span{font-size:14px;color:var(--pale)}
+.hasard{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;margin:18px 0;padding:10px 18px;border:0;border-radius:18px;background:linear-gradient(100deg,#d9482b,#b9560a);color:#fff;font-size:19px;text-align:left;cursor:pointer}
+.hasard span{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:#fff;color:#d9482b;font:800 28px/1 "Playfair Display",Georgia,serif;animation:balance 2.6s infinite}
+.hasard:disabled span{animation:tourne .5s linear infinite}
+@keyframes balance{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-14deg)}84%{transform:rotate(12deg)}92%{transform:rotate(-6deg)}}
+@keyframes tourne{to{transform:rotate(360deg)}}
+@keyframes monte{from{opacity:0;transform:translateY(18px)}}
+
+/* Arbre animé : les parents, puis les grands-parents */
+.schema .cote>.carte{animation:monte .4s .08s both}.schema .deux .deux .carte{animation:monte .4s .2s both}
+.pont,.tige{animation:trait .35s .1s both;transform-origin:50% 100%}
+@keyframes trait{from{opacity:0;transform:scaleY(0)}}
+.carte{transition:transform .15s}
+@supports (animation-timeline:view()){.histoires li,.cadre figure,.grille .carte,.qui{animation:monte linear both;animation-timeline:view();animation-range:entry 0% entry 70%}}
+
+/* Le voyage */
+.cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.recit{position:fixed;inset:0;z-index:20;background:#07142f;color:#fff}
+.pages{display:flex;height:100%;overflow:auto hidden;scroll-snap-type:x mandatory;scrollbar-width:none;outline-offset:-4px}
+.pages::-webkit-scrollbar{display:none}
+.page{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;display:flex;align-items:flex-end}
+.page>img{position:absolute;inset:0;width:100%;height:68%;object-fit:cover}
+.page.active>img{animation:approche 14s ease-out both}
+@keyframes approche{from{transform:scale(1.02)}to{transform:scale(1.18)}}
+.page::after{content:"";position:absolute;inset:0;background:linear-gradient(#07142f99,transparent 18%,transparent 34%,#07142f 67%)}
+.texte{position:relative;z-index:1;background:linear-gradient(transparent,#07142fc7 56px);width:100%;max-width:640px;margin:0 auto;max-height:78%;overflow:auto;padding:16px 22px 8px;margin-bottom:calc(84px + env(safe-area-inset-bottom))}
+.texte h2{font-size:clamp(28px,8vw,42px);margin:0 0 4px}.texte p{margin:6px 0;font-size:18px}
+.texte .medaillon{width:60px;height:60px;font-size:23px;margin:0 0 10px;border:2px solid var(--or)}
+.numero{color:var(--or)!important;font-weight:600}
+.texte small{display:block;margin-top:10px;font-size:14px;color:#b9c6e4}.texte small a{color:inherit}
+.fiche{display:inline-flex;align-items:center;min-height:48px;color:#fff;font-weight:600}
+.page.active .texte>*{animation:monte .5s both}.page.active .texte>:nth-child(2){animation-delay:.1s}.page.active .texte>:nth-child(3){animation-delay:.2s}.page.active .texte>:nth-child(n+4){animation-delay:.3s}
+.etapes{position:absolute;z-index:3;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;display:flex;gap:3px}
+.etapes i{flex:1;height:4px;border-radius:2px;background:#ffffff45;transition:background .3s}.etapes .fait{background:var(--or)}
+.fermer{position:absolute;z-index:3;top:calc(20px + env(safe-area-inset-top));right:10px;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:#07142f99;color:#fff;font-size:30px;line-height:1;text-decoration:none}
+.avance{position:absolute;z-index:3;bottom:calc(20px + env(safe-area-inset-bottom));left:20px;right:20px;max-width:600px;margin:0 auto;display:flex;gap:12px}
+.avance button{min-height:52px;border:0;border-radius:999px;background:var(--or);color:#2b1c00;font-weight:700;font-size:18px;flex:1;cursor:pointer}
+.avance button:first-child{flex:0 0 52px;background:#ffffff2e;color:#fff;font-size:26px}.avance button:disabled{opacity:.35}
+
+/* La carte */
+.atlas{position:relative;height:calc(100dvh - var(--bas) - 58px - env(safe-area-inset-bottom));min-height:480px;overflow:hidden;background:light-dark(#a9d6ee,#0c2a52)}
+#atlas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.terre{fill:light-dark(#f4ead0,#28466f);stroke:light-dark(#c9b685,#4a6c9c);stroke-width:1;vector-effect:non-scaling-stroke}
+.eau{fill:none;stroke:light-dark(#7fbfe2,#143c6e);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}.eau.fine{stroke-width:2.5}
+.route{fill:none;stroke:#d9482b;stroke-width:4;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.lieu{cursor:pointer;outline:none}.lieu .zone{fill:transparent}
+.lieu:not(.pion) .rond{transform:scale(var(--rond))}.lieu .rond{fill:#d9482b;stroke:#fff;stroke-width:2.5}.lieu.choisi .rond{fill:var(--or);stroke:#7a4a00}
+.lieu text{text-anchor:middle;font-size:15px;font-weight:700;fill:light-dark(#2b1c00,#fff);paint-order:stroke;stroke:light-dark(#fff,#0c2a52);stroke-width:4px;stroke-linejoin:round}
+.lieu.muet text{display:none}.lieu:focus-visible .rond{stroke:#003da5;stroke-width:5}
+.suivi .lieu:not(.pion){opacity:.28}
+.pion .coeur{fill:var(--or);stroke:#7a4a00;stroke-width:3}.pion .onde{fill:#ffc23377;animation:onde 1.6s infinite}
+@keyframes onde{from{transform:scale(.5);opacity:1}to{transform:scale(2.2);opacity:0}}
+.fiche-lieu{position:absolute;z-index:2;left:10px;right:10px;bottom:10px;max-height:56%;overflow:auto;background:var(--carte);color:var(--encre);border-radius:18px;padding:16px 18px;box-shadow:0 8px 30px #0a1a3f55}
+.fiche-lieu h2{font-size:24px}.fiche-lieu p{margin:6px 0 10px}.fiche-lieu .numero{color:light-dark(#a33a1e,#ffc233)!important}
+.fiche-lieu img:not(.medaillon){display:block;width:calc(100% + 36px);height:92px;object-fit:cover;margin:-16px -18px 12px}
+.fiche-lieu button{min-height:48px;padding:6px 18px;border-radius:999px;font-weight:700;cursor:pointer}
+.fiche-lieu button:not(.gros){border:2px solid var(--trait);background:none}.fiche-lieu .gros{font-size:17px}
+.deux-boutons{display:flex;gap:10px;margin-top:8px;position:sticky;bottom:-16px;background:var(--carte);padding:8px 0 14px;margin-bottom:-14px}.deux-boutons .gros{flex:1}
+@media(min-width:760px){.atlas{height:calc(100dvh - 66px)}.fiche-lieu{right:auto;width:380px;max-height:calc(100% - 20px)}}
+
+/* Le quiz */
+.quiz{max-width:620px;margin:0 auto;padding:20px 16px 40px}
+.avancement{display:flex;justify-content:space-between;font-weight:600}
+.barre{height:10px;border-radius:5px;background:var(--doux);margin:8px 0 18px;overflow:hidden}.barre i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#d9482b,#ffc233)}
+.quiz h2{font-size:27px}.quiz .photo{width:100%;height:min(32dvh,260px);object-fit:cover;border-radius:16px;margin-bottom:16px;display:block;animation:monte .4s both}
+.indice{background:var(--doux);border-radius:14px;padding:14px 16px;margin:12px 0;font-size:18px}
+.choix{display:grid;gap:10px;margin-top:16px}
+.choix button{min-height:58px;padding:10px 18px;border:2px solid var(--trait);border-radius:14px;background:var(--carte);font-weight:600;font-size:18px;text-align:left;cursor:pointer;transition:transform .15s}
+.choix .bon{background:#14733f;border-color:#14733f;color:#fff;animation:bravo .45s}.choix .mauvais{background:#b3261e;border-color:#b3261e;color:#fff;animation:non .4s}.choix .eteint{opacity:.5}
+@keyframes bravo{40%{transform:scale(1.05)}}
+@keyframes non{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.verdict{margin-top:18px;scroll-margin-bottom:90px;animation:monte .35s both}.verdict>b{font:800 26px/1.2 "Playfair Display",Georgia,serif}.verdict p{margin:6px 0}.verdict .gros{width:100%;margin-top:12px}
+.bilan{text-align:center;padding-top:60px}.bilan h1{font-size:64px;animation:bravo .6s}.bilan .bouton{margin:16px auto 0}
+.confettis{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden}
+.confettis i{position:absolute;top:-16px;width:10px;height:16px;border-radius:2px;background:var(--c);animation:pluie 2.8s var(--d) ease-in both}
+@keyframes pluie{to{transform:translate(var(--x),110vh) rotate(var(--r))}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.diapos img:first-child{opacity:1}.feuilles{display:none}}

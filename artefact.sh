@@ -3,7 +3,7 @@
 set -e
 cd "$(dirname "$0")"
 mkdir -p "$1/fonts"
-cp app.js style.css donnees.js proches.js anecdotes.js photos.js icone.svg "$1/"
+cp app.js style.css donnees.js proches.js anecdotes.js photos.js interactif.js carte.js icone.svg "$1/"
 cp fonts/* "$1/fonts/"
 if [ -d photos ]; then cp -r photos "$1/"; fi
 sed -e '/rel="manifest"/d' -e '/apple-touch-icon/d' \

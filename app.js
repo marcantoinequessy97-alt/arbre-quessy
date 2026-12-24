@@ -2,6 +2,7 @@ import { P, RACINE, FAMILLES, LIGNEES, ROGER } from "./donnees.js";
 import { PROCHES } from "./proches.js";
 import { ANECDOTES, DEGRES } from "./anecdotes.js";
 import { PORTRAITS, IMAGES } from "./photos.js";
+import { voyage, carteFamille, quiz } from "./interactif.js";
 
 const $ = (s) => document.querySelector(s);
 const main = $("#contenu");
@@ -140,21 +141,53 @@ function auHasard() {
 const vedettes = () => `<section class="vedette" aria-live="polite">${auHasard()}</section>
   <a class="invitation" href="#voyage"><img src="${image("canot").src}" alt=""><b>Le voyage des Quessy</b><span>De l'Irlande à aujourd'hui, une génération à la fois</span></a>`;
 
-// ---------- Le voyage des Quessy ----------
-const CHAPITRES = [
-  ["L'Acadie", "Roger, un Irlandais, se marie à Port-Royal en 1668. La famille vit en Acadie pendant près d'un siècle.", ["roger", "jean2", "jean3"], "acadie"],
-  ["Batiscan, après la déportation", "Chassés d'Acadie, les Quessy recommencent leur vie au bord du Saint-Laurent.", ["josephq", "joachim"], "deportation"],
-  ["Saint-Narcisse", "La famille quitte les vieilles terres de Batiscan pour une paroisse toute neuve, un peu plus loin du fleuve.", ["lubin", "gedeon", "po"], "narcisse"],
-  ["Un détour par le Connecticut", "Vers 1896, les parents de Walter sont à Waterbury, aux États-Unis. Ils reviennent ensuite à Saint-Narcisse.", ["walter"], "waterbury"],
-  ["De Shawinigan-Sud à aujourd'hui", "Benoit meurt à Shawinigan-Sud, où son fils Robert s'est marié en 1965.", ["benoit", "robert", "nathalie", "marc"], "shawinigan"],
+// Le chemin d'un ancêtre jusqu'à Marc-Antoine, une génération à la fois
+function chemin(id) {
+  const l = [id];
+  while (l[0] !== undefined && l[l.length - 1] !== RACINE && enfant(l[l.length - 1])) l.push(enfant(l[l.length - 1]));
+  return l.length < 4 || l[l.length - 1] !== RACINE ? "" : `<h2>Le chemin jusqu'à ${esc(prenom(RACINE))}</h2><div class="chemin" tabindex="0">${l.map((x, i) => `<a href="#p-${x}" style="--i:${i}">${medaillon(x)}<b>${esc(prenom(x))}</b><span>${esc(annees(x).match(/\d{4}/)?.[0] || "")}</span></a>`).join("")}</div>`;
+}
+
+// ---------- Accueil ----------
+const TUILES = [
+  ["#arbre", "narcisse", "L'arbre", "Voir ma famille", 0],
+  ["#carte", "acadie", "La carte", "Suivre leur trajet", 1],
+  ["#voyage", "canot", "Le voyage", "13 générations en images", 2],
+  ["#quiz", "habitant", "Le quiz", "Tester mes connaissances", 3],
 ];
-function vueVoyage() {
-  main.innerHTML = `<div class="cadre voyage"><h1>Le voyage des Quessy</h1><p class="pale">Treize générations, de père ou de mère en enfant. Touchez quelqu'un pour ouvrir sa fiche.</p>
-    ${CHAPITRES.map(([titre, texte, ids, cle]) => `<section><h2>${titre}</h2><p>${esc(texte)}</p>${figure(image(cle))}<ol>${ids.map((id) => {
-        const a = ANECDOTES.find((x) => x[0] === id && x[1] === "doc")?.[2] || P[id].f?.[0] || "";
-        return `<li><a class="de" href="#p-${id}">${medaillon(id)}<span><b>${esc(nomCourt(id))}</b>${esc(annees(id))}</span></a><p>${esc(a)}</p></li>`;
-      }).join("")}</ol></section>`).join("")}
-    <a class="bouton" href="#arbre">Revenir à l'arbre</a></div>`;
+const DIAPOS = ["habitant", "eboulements", "kinsale", "canot", "stmaurice"];
+function vueAccueil() {
+  const proches = [RACINE, ...parents(RACINE), ...parents(RACINE).flatMap(parents), ...fratrie(parents(RACINE)[1] || RACINE), ...fratrie(parents(RACINE)[0] || RACINE)];
+  main.innerHTML = `<section class="heros"><div class="diapos" aria-hidden="true">${DIAPOS.map(image).filter(Boolean).map((i, n, l) => `<img src="${esc(i.src)}" alt="" style="--n:${n};--total:${l.length}">`).join("")}</div>
+      <div class="feuilles" aria-hidden="true">${Array.from({ length: 9 }, (_, i) => `<svg viewBox="0 0 24 24" style="--i:${i}"><path d="M12 1l2 4 3-1-1 5 4-1-1 3 3 1-5 4 1 2-5-1v6h-2v-6l-5 1 1-2-5-4 3-1-1-3 4 1-1-5 3 1z"/></svg>`).join("")}</div>
+      <div class="accroche"><h1>D'où venez-vous, ${esc(prenom(RACINE))}?</h1><p>De l'Irlande à la Mauricie, <b data-compte="${connus.length}">${connus.length}</b> personnes ont une place dans cette histoire.</p>
+      <a class="gros" href="#voyage">Commencer le voyage</a></div></section>
+    <div class="cadre accueil"><nav class="tuiles" aria-label="À découvrir">${TUILES.map(([va, cle, t, d, c]) => `<a href="${va}" style="--c:var(--t${c})"><img src="${image(cle).src}" alt=""><b>${t}</b><span>${d}</span></a>`).join("")}</nav>
+      <h2>Ma famille proche</h2><div class="chemin libre" tabindex="0">${sansDouble(proches).map((x, i) => `<a href="#f-${x}" style="--i:${i}">${medaillon(x)}<b>${esc(prenom(x))}</b><span>${esc(x === RACINE ? "moi" : parente(x).replace(/ de .*/, "").toLowerCase())}</span></a>`).join("")}</div>
+      <button class="hasard" data-hasard><span aria-hidden="true">?</span><b>Rencontrer quelqu'un au hasard</b></button>
+      <section class="vedette" aria-live="polite">${auHasard()}</section></div>`;
+  const compte = $("[data-compte]"), but = connus.length;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const t0 = performance.now();
+  requestAnimationFrame(function monter(t) {
+    const x = Math.min(1, Math.max(0, (t - t0) / 1400));
+    compte.textContent = Math.round(but * (1 - (1 - x) ** 3));
+    if (x < 1 && compte.isConnected) requestAnimationFrame(monter);
+  });
+}
+// Les noms défilent, puis s'arrêtent sur quelqu'un qui a une histoire
+function rencontrer(bouton) {
+  const ids = sansDouble(ANECDOTES.map((a) => a[0])).filter((id) => connus.includes(id)), b = bouton.querySelector("b");
+  if (bouton.disabled) return;
+  bouton.disabled = true;
+  let n = matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 14;
+  (function tour() {
+    const id = ids[Math.floor(Math.random() * ids.length)];
+    b.textContent = nomCourt(id);
+    if (!bouton.isConnected) return;
+    if (--n > 0) setTimeout(tour, 60 + (14 - n) * 14);
+    else setTimeout(() => { if (bouton.isConnected) location.hash = `#p-${id}`; }, 500);
+  })();
 }
 
 // ---------- La famille proche, en groupes ----------
@@ -212,15 +245,15 @@ function vuePersonne(id) {
       ${es.length ? `<div class="tige"></div><div class="rang">Son enfant dans l'arbre</div><div class="bas">${es.map((x) => carte(x)).join("")}</div>` : ""}
     </div></section>
     <article class="cadre">
-      ${id === RACINE ? vedettes() : ""}
       ${avis ? `<p class="avis">${avis}</p>` : ""}
       ${dates.length ? `<dl class="dates">${dates.map(([t, v]) => `<div><dt>${t}</dt><dd>${esc(v)}</dd></div>`).join("")}${conjoint ? `<div><dt>${es[0] === RACINE ? "Autre parent" : "En couple avec"}</dt><dd><a href="#p-${conjoint}">${esc(nom(conjoint))}</a></dd></div>` : ""}</dl>` : ""}
       ${id === RACINE ? "" : figure(imageDe(id))}
+      ${chemin(id)}
       ${groupe(g.fratrie)}${groupe([es.length ? "Ses autres enfants" : "Ses enfants", autres])}${groupe(g.oncles)}
       ${histoires.length || p.f ? `<h2>Son histoire</h2><ul class="histoires">${histoires.map(histoire).join("")}${(p.f || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
       ${id === "roger" ? `<a class="bouton" href="#roger">D'où venait Roger?</a>` : ""}
       ${p.s ? `<details><summary>D'où viennent ces informations?</summary><ul class="sources">${p.s.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a></li>`).join("")}</ul></details>` : ""}
-      ${id === RACINE ? `<a class="bouton" href="#complet">Voir tout l'arbre d'un coup</a>` : `<a class="bouton" href="#arbre">Revenir à ${esc(prenom(RACINE))}</a>`}
+      ${id === RACINE ? `<a class="bouton" href="#complet">Voir tout l'arbre d'un coup</a>` : `<a class="bouton" href="#p-${RACINE}">Revenir à ${esc(prenom(RACINE))}</a>`}
     </article>`;
 }
 
@@ -344,21 +377,27 @@ function toutVoir() {
 
 
 // ---------- Navigation ----------
-// Adresses : #arbre, #p-roger (fiche), #f-roger (famille), #chercher, #histoires, #roger, #voyage, #complet. Les anciennes marchent encore.
+// Adresses : #accueil, #arbre, #p-roger (fiche), #f-roger (famille), #chercher, #histoires, #roger, #voyage, #carte, #quiz, #complet. Les anciennes marchent encore.
 const ANCIENNES = { personnes: "chercher", lignees: "chercher", anecdotes: "histoires" };
-let premiere = true;
+let premiere = true, quitter = null;
+const outils = { P, RACINE, ANECDOTES, IMAGES, main, connus, esc, sansAccent, nom, nomCourt, genre, parente, annees, medaillon, image, imageDe, ligne };
 function router() {
+  quitter?.(); quitter = null;
+  $(".confettis")?.remove();
   let [page, id] = location.hash.replace(/^#\/?/, "").split(/[/-]/);
   page = ANCIENNES[page] || page;
   let titre = "", onglet = page;
   if (page === "chercher") { vueChercher(); titre = "Chercher"; }
   else if (page === "histoires") { vueHistoires(); titre = "Histoires"; }
   else if (page === "roger") { vueRoger(); titre = "D'où venait Roger?"; onglet = "histoires"; }
-  else if (page === "voyage") { vueVoyage(); titre = "Le voyage des Quessy"; onglet = "histoires"; }
+  else if (page === "voyage") { quitter = voyage(outils); titre = "Le voyage des Quessy"; onglet = "histoires"; }
+  else if (page === "carte") { quitter = carteFamille(outils); titre = "La carte de la famille"; }
+  else if (page === "quiz") { quitter = quiz(outils); titre = "Le quiz de la famille"; onglet = "accueil"; }
+  else if (!page || page === "accueil") { vueAccueil(); onglet = "accueil"; }
   else if (page === "complet") { vueComplet(); titre = "Tout l'arbre"; onglet = "arbre"; }
   else {
     const qui = Object.hasOwn(P, id ?? "") && connus.includes(id) ? id : RACINE;
-    page === "f" ? vueFamille(qui) : vuePersonne(qui); titre = qui === RACINE ? "" : nom(qui); onglet = "arbre";
+    page === "f" ? vueFamille(qui) : vuePersonne(qui); titre = nom(qui); onglet = "arbre";
   }
   document.title = (titre ? titre + " · " : "") + "L'arbre des Quessy";
   document.querySelectorAll("[data-onglet]").forEach((a) => a.dataset.onglet === onglet ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
@@ -376,11 +415,12 @@ addEventListener("hashchange", () => {
 });
 document.addEventListener("click", (e) => {
   touchee = e.target.closest?.("a.carte") || null;
-  const c = e.target.closest?.("[data-va],[data-zoom],[data-autre],.saut");
+  const c = e.target.closest?.("[data-va],[data-zoom],[data-autre],[data-hasard],.saut");
   if (!c) return;
   const d = c.dataset;
   if (d.va) { if (P[d.va].n) location.hash = `#p-${d.va}`; }
   else if ("autre" in d) { const v = c.closest(".vedette"); v.innerHTML = auHasard(); v.querySelector("button").focus({ preventScroll: true }); }
+  else if ("hasard" in d) rencontrer(c);
   else if (d.zoom) { const r = $("#carte").getBoundingClientRect(); d.zoom === "tout" ? toutVoir() : zoomer(+d.zoom, r.width / 2, r.height / 2); }
   else { e.preventDefault(); main.focus(); }
 });

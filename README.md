@@ -5,6 +5,7 @@ Application web de l'arbre généalogique des Quessy : treize générations, de 
 - `donnees.js` contient toutes les fiches. C'est le fichier à modifier pour ajouter ou corriger quelqu'un.
 - `proches.js` contient les frères et sœurs, oncles, tantes et cousins, reliés par leurs parents (« par »).
 - `photos.js` contient les images (dossier `photos`) avec leurs sources, et la place des portraits de famille (`PORTRAITS`).
+- `interactif.js` contient le voyage, la carte et le quiz ; `carte.js`, le fond de la carte (Natural Earth, domaine public).
 - `anecdotes.js` contient les anecdotes, chacune avec sa source et son degré de certitude.
 - `app.js` et `style.css` contiennent l'affichage.
 - `sw.js` permet de consulter l'arbre hors ligne.
