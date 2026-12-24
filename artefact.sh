@@ -6,5 +6,5 @@ mkdir -p "$1/fonts"
 cp app.js style.css donnees.js anecdotes.js icone.svg "$1/"
 cp fonts/* "$1/fonts/"
 sed -e '/rel="manifest"/d' -e '/apple-touch-icon/d' \
-  -e 's|^<title>.*|&\n<meta name="claude:search" content="Un arbre généalogique interactif en français, avec un éventail d'"'"'ancêtres, un arbre complet à zoomer, une recherche de personnes, des anecdotes avec leurs sources et des lignées. On touche une personne pour lire sa fiche. Aussi appelé arbre de famille ou généalogie des Quessy.">|' \
+  -e 's|^<title>.*|&\n<meta name="claude:search" content="Un arbre généalogique interactif en français, qui montre une personne à la fois avec ses parents et ses grands-parents. On touche quelqu'"'"'un pour remonter le temps et lire son histoire. Avec une recherche, des histoires et leurs sources, et une vue de tout l'"'"'arbre. Aussi appelé arbre de famille ou généalogie des Quessy.">|' \
   index.html > "$1/index.html"
