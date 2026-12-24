@@ -1,6 +1,7 @@
-import { P, RACINE, FAMILLES, LIGNEES, ROGER } from "./donnees.js";
+import * as DONNEES from "./donnees.js";
 import { ANECDOTES, DEGRES } from "./anecdotes.js";
 
+const { P, RACINE, FAMILLES, LIGNEES, ROGER, FRATRIES = {} } = DONNEES;
 const $ = (s) => document.querySelector(s);
 const main = $("#contenu");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]).replace(/« /g, "«\u00a0").replace(/ ([»:;])/g, "\u00a0$1");
@@ -93,6 +94,7 @@ function vuePersonne(id) {
     <article class="cadre">
       ${avis ? `<p class="avis">${avis}</p>` : ""}
       ${dates.length ? `<dl class="dates">${dates.map(([t, v]) => `<div><dt>${t}</dt><dd>${esc(v)}</dd></div>`).join("")}${conjoint ? `<div><dt>${es[0] === RACINE ? "Autre parent" : "En couple avec"}</dt><dd><a href="#p-${conjoint}">${esc(nom(conjoint))}</a></dd></div>` : ""}</dl>` : ""}
+      ${FRATRIES[id]?.length ? `<h2>Frères et sœurs</h2><ul class="fratrie">${FRATRIES[id].map(([n, note]) => `<li><b>${esc(n)}</b>${note ? `<span>${esc(note)}</span>` : ""}</li>`).join("")}</ul>` : ""}
       ${histoires.length || p.f ? `<h2>Son histoire</h2><ul class="histoires">${histoires.map(histoire).join("")}${(p.f || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
       ${id === "roger" ? `<a class="bouton" href="#roger">D'où venait Roger?</a>` : ""}
       ${p.s ? `<details><summary>D'où viennent ces informations?</summary><ul class="sources">${p.s.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a></li>`).join("")}</ul></details>` : ""}
@@ -118,7 +120,7 @@ function lister() {
     return;
   }
   const contient = (t) => mots.every((m) => sansAccent(t).includes(m));
-  const foin = (id) => { const p = P[id]; return [p.n, p.b, p.m, p.d, p.j, p.y?.join(" "), ...(p.t || []), ...(p.f || []), ...ANECDOTES.filter((a) => a[0] === id).map((a) => a[2])].join(" "); };
+  const foin = (id) => { const p = P[id]; return [p.n, p.b, p.m, p.d, p.j, p.y?.join(" "), ...(p.t || []), ...(p.f || []), ...ANECDOTES.filter((a) => a[0] === id).map((a) => a[2]), ...(FRATRIES[id] || []).flat()].join(" "); };
   // Ceux dont le nom correspond passent avant ceux dont seule l'histoire correspond.
   const ids = connus.filter((id) => contient(foin(id))).sort((a, b) => contient(nom(b)) - contient(nom(a)) || profondeur[a] - profondeur[b]);
   $("#compte").textContent = ids.length ? `${ids.length} personne${ids.length > 1 ? "s" : ""}` : "Personne ne correspond. Essayez un autre mot.";

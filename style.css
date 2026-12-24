@@ -83,6 +83,9 @@ a.carte:hover{border-color:var(--or);border-style:solid}
 .histoires li:first-child{border-top:0}
 .histoires small{display:block;font-size:15px;color:var(--pale);margin-top:4px;overflow-wrap:anywhere}
 .histoires small a{color:inherit}
+.fratrie{list-style:none;margin:0;padding:0}
+.fratrie li{padding:8px 0}
+.fratrie span{display:block;color:var(--pale);font-size:16px}
 .bouton{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:20px;padding:8px 18px;border-radius:10px;background:#003da5;color:#fff;text-decoration:none;font-weight:600;max-width:420px}
 summary{min-height:48px;display:flex;align-items:center;cursor:pointer;color:var(--lien);text-decoration:underline}
 .cadre>details{margin-top:14px}
