@@ -3,6 +3,8 @@
 // « par » suffit pour les relier : l'application en déduit les frères, sœurs, oncles, tantes et cousins.
 // Demi-frère ou demi-sœur : null à la place de l'autre parent. Identifiant : lettres minuscules et chiffres seulement.
 // Vie privée : pour une personne possiblement vivante, le nom seulement, sauf accord de la famille.
+const EMIGRANTS = [["Répertoire des émigrants de Saint-Narcisse, Guy Parent", "https://migrationsfrancophones.ustboniface.ca/wp-content/uploads/2025/12/Repertoire_des_emigrants_de_Saint-Narcisse_vers_Etats-Unis_1860-1930_V4.pdf.pdf"]];
+
 export const PROCHES = {
   // Enfants de Robert Quessy et Nicole Jean
   stevequessy: { c: "q", n: "Steve Quessy", par: ["robert", "nicole"], x: "h" },
@@ -25,8 +27,8 @@ export const PROCHES = {
   julienquessy: { c: "q", n: "Julien Quessy", par: ["walter", "annette"], x: "h", d: "2022", f: ["Le 19e enfant de la famille."] },
 
   // Enfants de Pierre-Onésime Quessy
-  donatquessy: { c: "q", n: "Donat Quessy", par: ["po", "ev"], x: "h", y: [1894, 1969], f: ["Marié à Alice Lanouette."] },
-  arthurquessy: { c: "q", n: "Arthur Quessy", par: ["po", "ev"], x: "h", y: [1898, 1899] },
+  donatquessy: { c: "q", n: "Donat Quessy", par: ["po", "ev"], x: "h", y: [1894, 1969], b: "2 septembre 1894, Waterbury, Connecticut", f: ["Marié à Alice Lanouette.", "À Waterbury, il a été enregistré sous le nom d'Onésime."], s: EMIGRANTS },
+  arthurquessy: { c: "q", n: "Arthur Quessy", par: ["po", "ev"], x: "h", y: [1898, 1899], b: "2 mars 1898, Waterbury, Connecticut", d: "6 décembre 1899, Saint-Narcisse", f: ["Il est mort cinq mois après sa mère."], s: EMIGRANTS },
   antoinettequessy: { c: "q", n: "Antoinette Quessy", par: ["po", null], x: "f", y: [1902, 1932], f: ["Demi-sœur de Walter, fille d'Éléonore Cossette. Mariée à Samuel Trépanier."] },
 
   // Enfants de Gédéon Quessy
@@ -103,6 +105,29 @@ export const PROCHES = {
   // Enfants de Joseph Ayotte et Anna Frigon
   annetteayotte: { c: "a", n: "Annette Ayotte", par: ["josephayotte", "annafrigon"], x: "f", d: "1924", f: ["Elle a épousé Ernest Adam. Après sa mort, il s'est remarié avec sa sœur Delvina."] },
   delvinaayotte: { c: "a", n: "Delvina Ayotte", par: ["josephayotte", "annafrigon"], x: "f", m: "1927", f: ["Elle a épousé Ernest Adam, le veuf de sa sœur Annette."] },
+
+  theotimeayotte: { c: "a", n: "Théotime Ayotte", par: ["josephayotte", "annafrigon"], x: "h", b: "29 septembre 1879, Saint-Narcisse", m: "29 septembre 1901, Lowell, Massachusetts", f: ["Marié à Alma Dumont le jour de ses 22 ans, à Lowell.", "Il revient à Saint-Narcisse, où il a dix enfants en 1921."], s: EMIGRANTS },
+  adelardayotte: { c: "a", n: "Adélard Ayotte", par: ["josephayotte", "annafrigon"], x: "h", y: [1881, 1972], b: "21 mars 1881, Saint-Narcisse", m: "25 septembre 1904, Lowell, Massachusetts", d: "25 octobre 1972, Lowell, Massachusetts", f: ["Aussi appelé Dolard. Marié à Anna Decelles.", "Son fils George est devenu maire de Lowell."], s: EMIGRANTS },
+  georgeayotte: { c: "a", n: "George Ayotte", par: ["adelardayotte", null], x: "h", y: [1907, 1998], b: "20 avril 1907, Lowell, Massachusetts", m: "2 septembre 1929", d: "13 août 1998, Lowell, Massachusetts", j: "Maire de Lowell", f: ["Marié à Delia Thibault."], s: [...EMIGRANTS, ["Société historique de Lowell, les maires", "https://www.lowellhistoricalsociety.org/wp-content/uploads/2023/06/lowellmayorsburiedver2.pdf"]] },
+  alcideayotte: { c: "a", n: "Alcide Ayotte", par: ["theotimeayotte", null], x: "h", y: [1910, 2001], b: "16 mars 1910, Saint-Narcisse", m: "5 septembre 1936, Saint-Maurice", d: "13 septembre 2001, Waterbury, Connecticut", f: ["Parti à Waterbury en 1928, il y a vécu jusqu'à sa mort. Marié à Laurentia Lemire Gonneville."], s: EMIGRANTS },
+  hortenseayotte: { c: "a", n: "Hortense Ayotte", par: ["theotimeayotte", null], x: "f", y: [1915, 1997], b: "20 mai 1915, Saint-Narcisse", m: "24 novembre 1938, Saint-Narcisse", d: "16 avril 1997, Waterbury, Connecticut", f: ["Mariée à Rémi Bisaillon, de Waterbury."], s: EMIGRANTS },
+
+  // Enfants de Joseph Bergeron : avec Marie Dessureault, puis ceux de sa première femme, Rose-de-Lima
+  gilbertbergeron: { c: "q", n: "Gilbert Bergeron", par: ["jbergeron", "mdessureault"], x: "h", y: [1871, 1948], b: "27 juillet 1871, Saint-Narcisse", m: "12 octobre 1890, Waterbury, Connecticut", d: "6 octobre 1948, Saint-Narcisse", f: ["Marié à Lucienne Dessureau. Revenu à Saint-Narcisse avant 1901."], s: EMIGRANTS },
+  josephinebergeron: { c: "q", n: "Joséphine Bergeron", par: ["jbergeron", "mdessureault"], x: "f", y: [1873, 1902], b: "22 janvier 1873, Saint-Narcisse", m: "18 juillet 1892, Waterbury, Connecticut", d: "29 septembre 1902, Waterbury, Connecticut", f: ["Mariée à Majorique Gauthier, lui aussi de Saint-Narcisse.", "Comme sa sœur Virginie, elle est morte avant 30 ans."], s: EMIGRANTS },
+  narcissebergeron: { c: "q", n: "Narcisse Bergeron", par: ["jbergeron", null], x: "h", y: [1854, 1908], b: "27 octobre 1854, Saint-Narcisse", m: "6 novembre 1877, Saint-Narcisse", d: "10 novembre 1908, Waterbury, Connecticut", f: ["Marié à Jeanne Gervais, puis à Zoé Jacob.", "Au recensement américain de 1900, il s'appelle Nelson."], s: EMIGRANTS },
+  arcadebergeron: { c: "q", n: "Arcade Bergeron", par: ["jbergeron", null], x: "h", y: [1859, 1922], b: "11 mars 1859, Saint-Narcisse", d: "30 juillet 1922, Dakota du Nord", f: ["Marié à Felicia Moussette en 1886, père de onze enfants."], s: EMIGRANTS },
+  theophilebergeron: { c: "q", n: "Théophile Bergeron", par: ["jbergeron", null], x: "h", y: [1862, 1945], b: "14 mars 1862, Saint-Narcisse", m: "26 janvier 1885, Saint-Narcisse", d: "3 février 1945, La Mesa, Californie", f: ["Marié à Philomène Trépanier."], s: EMIGRANTS },
+
+  // Famille de Dominique Quessy, frère de Lubin
+  josephtequessy: { c: "q", n: "Marie-Josephte Quessy", par: ["jeanbaptistequessy", null], x: "f", y: [1811, 1896], b: "8 février 1811, Batiscan", m: "6 juillet 1844, Batiscan", d: "20 juillet 1896, Meriden, Connecticut", f: ["Mariée à son cousin Dominique Quessy."], s: EMIGRANTS },
+  georgesquessy: { c: "q", n: "Georges Quessy", par: ["dominiquequessy", "josephtequessy"], x: "h", y: [1852, 1920], b: "21 avril 1852, Sainte-Geneviève-de-Batiscan", m: "25 novembre 1879", d: "22 novembre 1920, Grand-Mère", f: ["Marié à Aurélie Adam, puis à Sophie Laquerre."], s: EMIGRANTS },
+  trefflequessy: { c: "q", n: "Trefflé Quessy", par: ["dominiquequessy", "josephtequessy"], x: "h", m: "1873", f: ["Marié à Élise Adam, la sœur d'Aurélie."], s: EMIGRANTS },
+  herminiequessy: { c: "q", n: "Herminie Quessy", par: ["trefflequessy", null], x: "f", y: [1885, 1919], b: "30 avril 1885, Saint-Narcisse", m: "14 août 1906, Saint-Narcisse", d: "24 juillet 1919, Saint-Narcisse", f: ["Mariée à Philippe Landry. Le couple a vécu à Providence, au Rhode Island."], s: EMIGRANTS },
+
+  // Enfants de Casimir Trépanier et Marguerite Arsenault
+  narcissetrepanier: { c: "q", n: "Narcisse Trépanier", par: ["n863128", "n856440"], x: "h", b: "11 juillet 1835, Saint-Stanislas", m: "24 septembre 1855, Saint-Narcisse", f: ["Marié à Éléonore Drouin, puis à Séraphine Garceau."], s: EMIGRANTS },
+  legertrepanier: { c: "q", n: "Léger Trépanier", par: ["n863128", "n856440"], x: "h", y: [1838, 1920], b: "24 septembre 1838, Saint-Stanislas", m: "30 juillet 1861, Saint-Narcisse", d: "1920, Hérouxville", f: ["Trois fois marié et deux fois veuf, il a vécu au Connecticut après 1885."], s: EMIGRANTS },
 
   // Autres frères et sœurs nommés dans les fiches
   benoitstarnaud: { c: "s", n: "Benoit St-Arnaud", par: ["ferdinand", "amanda"], x: "h", f: ["Son neveu Benoit Quessy porte probablement son prénom."] },
