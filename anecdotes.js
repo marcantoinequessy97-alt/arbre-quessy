@@ -12,6 +12,12 @@ export const DEGRES = {
 
 const dbc = (nom, page) => ["Dictionnaire biographique du Canada, " + nom, "https://www.biographi.ca/en/bio/" + page + ".html"];
 const S = {
+  dbcCouture: dbc("Guillaume Couture", "couture_guillaume_1701_2E"),
+  dbcBonhomme: dbc("Noël Bonhomme dit Beaupré", "bonhomme_noel_3E"),
+  raclos: ["The French-Canadian Genealogist, Nicolas Perrot et Madeleine Raclos", "https://tfcg.ca/nicolas-perrot-and-madeleine-raclos"],
+  raclot: ["Balado Découverte, Marie Raclot", "https://baladodiscovery.com/poi/777/9643/marie-raclot"],
+  palmer: ["Nos Origines, Henry Palmer", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=1315782"],
+  noAlphonse: ["Nos Origines, Alphonse Beaumier", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=1818352"],
   casey: ["Dictionnaire des noms irlandais de Patrick Woulfe, Ó Cathasaigh", "https://libraryireland.com/names/oc/o-cathasaigh.php"],
   rory: ["Dictionnaire des noms irlandais de Patrick Woulfe, Ruaidhrí", "https://libraryireland.com/names/men/ruaidhri-rory.php"],
   noListe: ["Nos Origines, Jean-Baptiste Quessy", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=1065931"],
@@ -104,10 +110,6 @@ const S = {
   dbcDesportes: dbc("Hélène Desportes", "desportes_helene_1E"),
   dbcBoucher: dbc("Pierre Boucher", "boucher_pierre_2E"),
   dbcMiville: dbc("Pierre Miville", "miville_pierre_1E"),
-  dbcLambert: dbc("Eustache Lambert", "lambert_eustache_1E"),
-  dbcRoussel: dbc("Timothée Roussel", "roussel_timothee_1E"),
-  dbcVilleray: dbc("Louis Rouer de Villeray", "rouer_de_villeray_louis_1E"),
-  dbcTilly: dbc("Charles Legardeur de Tilly", "legardeur_de_tilly_charles_1E"),
 };
 
 export const ANECDOTES = [
@@ -162,7 +164,6 @@ export const ANECDOTES = [
   ["jeannedarc", "contexte", "Deux ans après son mariage, le peintre Ozias Leduc commence à décorer l'église de Shawinigan-Sud. Il y travaille de 1942 à 1955.", S.shawsud],
   ["isaie", "doc", "Timonier sur le vapeur Montréal, il meurt à 31 ans dans l'incendie du navire, le 26 juin 1857. Le drame fait 253 victimes.", S.isaie],
   ["isaie", "contexte", "Le Montréal avait déjà pris feu au moins trois fois avant ce jour-là, et l'équipage a tardé à réagir.", S.naufrages],
-  ["henri", "deduit", "Il n'a que sept mois quand son père, Isaïe, meurt dans l'incendie du vapeur Montréal."],
   ["mcguillet", "doc", "Elle a 13 ans à son mariage avec Jacques Massé, en 1669. Il en a environ 28.", S.masse],
   ["chamois", "doc", "Repartie à Paris réclamer l'héritage de son père, elle se bute à sa propre mère, qui la traite d'usurpatrice. Elle gagne son procès en 1693.", S.chamois],
   ["ffrigon", "doc", "Voyageur de la traite des fourrures, il est engagé pour Détroit en 1701, 1704, 1705 et 1707.", S.chamois],
@@ -245,12 +246,6 @@ export const ANECDOTES = [
   ["n7778", "doc", "Il meurt sans savoir que la justice du roi lui a refusé la seigneurie dont il rêvait. Sa famille, elle, garde ses terres.", S.dbcThibodeau],
   ["n87356", "doc", "Au début des années 1700, il naviguait à son compte sur son propre bateau, un deux-mâts d'environ 50 pieds.", S.bergeron],
   ["n87356", "doc", "Capturé avec toute sa famille par les Anglais en 1704, il reste prisonnier à Boston jusqu'en 1706 et revient à Port-Royal sans rien.", S.bergeron],
-  ["n88195", "probable", "Il a vécu chez les Hurons, a commandé une troupe de 50 hommes à Québec en 1653 et a bâti sa maison à la Pointe-Lévy.", S.dbcLambert],
-  ["n102576", "probable", "Chirurgien de l'Hôtel-Dieu, il fait bâtir en 1688 une maison de pierre devenue célèbre : la maison du Chien d'or, qui a inspiré un roman en 1877.", S.dbcRoussel],
-  ["n102576", "probable", "De 1672 à sa mort, il se retrouve presque chaque année devant le tribunal du Conseil souverain.", S.dbcRoussel],
-  ["n91449", "probable", "Arrivé simple soldat vers 1650, il devient en 1663 le premier conseiller nommé au Conseil souverain de la Nouvelle-France.", S.dbcVilleray],
-  ["n91449", "probable", "Le gouverneur Frontenac l'a chassé de Québec en 1679, le même jour que Charles Legardeur de Tilly. Leurs enfants se marieront ensemble.", S.dbcVilleray],
-  ["n5237", "probable", "Marin arrivé en 1636, il a eu quinze enfants et a siégé au Conseil souverain jusqu'en 1688.", S.dbcTilly],
   ["po", "doc", "Pourquoi Waterbury? Sa belle-famille y était déjà : Gilbert et Joséphine Bergeron, le frère et la sœur de sa femme, s'y étaient mariés en 1890 et 1892.", S.emigrants],
   ["walter", "doc", "À sa naissance, on l'a enregistré sous le nom d'Arcade, comme son oncle Arcade Bergeron, parti défricher le Dakota du Nord.", S.emigrants],
   ["ev", "doc", "Elle a eu trois fils en moins de quatre ans, tous nés à Waterbury. Elle meurt peu après le retour à Saint-Narcisse, et le petit Arthur la suit cinq mois plus tard.", S.emigrants],
@@ -281,4 +276,15 @@ export const ANECDOTES = [
   ["roger", "doc", "Au Nouveau-Brunswick, un village porte le nom de la famille : Cap-des-Caissie. Il a été nommé pour Joseph Caissie, un descendant de Roger.", S.capCaissie],
   ["roger", "contexte", "Si son nom était bien Casey, il vient de l'irlandais Ó Cathasaigh, « descendant de Cathasach », un prénom qui veut dire « vigilant ».", S.casey],
   ["roger", "contexte", "En Irlande, « Roger » servait souvent à traduire le prénom gaélique Ruaidhrí, ou Rory. Il a donc pu porter ce prénom-là en Irlande.", S.rory],
+  ["n2579", "doc", "Capturé par les Mohawks en 1642, il est torturé et perd un doigt. Une veuve mohawk l'adopte, il apprend la langue et gagne le respect de ses ravisseurs.", S.dbcCouture],
+  ["n2579", "doc", "Revenu à Trois-Rivières en 1645, il aide à négocier la paix entre les Français et les Mohawks. Il est ensuite considéré comme le premier colon de Lévis.", S.dbcCouture],
+  ["n2579", "doc", "Il avait fait des vœux chez les Jésuites. Ils l'en libèrent en 1646 pour qu'il puisse se marier. Il aura dix enfants avec Anne Émard.", S.dbcCouture],
+  ["n49940", "doc", "Arpenteur dans la région de Québec, il rédige près de 900 actes et rapports entre 1718 et 1752. Son vrai nom est Bonhomme : « Beaupré » est un surnom qui a remplacé le nom de famille.", S.dbcBonhomme],
+  ["n49940", "doc", "Il meurt le 29 mai 1755, exactement 46 ans après son mariage avec Félicité Hamel, célébré le 29 mai 1709.", S.dbcBonhomme],
+  ["n19680", "doc", "Elle arrive à Québec en 1671 avec son père et ses sœurs. Chacune a une dot de 1 000 livres, bien plus que la moyenne de l'époque.", S.raclos],
+  ["n19680", "doc", "Son mari, René Beaudoin, voyageait beaucoup. En 1682, il lui donne le pouvoir de gérer toutes ses affaires pendant ses absences.", S.raclot],
+  ["n1744165", "doc", "Riche marchand dans le commerce du cuir, il traverse l'océan avec ses filles en 1671, reste plus d'un an, puis retourne en France.", S.raclos],
+  ["n1315782", "doc", "Un Américain dans l'arbre! Menuisier né à Nine Partners, dans l'État de New York, il se marie à Québec en 1777, en pleine guerre d'Indépendance.", S.palmer],
+  ["n1315782", "doc", "Son premier mariage est protestant. Trois ans plus tard, il se fait baptiser catholique, et le couple se marie une deuxième fois huit jours après.", S.palmer],
+  ["alphonseb", "deduit", "Isaïe Beaumier, mort dans l'incendie du vapeur Montréal en 1857, était le cousin germain de son père, Louis.", S.noAlphonse],
 ];

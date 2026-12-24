@@ -90,6 +90,23 @@ export const PROCHES = {
   denisjean: { c: "j", n: "Denis Jean", par: ["fernand", "jeannedarc"], x: "h" },
   robertjean: { c: "j", n: "Robert Jean", par: ["fernand", "jeannedarc"], x: "h" },
 
+  // Famille d'Alphonse Beaumier et de Lucinda Beaupré
+  armandbeaumier: { c: "b", n: "Armand Beaumier", par: ["alphonseb", "lucindab"], x: "h", y: [1919, 2010], b: "29 septembre 1919, Almaville", m: "25 août 1945, Trois-Rivières", d: "16 mars 2010, Shawinigan-Sud", f: ["Marié à Blandine Cloutier."], s: [["Nos Origines", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=1997915"]] },
+  ireneebeaumier: { c: "b", n: "Irénée Beaumier", par: ["alphonseb", null], x: "h", b: "1er janvier 1904, Notre-Dame-du-Mont-Carmel", m: "8 août 1927, Shawinigan-Sud", f: ["Fils de Mérilda Brière. Marié à Germaine Sigman."], s: [["Geneanet (arbres familiaux)", "https://en.geneanet.org/fonds/individus/?go=1&nom=BEAUMIER&place__0__=Shawinigan-Sud&size=50"]] },
+  romeobeaumier: { c: "b", n: "Roméo Beaumier", par: ["alphonseb", null], x: "h", y: [1906, 1983], m: "1937, Shawinigan-Sud", d: "6 mars 1983", f: ["Fils de Mérilda Brière. Marié à Germaine Drolet."], s: [["Geneanet (arbres familiaux)", "https://en.geneanet.org/fonds/individus/?go=1&nom=BEAUMIER&place__0__=Shawinigan-Sud&size=50"]] },
+  georgesbeaumier: { c: "b", n: "Georges Beaumier", par: ["n1491021", "n1491022"], x: "h", y: [1867, 1957], f: ["Marié à Joséphine Thellend."], s: [["Nos Origines", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=1491021"]] },
+  elisebeaumier: { c: "b", n: "Élise Beaumier", par: ["n1491021", "n1491022"], x: "f", y: [1868, 1949], f: ["Mariée à Charles-Honoré Loranger."], s: [["Nos Origines", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=1491021"]] },
+  josephbeaumier: { c: "b", n: "Joseph Beaumier", par: ["n1491021", "n1491022"], x: "h", y: [1870, 1961], f: ["Marié à Clothilde Brière."], s: [["Nos Origines", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=1491021"]] },
+  aureliebeaumier: { c: "b", n: "Aurélie Beaumier", par: ["n1491021", "n1491022"], x: "f", y: [1874, 1914], f: ["Mariée à Joseph Brière."], s: [["Nos Origines", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=1491021"]] },
+  edmondbeaumier: { c: "b", n: "Edmond Beaumier", par: ["n1491021", "n1491022"], x: "h", y: [1876, 1957], f: ["Marié à Marie Gauvin."], s: [["Nos Origines", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=1491021"]] },
+  rosannabeaumier: { c: "b", n: "Rosanna Beaumier", par: ["n1491021", "n1491022"], x: "f", y: [1886, 1964], f: ["Mariée à Albert Lord."], s: [["Nos Origines", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=1491021"]] },
+  blanchebeaupre: { c: "b", n: "Blanche-Alexandra Beaupré", par: ["n1824016", "n1824017"], x: "f", y: [1885, 1916], f: ["Mariée à Hormidas Dupont."], s: [["Nos Origines", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=1824016"]] },
+  marielouisebeaupre: { c: "b", n: "Marie-Louise Beaupré", par: ["n1824016", "n1824017"], x: "f", b: "1891", f: ["Mariée à Émile Ricard."], s: [["Nos Origines", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=1824016"]] },
+  bernadettebeaupre: { c: "b", n: "Bernadette Beaupré", par: ["n1824016", "n1824017"], x: "f", y: [1892, 1915], f: ["Mariée à Donat Marchand. Morte à 22 ans."], s: [["Nos Origines", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=1824016"]] },
+  jeannettebeaupre: { c: "b", n: "Jeannette Beaupré", par: ["n1824016", "n1824017"], x: "f", b: "1895", s: [["Nos Origines", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=1824016"]] },
+  fbeaumier: { c: "b", n: "François Massé dit Beaumier", par: ["jmasse2", "jcrevier"], x: "h", y: [1782, 1857], b: "vers 1782", m: "28 septembre 1824, Batiscan", d: "2 septembre 1857, Cap-de-la-Madeleine", j: "Cultivateur", f: ["Marié à Marie-Anne Gendron. Il meurt deux mois après son fils Isaïe."], s: [["Nos Origines", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=908597"]] },
+  isaie: { c: "b", n: "Isaïe Beaumier", par: ["fbeaumier"], x: "h", y: [1826, 1857], b: "11 janvier 1826, Cap-de-la-Madeleine", m: "6 février 1855, Cap-de-la-Madeleine", d: "26 juin 1857, sur le fleuve Saint-Laurent", j: "Timonier", f: ["Marié à Sarah Loranger."], s: [["Nos Origines", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=1669619"]] },
+
   // Enfants d'Yvan Lamothe et Desneiges Martin. Pour les vivants, le nom seulement (choix de la famille).
   ritalamothe: { c: "l", n: "Rita Lamothe", par: ["yvan", "desneiges"], x: "f" },
   raymondlamothe: { c: "l", n: "Raymond Lamothe", par: ["yvan", "desneiges"], x: "h" },
