@@ -1559,8 +1559,14 @@ complete("n5008", { m: "9 janvier 1640, Québec", d: "24 juin 1675, Québec", j:
 complete("n5007", { m: "9 janvier 1640, Québec", j: "Charron" });
 for (const id of ["pdesportes", "flanglois"]) P[id].s = [dbc("Hélène Desportes", "desportes_helene_1E")];
 // Marie-Françoise Gaudry relie la lignée des mères à Hélène Desportes : baptême et mariage relevés par le PRDH et l'Institut Drouin, cités par McCurdy.
-P.ngaudry = { c: "p", n: "Nicolas Gaudry dit Bourbonnière", s: P.mfgaudry.s };
+const srcPerche = [["Perche-Québec, Nicolas et Jacques Gaudry, de Feings", "https://perche-quebec.com/files/perche/individus/gaudry.htm"]];
+P.ngaudry = { c: "p", n: "Nicolas Gaudry dit Bourbonnière", b: "vers 1620, Feings (Perche, France)", m: "17 novembre 1653, Québec", d: "22 juin 1669, Sillery", par: ["jgaudry", "cchevalier"], s: [...P.mfgaudry.s, ...srcPerche] };
+P.jgaudry = { c: "p", n: "Jacques Gaudry", s: srcPerche };
+P.cchevalier = { c: "p", n: "Charlotte Chevalier", s: srcPerche, f: ["Veuve, elle traverse l'Atlantique vers 1653 avec ses deux fils, Nicolas et Jacques, et s'installe en Nouvelle-France."] };
 Object.assign(P.mfgaudry, { b: "27 août 1662", par: ["ngaudry", "n6726"] });
+// Les parents de Marie-Françoise Poirier, d'après le dictionnaire de Stephen White cité par Denis Beauregard.
+P.jpoirier = { c: "q", n: "Jean Poirier", b: "vers 1626, France", m: "vers 1647, France", s: [["FrancoGène, fiche de Jean Poirier et Jeanne Chebrat", "https://www.francogene.com/ymtx/gfangfna.php?no=84039"]] };
+Object.assign(P.mfpoirier, { par: ["jpoirier", "n631758"], cert: "probable" });
 complete("n7778", { b: "1631, Poitou (France)", m: "vers 1660", d: "26 décembre 1704, Port-Royal (Prée-Ronde)", j: "Meunier", s: [dbc("Pierre Tibaudeau", "tibaudeau_pierre_2E")] });
 complete("n1214", { m: "2 octobre 1657, Québec", d: "entre 1687 et 1689", f: ["Avec Ozanne, il a eu au moins douze enfants."], s: P.mjtremblay.s });
 complete("n1215", { m: "2 octobre 1657, Québec", s: P.mjtremblay.s });
