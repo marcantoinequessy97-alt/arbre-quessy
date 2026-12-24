@@ -12,6 +12,8 @@ export const DEGRES = {
 
 const dbc = (nom, page) => ["Dictionnaire biographique du Canada, " + nom, "https://www.biographi.ca/en/bio/" + page + ".html"];
 const S = {
+  casey: ["Dictionnaire des noms irlandais de Patrick Woulfe, Ó Cathasaigh", "https://libraryireland.com/names/oc/o-cathasaigh.php"],
+  rory: ["Dictionnaire des noms irlandais de Patrick Woulfe, Ruaidhrí", "https://libraryireland.com/names/men/ruaidhri-rory.php"],
   noListe: ["Nos Origines, Jean-Baptiste Quessy", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=1065931"],
   noUrbain: ["Nos Origines, Urbain Quessy", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=1683174"],
   noJosephC: ["Nos Origines, Joseph Caissy", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=659211"],
@@ -277,4 +279,6 @@ export const ANECDOTES = [
   ["trefflequessy", "deduit", "Resté à Saint-Narcisse, il est à l'origine d'une grande partie des autres Quessy de la région, par ses fils Théodule, Joseph, Hormidas, Raymond et Alfred.", S.noTreffle],
   ["hectorquessy", "doc", "Il se marie à environ 41 ans, avec Marie-Louise Pronovost, et meurt à 80 ans à Lac-à-la-Tortue.", S.noHector],
   ["roger", "doc", "Au Nouveau-Brunswick, un village porte le nom de la famille : Cap-des-Caissie. Il a été nommé pour Joseph Caissie, un descendant de Roger.", S.capCaissie],
+  ["roger", "contexte", "Si son nom était bien Casey, il vient de l'irlandais Ó Cathasaigh, « descendant de Cathasach », un prénom qui veut dire « vigilant ».", S.casey],
+  ["roger", "contexte", "En Irlande, « Roger » servait souvent à traduire le prénom gaélique Ruaidhrí, ou Rory. Il a donc pu porter ce prénom-là en Irlande.", S.rory],
 ];
