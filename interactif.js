@@ -18,8 +18,8 @@ export function confettis() {
 const CHAPITRES = [
   ["L'Acadie", "Roger, un Irlandais, se marie à Port-Royal en 1668. La famille vit en Acadie pendant près d'un siècle.", "acadie", [["roger", "kinsale"], ["jean2", "portroyal"], ["jean3", "aboiteau"]]],
   ["Batiscan, après la déportation", "Chassés d'Acadie, les Quessy recommencent leur vie au bord du Saint-Laurent.", "deportation", [["josephq", "quebec"], ["joachim", "batiscan"]]],
-  ["Saint-Narcisse", "La famille quitte les vieilles terres de Batiscan pour une paroisse toute neuve, un peu plus loin du fleuve.", "narcisse", [["lubin", "genevieve"], ["gedeon", "habitant"], ["po", "draveurs"]]],
-  ["Un détour par le Connecticut", "Vers 1896, les parents de Walter sont à Waterbury, aux États-Unis. Ils reviennent ensuite à Saint-Narcisse.", "waterbury", [["walter", "fileuse"]]],
+  ["Saint-Narcisse", "La famille quitte les vieilles terres de Batiscan pour une paroisse toute neuve, un peu plus loin du fleuve.", "narcisse", [["lubin", "genevieve"], ["gedeon", "habitant"], ["po", "centrale"]]],
+  ["Un détour par le Connecticut", "Vers 1896, les parents de Walter sont à Waterbury, aux États-Unis. Ils reviennent ensuite à Saint-Narcisse.", "manufacture", [["walter", "manufacture"]]],
   ["De Shawinigan-Sud à aujourd'hui", "Robert, le fils de Benoit, s'y marie en 1965. La suite de l'histoire est la vôtre.", "shawinigan", [["benoit", "belgo"], ["robert", "briqueterie"], ["nathalie", "stmaurice"], ["marc", "chutes"]]],
 ];
 export function voyage(o) {
@@ -78,7 +78,7 @@ const TRAJET = [
   ["Beaubassin", "Vers 1684", -64.27, 45.85, 90, "La famille élève des vaches près des grands marais. C'est ici qu'a lieu l'histoire du sorcier.", "tantramar", "mfpoirier"],
   ["Batiscan", "Après 1755", -72.25, 46.5, 60, "Après la déportation, Joseph s'établit au bord du Saint-Laurent. Son père Jean y meurt en 1789.", "batiscan", "josephq"],
   ["Saint-Narcisse", "Années 1800", -72.47, 46.57, 24, "Lubin, Gédéon et Pierre-Onésime y passent leur vie. Walter y élève 19 enfants.", "narcisse", "gedeon"],
-  ["Waterbury, Connecticut", "1896", -73.04, 41.55, 90, "Walter naît aux États-Unis. Ses parents y sont probablement partis travailler.", "waterbury", "walter"],
+  ["Waterbury, Connecticut", "1896", -73.04, 41.55, 90, "Walter naît aux États-Unis. Ses parents y sont probablement partis travailler.", "manufacture", "walter"],
   ["Shawinigan-Sud", "1965", -72.75, 46.55, 30, "Robert Quessy et Nicole Jean s'y marient. Ce sont les grands-parents de Marc-Antoine.", "shawinigan", "robert"],
 ];
 const FLEUVE = [[-73.55, 45.5], [-73.11, 46.05], [-72.85, 46.2], [-72.54, 46.33], [-72.25, 46.48], [-71.93, 46.63], [-71.58, 46.68], [-71.2, 46.81], [-71, 46.9]];

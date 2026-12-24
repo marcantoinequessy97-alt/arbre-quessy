@@ -155,7 +155,7 @@ const TUILES = [
   ["#voyage", "canot", "Le voyage", "13 générations en images", 2],
   ["#quiz", "habitant", "Le quiz", "Tester mes connaissances", 3],
 ];
-const DIAPOS = ["habitant", "eboulements", "kinsale", "canot", "stmaurice"];
+const DIAPOS = ["habitant", "kinsale", "canot", "eboulements3", "chutes", "glaces"];
 function vueAccueil() {
   const proches = [RACINE, ...parents(RACINE), ...parents(RACINE).flatMap(parents), ...fratrie(parents(RACINE)[1] || RACINE), ...fratrie(parents(RACINE)[0] || RACINE)];
   main.innerHTML = `<section class="heros"><div class="diapos" aria-hidden="true">${DIAPOS.map(image).filter(Boolean).map((i, n, l) => `<img src="${esc(i.src)}" alt="" style="--n:${n};--total:${l.length}">`).join("")}</div>
