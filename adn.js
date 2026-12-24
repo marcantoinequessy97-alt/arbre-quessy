@@ -51,9 +51,9 @@ const DECOUVERTES = [
   { qui: "n4291", mot: "Deux sœurs", titre: "Marguerite et Françoise Langlois, même signature", degre: "Concorde",
     texte: "Marguerite, la femme d'Abraham Martin, et Françoise, la mère d'Hélène Desportes, sont dites sœurs. Le catalogue leur donne la même signature maternelle, H44a1, comme on s'y attend pour deux sœurs. Elles sont toutes les deux dans l'arbre.",
     limite: "Une même signature est normale entre sœurs, mais ne le prouve pas à elle seule.", s: MERES },
-  { qui: "mfpoirier", mot: "Indice", titre: "La mère de la première Quessy", degre: "Indice",
-    texte: "Des arbres disent que Marie-Françoise Poirier, la femme de Roger, était la fille de Jeanne Chebrat. Le catalogue donne aux deux la même signature, HV4a1a4.",
-    limite: "Celle de Marie-Françoise est prédite à partir de sa parenté, pas mesurée. Ce n'est donc pas une preuve de plus.", s: FICHE_ROGER },
+  { qui: "mfpoirier", mot: "Acadie", titre: "La mère de la première Quessy", degre: "Probable",
+    texte: "Marie-Françoise Poirier, la femme de Roger, était la fille de Jean Poirier et de Jeanne Chebrat, selon le généalogiste Denis Beauregard. Le catalogue donne à la mère et à la fille la même signature, HV4a1a4, un groupe européen.",
+    limite: "La signature de Marie-Françoise est prédite à partir de sa parenté, pas mesurée. Elle ne prouve donc pas le lien.", s: FICHE_ROGER, plus: ["#p-n631758", "Voir Jeanne Chebrat"] },
 ];
 
 const VUES = [["mere", "De mère en fille"], ["pere", "De père en fils"], ["tous", "De tous côtés"]];
