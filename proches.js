@@ -89,6 +89,8 @@ export const PROCHES = {
   // Enfants de Fernand Jean et Jeanne d'Arc Beaumier : le nom seulement
   denisjean: { c: "j", n: "Denis Jean", par: ["fernand", "jeannedarc"], x: "h" },
   robertjean: { c: "j", n: "Robert Jean", par: ["fernand", "jeannedarc"], x: "h" },
+  marceljean: { c: "j", n: "Marcel Jean", par: ["fernand", "jeannedarc"], x: "h", f: ["D\u00e9c\u00e9d\u00e9."] },
+  andrejean: { c: "j", n: "Andr\u00e9 Jean", par: ["fernand", "jeannedarc"], x: "h" },
 
   // Famille d'Alphonse Beaumier et de Lucinda Beaupré
   armandbeaumier: { c: "b", n: "Armand Beaumier", par: ["alphonseb", "lucindab"], x: "h", y: [1919, 2010], b: "29 septembre 1919, Almaville", m: "25 août 1945, Trois-Rivières", d: "16 mars 2010, Shawinigan-Sud", f: ["Marié à Blandine Cloutier."], s: [["Nos Origines", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=1997915"]] },

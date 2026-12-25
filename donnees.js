@@ -51,10 +51,10 @@ export const P = {
     "Il épouse Nicole Jean en 1965 à Shawinigan-Sud, en pleine Révolution tranquille.",
     "Sa sœur Lorraine, dans son avis de décès en 2023, le nomme « Robert (Nicole Jean) » : c'est ce petit détail qui a permis de rattacher la famille à toute la lignée."],
     s: [["Avis de décès de Lorraine Quessy", "https://necrologie.cn2i.ca/lorraine-quessy/avis-de-deces/le-nouvelliste/100021514"]] },
-  nicole: { c: "j", n: "Nicole Jean", par: ["fernand", "jeannedarc"], m: "1965, Shawinigan-Sud", t: ["Mariée en 1965", "2 frères"], f: [
+  nicole: { c: "j", n: "Nicole Jean", par: ["fernand", "jeannedarc"], m: "1965, Shawinigan-Sud", t: ["Mariée en 1965", "4 frères"], f: [
     "Née Jean, elle a pris le nom Quessy en épousant Robert en 1965, à Shawinigan-Sud.",
     "Ses parents, Fernand Jean et Jeanne d'Arc Beaumier, se sont mariés en 1940 à Shawinigan-Sud.",
-    "Elle a deux frères, Denis et Robert Jean. Petit clin d'œil : son frère et son mari portent le même prénom, Robert."],
+    "Elle a quatre frères : Denis, Robert, Marcel et André Jean. Petit clin d'œil : son frère et son mari portent le même prénom, Robert."],
     s: [["Index Mes Aïeux", "https://www.mesaieux.com/genealogie/nicole_jean"]] },
 
   // --- Arrière-grands-parents
