@@ -68,6 +68,7 @@ const S = {
   noAugGirard: ["Nos Origines, Augustin Girard", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=5767"],
   noJMasse: ["Nos Origines, Jacques Mass\u00e9", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=21794"],
   noBeaupre: ["Nos Origines, No\u00ebl-Jean Beaupr\u00e9", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=955963"],
+  noToutant: ["Nos Origines, Jean-Baptiste Toutant", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=707865"],
   noJeanTrem: ["Nos Origines, Jean Tremblay", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=39678"],
   noLaurentLav: ["Nos Origines, Laurent Lavoie", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=108617"],
   noFBBouchard: ["Nos Origines, Fran\u00e7ois-Bernard Bouchard", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=41197"],
@@ -325,4 +326,5 @@ export const ANECDOTES = [
   ["n5767", "doc", "Treize enfants, sept avec Marie-Procule Lavoie et six avec Genevi\u00e8ve Guay, qu'il \u00e9pouse en 1771. Juste Girard, l'anc\u00eatre, est n\u00e9e du deuxi\u00e8me mariage.", S.noAugGirard],
   ["jbmasse", "doc", "Son p\u00e8re Jacques meurt en novembre 1687, trois mois apr\u00e8s sa naissance. Sa m\u00e8re se remarie en 1691 avec S\u00e9bastien Provencher, qui avait d\u00e9j\u00e0 \u00e9pous\u00e9 sa fille Marie-Anne : trois demi-s\u0153urs Provencher s'ajoutent \u00e0 la famille.", S.noJMasse],
   ["n1128268", "doc", "Quinze enfants chez ses parents, entre 1774 et 1794. Deux gar\u00e7ons ont port\u00e9 le nom Jean-No\u00ebl : le premier est mort \u00e0 un an, le second est n\u00e9 dix-sept ans plus tard.", S.noBeaupre],
+  ["n941582", "doc", "Son p\u00e8re s'est mari\u00e9 deux fois : trois enfants avec Marie-Josephte Neveu, puis sept avec sa m\u00e8re Marie-Louise Perrault, de vingt et un ans sa cadette. Quatre de ces enfants ont \u00e9pous\u00e9 des Marchand.", S.noToutant],
 ];
