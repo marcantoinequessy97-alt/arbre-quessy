@@ -64,6 +64,8 @@ const S = {
   noPilote: ["Nos Origines, Louis Pilote", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=960422"],
   noRochefort: ["Nos Origines, Augustin Rochefort", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=891760"],
   noCasimir: ["Nos Origines, Casimir Perron", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=763912"],
+  noArsenault: ["Nos Origines, Louis Arsenault", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=856151"],
+  noAugGirard: ["Nos Origines, Augustin Girard", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=5767"],
   noJeanTrem: ["Nos Origines, Jean Tremblay", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=39678"],
   noLaurentLav: ["Nos Origines, Laurent Lavoie", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=108617"],
   noFBBouchard: ["Nos Origines, Fran\u00e7ois-Bernard Bouchard", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=41197"],
@@ -317,4 +319,6 @@ export const ANECDOTES = [
   ["n891761", "doc", "Son p\u00e8re Jean meurt en 1800, \u00e0 41 ans. Sa m\u00e8re Ursule se remarie trois ans plus tard avec Benoni Tremblay et donne deux autres fils, Jean-Baptiste et Paul : les demi-fr\u00e8res de Modeste.", S.noJeanTrem],
   ["n1706798", "doc", "Son p\u00e8re Laurent s'est mari\u00e9 trois fois. Veuf, il \u00e9pouse Suzanne Chaperon en 1823, puis Marie-Anne Imbeault en 1832, \u00e0 71 ans. Il est mort \u00e0 82 ans.", S.noLaurentLav],
   ["cbouchard", "doc", "Treize enfants chez ses parents, dont deux morts jeunes : Fran\u00e7ois-Xavier \u00e0 quelques mois, Vital \u00e0 14 ans. Son fr\u00e8re Anselme a v\u00e9cu jusqu'\u00e0 97 ans.", S.noFBBouchard],
+  ["n856151", "doc", "Vingt enfants en trente-huit ans, de deux mariages. Dix sont morts en bas \u00e2ge. Six gar\u00e7ons ont re\u00e7u le pr\u00e9nom Louis ou Jean-Baptiste avant qu'un seul de chaque ne survive.", S.noArsenault],
+  ["n5767", "doc", "Treize enfants, sept avec Marie-Procule Lavoie et six avec Genevi\u00e8ve Guay, qu'il \u00e9pouse en 1771. Juste Girard, l'anc\u00eatre, est n\u00e9e du deuxi\u00e8me mariage.", S.noAugGirard],
 ];
