@@ -339,4 +339,5 @@ export const ANECDOTES = [
   ["n622668", "doc", "Neuf enfants chez ses parents, mais six sont morts avant 12 ans : seuls lui, son fr\u00e8re Jean-Charles et sa s\u0153ur Th\u00e9r\u00e8se se sont mari\u00e9s.", S.noDolbec],
   ["n740323", "doc", "Son p\u00e8re Jean-Baptiste Martel s'est mari\u00e9 trois fois et a eu onze enfants : cinq avec sa m\u00e8re Madeleine B\u00e9dard, trois avec Marie-Josephte Allard, trois avec Marie-Adrienne-Louise Cliche.", S.noMartel],
   ["n955963", "doc", "Treize enfants chez ses parents, et il est l'a\u00een\u00e9. Neuf de ses fr\u00e8res et s\u0153urs sont morts avant 10 ans, dont six avant deux ans.", S.noJNBeaupre],
+  ["lubin", "doc", "Son prénom change d'un registre à l'autre : sa fiche porte « aussi appelé Sabin ». Aucun autre Quessy de la famille ne s'appelle Sabin, et Joachim n'a pas eu deux fils : Lubin et Sabin sont la même personne.", S.noLubin],
 ];
