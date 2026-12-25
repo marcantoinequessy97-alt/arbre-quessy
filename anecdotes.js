@@ -71,6 +71,8 @@ const S = {
   noToutant: ["Nos Origines, Jean-Baptiste Toutant", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=707865"],
   noGodin: ["Nos Origines, F\u00e9lix Godin", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=781102"],
   noJMassicotte: ["Nos Origines, Jacques Massicotte", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=124438"],
+  noMathieu: ["Nos Origines, Jean-Baptiste Mathieu", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=1075863"],
+  noDolbec: ["Nos Origines, Jean-Baptiste Dolbec", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=622675"],
   noJeanTrem: ["Nos Origines, Jean Tremblay", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=39678"],
   noLaurentLav: ["Nos Origines, Laurent Lavoie", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=108617"],
   noFBBouchard: ["Nos Origines, Fran\u00e7ois-Bernard Bouchard", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=41197"],
@@ -331,4 +333,6 @@ export const ANECDOTES = [
   ["n941582", "doc", "Son p\u00e8re s'est mari\u00e9 deux fois : trois enfants avec Marie-Josephte Neveu, puis sept avec sa m\u00e8re Marie-Louise Perrault, de vingt et un ans sa cadette. Quatre de ces enfants ont \u00e9pous\u00e9 des Marchand.", S.noToutant],
   ["therese", "doc", "Elle est la douzi\u00e8me de la famille. Deux jumelles n\u00e9es en 1772, Ursule et Th\u00e9r\u00e8se, sont mortes b\u00e9b\u00e9s : le pr\u00e9nom de Th\u00e9r\u00e8se lui a \u00e9t\u00e9 redonn\u00e9 deux ans plus tard.", S.noGodin],
   ["n124438", "doc", "Douze enfants, dont deux paires de jumelles et huit morts avant 3 ans. Seulement quatre ont atteint l'\u00e2ge de se marier.", S.noJMassicotte],
+  ["n826722", "doc", "Vingt et un enfants chez son p\u00e8re Jean-Baptiste : sept avec Marie H\u00e9bert, puis quatorze avec sa m\u00e8re Fran\u00e7oise Marcotte, \u00e9pous\u00e9e en 1745. Le dernier est n\u00e9 l'ann\u00e9e de la mort du p\u00e8re.", S.noMathieu],
+  ["n622668", "doc", "Neuf enfants chez ses parents, mais six sont morts avant 12 ans : seuls lui, son fr\u00e8re Jean-Charles et sa s\u0153ur Th\u00e9r\u00e8se se sont mari\u00e9s.", S.noDolbec],
 ];
