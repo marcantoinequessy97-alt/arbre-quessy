@@ -148,8 +148,16 @@ export const PROCHES = {
 
   // Autres frères et sœurs nommés dans les fiches
   benoitstarnaud: { c: "s", n: "Benoit St-Arnaud", par: ["ferdinand", "amanda"], x: "h", f: ["Son neveu Benoit Quessy porte probablement son prénom."] },
-  lucejean: { c: "j", n: "Luce Jean", par: ["ernest", "mvperron"], x: "f", b: "1895", f: ["Née le même jour que Clovis : probablement des jumeaux."] },
-  clovisjean: { c: "j", n: "Clovis Jean", par: ["ernest", "mvperron"], x: "h", b: "1895", f: ["Né le même jour que Luce : probablement des jumeaux."] },
+  // Les dix enfants d'Ernest Jean et de Marie-Virginie Perron, d'après la fiche d'Ernest. Achille est le deuxième.
+  josephjean: { c: "j", n: "Joseph Jean", par: ["ernest", "mvperron"], x: "h", b: "16 octobre 1884, Les Éboulements", f: ["Marié à Alma Pilote. L'aîné des dix enfants."], s: [["Nos Origines", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=1899037"]] },
+  mariealicejean: { c: "j", n: "Marie-Alice Jean", par: ["ernest", "mvperron"], x: "f", b: "10 mars 1888, Les Éboulements", d: "4 septembre 1979", f: ["Mariée à Alfred Caron. Elle a vécu 91 ans."], s: [["Nos Origines", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=1300590"]] },
+  rosannajean: { c: "j", n: "Rosanna Jean", par: ["ernest", "mvperron"], x: "f", b: "10 janvier 1890, Les Éboulements", f: ["Mariée à Télesphore Gagnon."], s: [["Nos Origines", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=2161803"]] },
+  julianajean: { c: "j", n: "Juliana Jean", par: ["ernest", "mvperron"], x: "f", b: "27 janvier 1892, Les Éboulements", d: "17 avril 1972", f: ["Mariée à Charles Boucher."], s: [["Nos Origines", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=632259"]] },
+  emmajean: { c: "j", n: "Emma Jean", par: ["ernest", "mvperron"], x: "f", b: "11 mars 1893, Les Éboulements", d: "9 octobre 1959", f: ["Mariée à Arthur Racine."], s: [["Nos Origines", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=2161717"]] },
+  antoniajean: { c: "j", n: "Antonia Jean", par: ["ernest", "mvperron"], x: "f", b: "30 septembre 1896, Les Éboulements", d: "13 avril 1971", f: ["Mariée à Elphège Guertin."], s: [["Nos Origines", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=2161755"]] },
+  elisejean: { c: "j", n: "Élise Jean", par: ["ernest", "mvperron"], x: "f", b: "23 octobre 1898, Les Éboulements", d: "23 mai 1978", f: ["Mariée à Odilon Dion. La dernière des dix."], s: [["Nos Origines", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=2161777"]] },
+  lucejean: { c: "j", n: "Luce Jean", par: ["ernest", "mvperron"], x: "f", b: "13 avril 1895, Les Éboulements", m: "5 septembre 1921, Lévis", f: ["Née le même jour que son frère Clovis : des jumeaux.", "Elle n'est pas morte jeune : à 26 ans, elle épouse Émeri Baril, de Saint-Eusèbe-de-Stanfold, à l'église Notre-Dame-de-la-Victoire de Lévis.", "Aucun enfant n'est inscrit à son nom dans les fiches en ligne, et sa date de décès n'y est pas."], s: [["Nos Origines", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=2202628"]] },
+  clovisjean: { c: "j", n: "Clovis Jean", par: ["ernest", "mvperron"], x: "h", b: "13 avril 1895, Les Éboulements", d: "9 juin 1979", f: ["Né le même jour que sa sœur Luce : des jumeaux.", "Marié à Dora Bourassa."], s: [["Nos Origines", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=1990134"]] },
   euphrosinebertrand: { c: "s", n: "Euphrosine Bertrand dit St-Arnaud", par: ["josbertrand", "mgermain"], x: "f", b: "8 septembre 1815, Sainte-Geneviève-de-Batiscan", f: ["Jumelle de Jean-Baptiste."] },
 };
 
