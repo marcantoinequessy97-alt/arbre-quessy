@@ -17,7 +17,7 @@ export const PROCHES = {
   clovisquessy: { c: "q", n: "Clovis Quessy", par: ["walter", "annette"], x: "h", y: [1922, 1974], f: ["Marié à Louise Cossette."] },
   raymondquessy: { c: "q", n: "Raymond Quessy", par: ["walter", "annette"], x: "h", y: [1923, 2014] },
   hermylequessy: { c: "q", n: "Hermyle Quessy", par: ["walter", "annette"], x: "h", y: [1924, 1994] },
-  irenequessy: { c: "q", n: "Irène Quessy", par: ["walter", "annette"], x: "f", b: "1925", f: ["Religieuse dominicaine."] },
+  irenequessy: { c: "q", n: "Irène Quessy", par: ["walter", "annette"], x: "f" },
   evaquessy: { c: "q", n: "Éva Quessy", par: ["walter", "annette"], x: "f", y: [1926, 2019], f: ["Mariée à Uldoric Cloutier, puis à Jules Toutant."] },
   mariequessy: { c: "q", n: "Marie Quessy", par: ["walter", "annette"], x: "f", y: [1926, 1926], f: ["Jumelle d'Éva, morte à la naissance en 1926."] },
   lucquessy: { c: "q", n: "Luc Quessy", par: ["walter", "annette"], x: "h", y: [1931, 1992] },
