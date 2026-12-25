@@ -17,7 +17,7 @@ for (const file = [RACINE]; file.length;) {
   const id = file.shift();
   (P[id].par || []).forEach((x, i) => {
     if (!x) return;
-    (enfants[x] ??= []).push(id);
+    (enfants[x] = enfants[x] || []).push(id);
     mere[x] = i === 1;
     if (!(x in profondeur)) { profondeur[x] = profondeur[id] + 1; file.push(x); }
   });
@@ -31,7 +31,7 @@ const parents = (id) => (P[id].par || []).filter((x) => x && P[x]?.n);
 const sansDouble = (ids) => [...new Set(ids)];
 const naissance = (id) => +(P[id].y?.[0] || P[id].b?.match(/\d{4}/)?.[0] || 9999);
 const tousEnfants = {};
-for (const id of connus) for (const x of parents(id)) (tousEnfants[x] ??= []).push(id);
+for (const id of connus) for (const x of parents(id)) (tousEnfants[x] = tousEnfants[x] || []).push(id);
 for (const x in tousEnfants) tousEnfants[x].sort((a, b) => naissance(a) - naissance(b));
 const enfantsDe = (id) => tousEnfants[id] || [];
 const fratrie = (id) => sansDouble(parents(id).flatMap(enfantsDe)).filter((x) => x !== id).sort((a, b) => naissance(a) - naissance(b));
@@ -166,7 +166,8 @@ function vueAccueil() {
     <div class="cadre accueil"><nav class="tuiles" aria-label="À découvrir">${TUILES.map(([va, cle, t, d, c]) => `<a href="${va}" style="--c:var(--t${c})"><img src="${image(cle).src}" alt=""><b>${t}</b><span>${d}</span></a>`).join("")}</nav>
       <h2>Ma famille proche</h2><div class="chemin libre" tabindex="0">${sansDouble(proches).map((x, i) => `<a href="#f-${x}" style="--i:${i}">${medaillon(x)}<b>${esc(prenom(x))}</b><span>${esc(x === RACINE ? "moi" : parente(x).replace(/ de .*/, "").toLowerCase())}</span></a>`).join("")}</div>
       <button class="hasard" data-hasard><span aria-hidden="true">?</span><b>Rencontrer quelqu'un au hasard</b></button>
-      <section class="vedette" aria-live="polite">${auHasard()}</section></div>`;
+      <section class="vedette" aria-live="polite">${auHasard()}</section>
+      ${EN_LIGNE ? `<p class="version">Site mis à jour le ${esc(VERSION.toLocaleString("fr-CA", { dateStyle: "long", timeStyle: "short" }))}<button data-actualiser>Chercher une nouvelle version</button></p>` : ""}</div>`;
   const compte = $("[data-compte]"), but = connus.length;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const t0 = performance.now();
@@ -354,7 +355,7 @@ function calculerPlan() {
       b.c.dx = branches[1] ? (i ? ecart / 2 : -ecart / 2) : 0;
       c.parents.push(b.c.cle);
       b.bords.forEach(([a, z], n) => {
-        const v = (bords[n + 1] ??= [Infinity, -Infinity]);
+        const v = (bords[n + 1] = bords[n + 1] || [Infinity, -Infinity]);
         v[0] = Math.min(v[0], a + b.c.dx); v[1] = Math.max(v[1], z + b.c.dx);
       });
     });
@@ -505,6 +506,31 @@ function zoomer(f, x, y) {
   appliquerVue();
 }
 
+// ---------- Toujours la dernière version ----------
+// GitHub date toutes les pages du moment de l'envoi. Une page restée ouverte, sur une tablette par exemple, se recharge donc
+// quand le site en ligne est plus récent qu'elle : au retour sur la page, ou en passant d'une personne à l'autre.
+const EN_LIGNE = /\.github\.io$/.test(location.hostname) || location.hostname === "localhost";
+const VERSION = new Date(document.lastModified);
+let verifiee = Date.now();
+async function verifierVersion(force) {
+  if (!EN_LIGNE || (!force && Date.now() - verifiee < 60000)) return false;
+  verifiee = Date.now();
+  try {
+    const r = await fetch("index.html", { method: "HEAD", cache: "no-store" }), date = r.headers.get("last-modified");
+    if (!r.ok || !date || new Date(date) - VERSION < 2000) return false;
+    // Une seule fois par version, pour ne jamais tourner en rond.
+    if (!force && sessionStorage.getItem("version") === date) return false;
+    // On ne coupe pas un quiz ou un voyage en cours.
+    if (!force && /^#(quiz|voyage)/.test(location.hash)) return false;
+    sessionStorage.setItem("version", date);
+    location.reload();
+    return true;
+  } catch { return false; } // hors ligne : on garde la page
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) verifierVersion(); });
+addEventListener("pageshow", (e) => { if (e.persisted) verifierVersion(); });
+addEventListener("hashchange", () => verifierVersion());
+
 // ---------- Navigation ----------
 // Adresses : #accueil, #arbre, #p-roger (fiche), #f-roger (famille), #chercher, #histoires, #roger, #voyage, #carte, #quiz, #adn, #complet. Les anciennes marchent encore.
 const ANCIENNES = { personnes: "chercher", lignees: "chercher", anecdotes: "histoires" };
@@ -526,7 +552,7 @@ function router() {
   else if (!page || page === "accueil") { vueAccueil(); onglet = "accueil"; }
   else if (page === "complet") { quitter = vueComplet(); titre = "Tout l'arbre"; onglet = "arbre"; }
   else {
-    const qui = Object.hasOwn(P, id ?? "") && connus.includes(id) ? id : RACINE;
+    const qui = connus.includes(id) ? id : RACINE;
     page === "f" ? vueFamille(qui) : vuePersonne(qui); titre = nom(qui); onglet = "arbre";
   }
   document.title = (titre ? titre + " · " : "") + "L'arbre des Quessy";
@@ -545,12 +571,13 @@ addEventListener("hashchange", () => {
 });
 document.addEventListener("click", (e) => {
   touchee = e.target.closest?.("a.carte") || null;
-  const c = e.target.closest?.("[data-va],[data-zoom],[data-enfants],[data-plier],[data-arbre],[data-autre],[data-hasard],.saut");
+  const c = e.target.closest?.("[data-va],[data-zoom],[data-enfants],[data-plier],[data-arbre],[data-autre],[data-hasard],[data-actualiser],.saut");
   if (!c) return;
   const d = c.dataset;
   if (d.va) { if (P[d.va].n) location.hash = `#p-${d.va}`; }
   else if ("autre" in d) { const v = c.closest(".vedette"); v.innerHTML = auHasard(); v.querySelector("button").focus({ preventScroll: true }); }
   else if ("hasard" in d) rencontrer(c);
+  else if ("actualiser" in d) { c.textContent = "Un instant..."; verifierVersion(true).then((neuf) => { if (!neuf) c.textContent = "Vous avez la dernière version"; }); }
   else if (d.enfants) deplier(c);
   else if (d.plier) plier(d.plier);
   else if (d.arbre) commanderArbre(d.arbre);
