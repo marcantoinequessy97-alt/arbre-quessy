@@ -92,7 +92,7 @@ export const PROCHES = {
 
   // Famille d'Alphonse Beaumier et de Lucinda Beaupré
   armandbeaumier: { c: "b", n: "Armand Beaumier", par: ["alphonseb", "lucindab"], x: "h", y: [1919, 2010], b: "29 septembre 1919, Almaville", m: "25 août 1945, Trois-Rivières", d: "16 mars 2010, Shawinigan-Sud", f: ["Marié à Blandine Cloutier."], s: [["Nos Origines", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=1997915"]] },
-  florettebeaumier: { c: "b", n: "Florette Beaumier", par: ["alphonseb", "lucindab"], x: "f", f: ["S\u0153ur de Jeanne d'Arc. Nomm\u00e9e par Marc-Antoine."] },
+  florettebeaumier: { c: "b", n: "Fleurette Beaumier", par: ["alphonseb", "lucindab"], x: "f", f: ["S\u0153ur de Jeanne d'Arc.", "Mari\u00e9e \u00e0 Albert Lacroix."] },
   ireneebeaumier: { c: "b", n: "Irénée Beaumier", par: ["alphonseb", null], x: "h", b: "1er janvier 1904, Notre-Dame-du-Mont-Carmel", m: "8 août 1927, Shawinigan-Sud", f: ["Fils de Mérilda Brière. Marié à Germaine Sigman."], s: [["Geneanet (arbres familiaux)", "https://en.geneanet.org/fonds/individus/?go=1&nom=BEAUMIER&place__0__=Shawinigan-Sud&size=50"]] },
   romeobeaumier: { c: "b", n: "Roméo Beaumier", par: ["alphonseb", null], x: "h", y: [1906, 1983], m: "1937, Shawinigan-Sud", d: "6 mars 1983", f: ["Fils de Mérilda Brière. Marié à Germaine Drolet."], s: [["Geneanet (arbres familiaux)", "https://en.geneanet.org/fonds/individus/?go=1&nom=BEAUMIER&place__0__=Shawinigan-Sud&size=50"]] },
   georgesbeaumier: { c: "b", n: "Georges Beaumier", par: ["n1491021", "n1491022"], x: "h", y: [1867, 1957], f: ["Marié à Joséphine Thellend."], s: [["Nos Origines", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=1491021"]] },
