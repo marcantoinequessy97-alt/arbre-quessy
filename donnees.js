@@ -165,7 +165,7 @@ export const P = {
     s: no("Jean_Ernest&pid=876239") },
   mvperron: { c: "j", n: "Marie-Virginie Perron", y: [1856, 1938], par: ["casimir", "claveau"], b: "1er août 1856, Les Éboulements", m: "21 janvier 1884, Les Éboulements", d: "5 mars 1938, Shawinigan", f: [
     "Née aux Éboulements, face au fleuve et à l'Isle-aux-Coudres, elle finit ses jours à Shawinigan.",
-    "Ses parents sont probablement Casimir Perron et Prudentienne Claveau."],
+    "La fiche de Casimir Perron la nomme bien parmi ses enfants : le lien est confirmé."],
     s: no("Jean_Ernest&pid=876239") },
   louispilote: { c: "p", n: "Louis Pilote", y: [1856, 1936], par: ["barnabe2", "phebee"], b: "9 février 1856, Sainte-Agnès", m: "16 septembre 1879, Saint-Hilarion", d: "13 juin 1936, Saint-Hilarion", t: ["Saint-Hilarion"], f: [
     "Nos Origines compte parmi ses enfants « Pomela », née le 16 décembre 1887 et mariée à Achille Jean.",
@@ -248,11 +248,11 @@ export const P = {
     s: no("Bertrand_Paul-Jean&pid=126607") },
 
   // --- Lignée Bonenfant
-  adrien: { c: "s", cert: "probable", n: "Adrien Bonenfant", y: [1844, 1910], par: ["jbbon", "mperigny"], b: "29 février 1844, Saint-Stanislas", m: "6 juillet 1869, Saint-Narcisse", d: "26 novembre 1910, Saint-Narcisse", t: ["Né un 29 février"], f: [
+  adrien: { c: "s", n: "Adrien Bonenfant", y: [1844, 1910], par: ["jbbon", "mperigny"], b: "29 février 1844, Saint-Stanislas", m: "6 juillet 1869, Saint-Narcisse", d: "26 novembre 1910, Saint-Narcisse", t: ["Né un 29 février"], f: [
     "Né un 29 février : il n'a eu de vrai anniversaire qu'une année sur quatre!",
     "Il épouse Prudence Cossette, de trois ans son aînée."],
     s: no("Bonenfant_Adrien&pid=981382") },
-  prudence: { c: "s", cert: "probable", n: "Prudence Cossette", y: [1841, 1924], m: "6 juillet 1869, Saint-Narcisse", f: [
+  prudence: { c: "s", n: "Prudence Cossette", y: [1841, 1924], m: "6 juillet 1869, Saint-Narcisse", f: [
     "Fille de François Cossette et de Marguerite Rivard. Elle meurt à 82 ans à Saint-Narcisse."],
     s: no("Bonenfant_Adrien&pid=981382") },
   jbbon: { c: "s", n: "Jean-Baptiste Bonenfant", y: [1811, 1865], par: ["alexisb", "cveillette"], b: "21 avril 1811, Sainte-Geneviève-de-Batiscan", m: "15 mai 1843, Sainte-Geneviève-de-Batiscan", d: "20 décembre 1865, Saint-Narcisse", f: [
@@ -282,11 +282,11 @@ export const P = {
     s: no("Rochefort_Emilie&pid=891724") },
 
   // --- Lignée Perron dit Suire
-  casimir: { c: "j", cert: "probable", n: "Casimir Perron", y: [1831, 1909], par: ["achillep", "cbouchard"], b: "29 janvier 1831, Les Éboulements", m: "7 juillet 1850, Les Éboulements", d: "15 août 1909, Woonsocket (Rhode Island)", t: ["Mort aux États-Unis"], f: [
+  casimir: { c: "j", n: "Casimir Perron", y: [1831, 1909], par: ["achillep", "cbouchard"], b: "29 janvier 1831, Les Éboulements", m: "7 juillet 1850, Les Éboulements", d: "15 août 1909, Woonsocket (Rhode Island)", t: ["Mort aux États-Unis"], f: [
     "Comme Walter Quessy de l'autre côté de l'arbre, il a vécu l'aventure américaine : il meurt à Woonsocket, au Rhode Island, une ville de manufactures de textile remplie de Canadiens français.",
     "Veuf de Prudentienne Claveau en 1877, il se remarie à Saint-Hilarion avec Marie Bouchard. Il a eu au moins dix enfants."],
     s: no("Perron_Casimir&pid=763912") },
-  claveau: { c: "j", cert: "probable", n: "Prudentienne Claveau", y: [1832, 1877], m: "7 juillet 1850, Les Éboulements", f: ["Elle meurt à 45 ans, en 1877."], s: no("Claveau_Prudentienne&pid=764127") },
+  claveau: { c: "j", n: "Prudentienne Claveau", y: [1832, 1877], m: "7 juillet 1850, Les Éboulements", f: ["Elle meurt à 45 ans, en 1877."], s: no("Claveau_Prudentienne&pid=764127") },
   achillep: { c: "j", n: "Achille Perron", y: [1801, 1853], par: ["etiennep", "hpilote"], b: "16 mai 1801, Les Éboulements", m: "17 octobre 1826, Les Éboulements", d: "13 mai 1853, Les Éboulements", f: [
     "Il épouse Charlotte Bouchard, une veuve de quinze ans son aînée!",
     "Le prénom Achille revient trois générations plus tard avec Achille Jean, son arrière-petit-fils."],
@@ -396,8 +396,8 @@ Object.assign(P, {
   gleblanc: { c: "b", n: "Geneviève Leblanc", b: "1694", s: no("Masse_Jacques&pid=21794") },
   jmasse1: { c: "b", n: "Jacques Massé", y: [1641, 1687], b: "vers 1641, Cholet (France)", m: "18 novembre 1669", d: "22 novembre 1687, Cap-de-la-Madeleine", f: ["L'ancêtre venu de France. La famille prend plus tard le nom de Beaumier."], s: no("Masse_Jacques&pid=21794") },
   mcguillet: { c: "b", n: "Marie-Catherine Guillet", b: "8 février 1656, Québec", m: "18 novembre 1669", f: ["Fille de Pierre-Simon Guillet et de Jeanne St-Père. Veuve, elle se remarie en 1691 avec Sébastien Provencher."], s: no("Masse_Jacques&pid=21794") },
-  micheld: { c: "b", n: "Michel Drolet", y: [1809, 1860], s: no("Drolet_Charles&pid=353744") },
-  eleclerc: { c: "b", n: "Esther Leclerc", b: "30 août 1817", s: no("Drolet_Charles&pid=353744") },
+  micheld: { c: "b", n: "Michel Drolet", y: [1809, 1860], b: "14 novembre 1809, L'Ancienne-Lorette", d: "27 mars 1860", s: no("Drolet_Charles&pid=1342477") },
+  eleclerc: { c: "b", n: "Esther Leclerc", b: "30 août 1817", par: ["n1440156", "n1440157"], s: no("Leclerc_Jean-Baptiste&pid=1440156") },
   josephadam2: { c: "a", n: "Joseph Adam", y: [1820, 1913], par: ["louisadam", "lgrimard"], b: "30 octobre 1820 (un autre arbre dit 21 septembre 1821)", m: "16 novembre 1847, Sainte-Geneviève-de-Batiscan", d: "4 mars 1913, Saint-Narcisse", f: ["Il a vécu plus de 90 ans."], s: [["Geneanet (arbre familial)", "https://gw.geneanet.org/belierlion1?lang=fr&n=adam&oc=3&p=joseph"]] },
   mrousseau: { c: "a", n: "Marguerite Rousseau", y: [1825, 1909], m: "16 novembre 1847, Sainte-Geneviève-de-Batiscan", s: [["Geneanet (arbre familial)", "https://gw.geneanet.org/belierlion1?lang=fr&n=adam&oc=3&p=joseph"]] },
   louisadam: { c: "a", n: "Louis Adam", par: ["josephadam3", "fbertrand"], b: "12 octobre 1795, Sainte-Geneviève-de-Batiscan (un autre arbre dit 1799)", m: "27 février 1821, Sainte-Anne-de-la-Pérade", s: [["Geneanet (arbre familial)", "https://gw.geneanet.org/perron?lang=fr&n=adam&oc=1&p=louis"]] },
