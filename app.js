@@ -517,7 +517,8 @@ async function verifierVersion(force) {
   verifiee = Date.now();
   try {
     const r = await fetch("index.html", { method: "HEAD", cache: "no-store" }), date = r.headers.get("last-modified");
-    if (!r.ok || !date || new Date(date) - VERSION < 2000) return false;
+    // Les serveurs de GitHub datent parfois le même envoi à quelques secondes d'écart.
+    if (!r.ok || !date || new Date(date) - VERSION < 20000) return false;
     // Une seule fois par version, pour ne jamais tourner en rond.
     if (!force && sessionStorage.getItem("version") === date) return false;
     // On ne coupe pas un quiz ou un voyage en cours.
