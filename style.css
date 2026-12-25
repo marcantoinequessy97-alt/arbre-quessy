@@ -56,7 +56,18 @@ a.carte:hover{border-color:var(--or);border-style:solid}
 .ici{border:3px solid var(--or);border-radius:12px;padding:12px 14px;max-width:460px;margin:0 auto}
 .ici h1{font-size:clamp(26px,7.5vw,38px)}
 .ici p{margin:4px 0 0}
-.bas{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.bas .carte{min-width:min(180px,calc(50% - 5px));min-height:56px}
+.descente{list-style:none;margin:0 auto;padding:0;max-width:460px;text-align:left}
+.descente li{margin-top:8px}
+.descente .descente{margin:0 0 4px 10px;padding-left:9px;border-left:3px solid #9fb6e8}
+/* Après cinq générations ouvertes, on ne décale plus : les noms manqueraient de place. */
+.descente .descente .descente .descente .descente .descente{margin-left:0;padding-left:0;border-left:0}
+@media(max-width:500px){.descente .descente .descente .descente .medaillon{display:none}}
+.descendant{display:flex;align-items:stretch;border-radius:12px;background:var(--carte);border:2px solid transparent;overflow:hidden}.vers>.descendant{border-color:var(--or)}
+.descendant a{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 10px;color:var(--encre);text-decoration:none}.descendant .medaillon{margin:0}
+.descendant a span{min-width:0;line-height:1.2}.descendant b,.descendant small{display:block;overflow-wrap:break-word}.descendant small{color:var(--pale);font-size:14.5px}
+.descendant button{flex:none;width:86px;min-height:56px;padding:4px;border:0;border-left:1px solid var(--trait);background:var(--doux);color:var(--lien);font-weight:700;font-size:15px;line-height:1.2;cursor:pointer}
+.descendant button::after{content:"+";display:block;font-size:20px;line-height:1}.descendant button[aria-expanded=true]::after{content:"−"}
+@media(prefers-reduced-motion:no-preference){.descente .descente li{animation:monte .3s both}}
 .fin{color:#dbe4f7;margin:4px 0 12px}
 
 .sous{margin:12px auto 0}

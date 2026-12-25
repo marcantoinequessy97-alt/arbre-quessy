@@ -207,6 +207,7 @@ function groupes(id) {
     fratrie: ["Frères et sœurs", simples(fratrie(id)).map(([x]) => [x, demi(x, id) ? genre(x, "demi-sœur", "demi-frère") : ""])],
     conjoints: ["Autre parent de ses enfants", simples(conjoints(id))],
     enfants: ["Enfants", simples(enfantsDe(id))],
+    petitsEnfants: ["Petits-enfants", enfantDe(enfantsDe(id))],
     oncles: ["Oncles et tantes", oncles],
     cousins: ["Cousins et cousines", enfantDe(oncles.map(([x]) => x))],
     neveux: ["Neveux et nièces", enfantDe(fratrie(id))],
@@ -229,11 +230,26 @@ function vueFamille(id) {
       ${id === RACINE ? "" : `<a class="bouton" href="#f-${RACINE}">Revenir à ${esc(prenom(RACINE))}</a>`}</div>`;
 }
 
+// Les enfants d'une personne, l'un sous l'autre. Chaque ligne s'ouvre sur ses propres enfants, aussi loin que l'arbre descend.
+const nombre = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
+function descente(id) {
+  const plusieurs = conjoints(id).length > 1;
+  return `<ul class="descente">${enfantsDe(id).map((x) => {
+    const n = enfantsDe(x).length, autre = plusieurs && parents(x).find((y) => y !== id);
+    const infos = [annees(x), autre ? `avec ${nomCourt(autre)}` : ""].filter(Boolean).join(" · ");
+    return `<li class="${x in profondeur ? "vers" : ""}"><div class="descendant"><a href="#p-${x}">${medaillon(x)}<span><b>${esc(nomCourt(x))}</b><small>${esc(infos)}</small></span></a>${n ? `<button data-enfants="${x}" aria-expanded="false" aria-label="${esc(`${nombre(n, "enfant")} ${de(nomCourt(x))}`)}">${nombre(n, "enfant")}</button>` : ""}</div></li>`;
+  }).join("")}</ul>`;
+}
+function deplier(b) {
+  const li = b.closest("li"), ouvert = b.getAttribute("aria-expanded") === "true";
+  if (ouvert) li.querySelector(":scope > .descente").remove(); else li.insertAdjacentHTML("beforeend", descente(b.dataset.enfants));
+  b.setAttribute("aria-expanded", !ouvert);
+}
 // La signature ADN publiée pour cet ancêtre, s'il y en a une
 const ligneAdn = (id) => { const s = signatureDe(id); return s ? `<a class="ligne une" href="#adn"><b>Signature ADN de sa lignée ${s.sorte === "pere" ? "paternelle" : "maternelle"} : ${esc(s.signature)}</b><span>Voir ce que dit l'ADN</span></a>` : ""; };
 function vuePersonne(id) {
   const p = P[id], f = fragilite(id), es = enfants[id] || [], g = groupes(id);
-  const autres = g.enfants[1].filter(([x]) => !es.includes(x));
+  const petits = g.enfants[1].length, suivants = g.petitsEnfants[1].length;
   const dates = [["Naissance", p.b || (p.y && String(p.y[0]))], ["Mariage", p.m], ["Décès", p.d || (p.y && String(p.y[1]))], ["Métier", p.j]].filter((d) => d[1]);
   const conjoint = es[0] ? parents(es[0]).find((x) => x !== id) : conjoints(id)[0];
   const mot = f.force === 2 ? "une hypothèse" : "seulement probable";
@@ -245,14 +261,14 @@ function vuePersonne(id) {
       ${id === RACINE ? `<p class="aide">Touchez une personne pour voir ses parents et lire son histoire. Pour les oncles, tantes, frères et sœurs, touchez « Sa famille ».</p>` : ""}
       ${schema(id)}
       <div class="ici">${medaillon(id)}<h1>${esc(nom(id))}</h1><p>${esc(parente(id))}</p></div>
-      ${es.length ? `<div class="tige"></div><div class="rang">Son enfant dans l'arbre</div><div class="bas">${es.map((x) => carte(x)).join("")}</div>` : ""}
+      ${petits ? `<div class="tige"></div><div class="rang"><b>${petits > 1 ? `Ses ${petits} enfants` : "Son enfant"}</b>${suivants ? `<br>Touchez + pour voir ses petits-enfants.` : ""}</div>${descente(id)}${id in profondeur ? `<p class="aide sous">En jaune : le chemin jusqu'à ${esc(prenom(RACINE))}.</p>` : ""}` : ""}
     </div></section>
     <article class="cadre">
       ${avis ? `<p class="avis">${avis}</p>` : ""}
       ${dates.length ? `<dl class="dates">${dates.map(([t, v]) => `<div><dt>${t}</dt><dd>${esc(v)}</dd></div>`).join("")}${conjoint ? `<div><dt>${es[0] === RACINE ? "Autre parent" : "En couple avec"}</dt><dd><a href="#p-${conjoint}">${esc(nom(conjoint))}</a></dd></div>` : ""}</dl>` : ""}
       ${id === RACINE ? "" : figure(imageDe(id))}
       ${chemin(id)}
-      ${groupe(g.fratrie)}${groupe([es.length ? "Ses autres enfants" : "Ses enfants", autres])}${groupe(g.oncles)}
+      ${groupe(g.fratrie)}${groupe(g.oncles)}
       ${histoires.length || p.f ? `<h2>Son histoire</h2><ul class="histoires">${histoires.map(histoire).join("")}${(p.f || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
       ${ligneAdn(id)}
       ${id === "roger" ? `<a class="bouton" href="#roger">D'où venait Roger?</a>` : ""}
@@ -529,12 +545,13 @@ addEventListener("hashchange", () => {
 });
 document.addEventListener("click", (e) => {
   touchee = e.target.closest?.("a.carte") || null;
-  const c = e.target.closest?.("[data-va],[data-zoom],[data-plier],[data-arbre],[data-autre],[data-hasard],.saut");
+  const c = e.target.closest?.("[data-va],[data-zoom],[data-enfants],[data-plier],[data-arbre],[data-autre],[data-hasard],.saut");
   if (!c) return;
   const d = c.dataset;
   if (d.va) { if (P[d.va].n) location.hash = `#p-${d.va}`; }
   else if ("autre" in d) { const v = c.closest(".vedette"); v.innerHTML = auHasard(); v.querySelector("button").focus({ preventScroll: true }); }
   else if ("hasard" in d) rencontrer(c);
+  else if (d.enfants) deplier(c);
   else if (d.plier) plier(d.plier);
   else if (d.arbre) commanderArbre(d.arbre);
   else if (d.zoom) { const r = cadrePlan(); d.zoom === "tout" ? allerA(vueEntiere()) : zoomer(+d.zoom, r.width / 2, r.height / 2); }
