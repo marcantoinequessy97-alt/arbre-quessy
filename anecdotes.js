@@ -73,6 +73,8 @@ const S = {
   noJMassicotte: ["Nos Origines, Jacques Massicotte", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=124438"],
   noMathieu: ["Nos Origines, Jean-Baptiste Mathieu", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=1075863"],
   noDolbec: ["Nos Origines, Jean-Baptiste Dolbec", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=622675"],
+  noMartel: ["Nos Origines, Jean-Baptiste Martel", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=108053"],
+  noJNBeaupre: ["Nos Origines, Jean-No\u00ebl Beaupr\u00e9", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=221630"],
   noJeanTrem: ["Nos Origines, Jean Tremblay", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=39678"],
   noLaurentLav: ["Nos Origines, Laurent Lavoie", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=108617"],
   noFBBouchard: ["Nos Origines, Fran\u00e7ois-Bernard Bouchard", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=41197"],
@@ -335,4 +337,6 @@ export const ANECDOTES = [
   ["n124438", "doc", "Douze enfants, dont deux paires de jumelles et huit morts avant 3 ans. Seulement quatre ont atteint l'\u00e2ge de se marier.", S.noJMassicotte],
   ["n826722", "doc", "Vingt et un enfants chez son p\u00e8re Jean-Baptiste : sept avec Marie H\u00e9bert, puis quatorze avec sa m\u00e8re Fran\u00e7oise Marcotte, \u00e9pous\u00e9e en 1745. Le dernier est n\u00e9 l'ann\u00e9e de la mort du p\u00e8re.", S.noMathieu],
   ["n622668", "doc", "Neuf enfants chez ses parents, mais six sont morts avant 12 ans : seuls lui, son fr\u00e8re Jean-Charles et sa s\u0153ur Th\u00e9r\u00e8se se sont mari\u00e9s.", S.noDolbec],
+  ["n740323", "doc", "Son p\u00e8re Jean-Baptiste Martel s'est mari\u00e9 trois fois et a eu onze enfants : cinq avec sa m\u00e8re Madeleine B\u00e9dard, trois avec Marie-Josephte Allard, trois avec Marie-Adrienne-Louise Cliche.", S.noMartel],
+  ["n955963", "doc", "Treize enfants chez ses parents, et il est l'a\u00een\u00e9. Neuf de ses fr\u00e8res et s\u0153urs sont morts avant 10 ans, dont six avant deux ans.", S.noJNBeaupre],
 ];
