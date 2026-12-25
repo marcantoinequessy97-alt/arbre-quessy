@@ -66,6 +66,8 @@ const S = {
   noCasimir: ["Nos Origines, Casimir Perron", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=763912"],
   noArsenault: ["Nos Origines, Louis Arsenault", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=856151"],
   noAugGirard: ["Nos Origines, Augustin Girard", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=5767"],
+  noJMasse: ["Nos Origines, Jacques Mass\u00e9", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=21794"],
+  noBeaupre: ["Nos Origines, No\u00ebl-Jean Beaupr\u00e9", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=955963"],
   noJeanTrem: ["Nos Origines, Jean Tremblay", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=39678"],
   noLaurentLav: ["Nos Origines, Laurent Lavoie", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=108617"],
   noFBBouchard: ["Nos Origines, Fran\u00e7ois-Bernard Bouchard", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=41197"],
@@ -321,4 +323,6 @@ export const ANECDOTES = [
   ["cbouchard", "doc", "Treize enfants chez ses parents, dont deux morts jeunes : Fran\u00e7ois-Xavier \u00e0 quelques mois, Vital \u00e0 14 ans. Son fr\u00e8re Anselme a v\u00e9cu jusqu'\u00e0 97 ans.", S.noFBBouchard],
   ["n856151", "doc", "Vingt enfants en trente-huit ans, de deux mariages. Dix sont morts en bas \u00e2ge. Six gar\u00e7ons ont re\u00e7u le pr\u00e9nom Louis ou Jean-Baptiste avant qu'un seul de chaque ne survive.", S.noArsenault],
   ["n5767", "doc", "Treize enfants, sept avec Marie-Procule Lavoie et six avec Genevi\u00e8ve Guay, qu'il \u00e9pouse en 1771. Juste Girard, l'anc\u00eatre, est n\u00e9e du deuxi\u00e8me mariage.", S.noAugGirard],
+  ["jbmasse", "doc", "Son p\u00e8re Jacques meurt en novembre 1687, trois mois apr\u00e8s sa naissance. Sa m\u00e8re se remarie en 1691 avec S\u00e9bastien Provencher, qui avait d\u00e9j\u00e0 \u00e9pous\u00e9 sa fille Marie-Anne : trois demi-s\u0153urs Provencher s'ajoutent \u00e0 la famille.", S.noJMasse],
+  ["n1128268", "doc", "Quinze enfants chez ses parents, entre 1774 et 1794. Deux gar\u00e7ons ont port\u00e9 le nom Jean-No\u00ebl : le premier est mort \u00e0 un an, le second est n\u00e9 dix-sept ans plus tard.", S.noBeaupre],
 ];
