@@ -64,6 +64,9 @@ const S = {
   noPilote: ["Nos Origines, Louis Pilote", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=960422"],
   noRochefort: ["Nos Origines, Augustin Rochefort", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=891760"],
   noCasimir: ["Nos Origines, Casimir Perron", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=763912"],
+  noJeanTrem: ["Nos Origines, Jean Tremblay", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=39678"],
+  noLaurentLav: ["Nos Origines, Laurent Lavoie", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=108617"],
+  noFBBouchard: ["Nos Origines, Fran\u00e7ois-Bernard Bouchard", "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=41197"],
   perche: ["Perche-Québec, Paul Bertrand", "https://www.perche-quebec.com/perche/documents/perche-canada-bertrand-paul.pdf"],
   paul: ["Site des St-Arnaud, Paul Bertrand", "https://genealogy.happyones.com/st-arnaud/paul-bertrand.html"],
   ferme: ["Site des St-Arnaud, la ferme ancestrale", "https://genealogy.happyones.com/st-arnaud/ancestral-farm.htm"],
@@ -311,4 +314,7 @@ export const ANECDOTES = [
   ["n1315782", "doc", "Un Américain dans l'arbre! Menuisier né à Nine Partners, dans l'État de New York, il se marie à Québec en 1777, en pleine guerre d'Indépendance.", S.palmer],
   ["n1315782", "doc", "Son premier mariage est protestant. Trois ans plus tard, il se fait baptiser catholique, et le couple se marie une deuxième fois huit jours après.", S.palmer],
   ["alphonseb", "deduit", "Isaïe Beaumier, mort dans l'incendie du vapeur Montréal en 1857, était le cousin germain de son père, Louis.", S.noAlphonse],
+  ["n891761", "doc", "Son p\u00e8re Jean meurt en 1800, \u00e0 41 ans. Sa m\u00e8re Ursule se remarie trois ans plus tard avec Benoni Tremblay et donne deux autres fils, Jean-Baptiste et Paul : les demi-fr\u00e8res de Modeste.", S.noJeanTrem],
+  ["n1706798", "doc", "Son p\u00e8re Laurent s'est mari\u00e9 trois fois. Veuf, il \u00e9pouse Suzanne Chaperon en 1823, puis Marie-Anne Imbeault en 1832, \u00e0 71 ans. Il est mort \u00e0 82 ans.", S.noLaurentLav],
+  ["cbouchard", "doc", "Treize enfants chez ses parents, dont deux morts jeunes : Fran\u00e7ois-Xavier \u00e0 quelques mois, Vital \u00e0 14 ans. Son fr\u00e8re Anselme a v\u00e9cu jusqu'\u00e0 97 ans.", S.noFBBouchard],
 ];
