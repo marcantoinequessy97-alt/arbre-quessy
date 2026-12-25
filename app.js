@@ -2,7 +2,8 @@ import { P, RACINE, FAMILLES, LIGNEES, ROGER } from "./donnees.js";
 import { PROCHES } from "./proches.js";
 import { ANECDOTES, DEGRES } from "./anecdotes.js";
 import { PORTRAITS, IMAGES } from "./photos.js";
-import { voyage, carteFamille, quiz } from "./interactif.js";
+import { voyage, carteFamille } from "./interactif.js";
+import { quiz } from "./quiz.js";
 import { ongletAdn, signatureDe } from "./adn.js";
 
 const $ = (s) => document.querySelector(s);
@@ -154,7 +155,7 @@ const TUILES = [
   ["#arbre", "narcisse", "L'arbre", "Voir ma famille", 0],
   ["#carte", "acadie", "La carte", "Suivre leur trajet", 1],
   ["#voyage", "canot", "Le voyage", "13 générations en images", 2],
-  ["#quiz", "habitant", "Le quiz", "Tester mes connaissances", 3],
+  ["#quiz", "habitant", "Le quiz", "Jouer seul ou à deux", 3],
 ];
 const DIAPOS = ["habitant", "kinsale", "canot", "eboulements3", "chutes", "glaces"];
 function vueAccueil() {

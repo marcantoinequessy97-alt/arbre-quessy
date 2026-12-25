@@ -1,9 +1,9 @@
-// Le voyage, la carte et le quiz. app.js fournit les fiches et les petites fonctions communes (« o »).
+// Le voyage et la carte. app.js fournit les fiches et les petites fonctions communes (« o »).
 import { LOIN, PRES } from "./carte.js";
 
-const calme = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-const melanger = (l) => l.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
-const unDe = (l) => l[Math.floor(Math.random() * l.length)];
+export const calme = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+export const melanger = (l) => l.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+export const unDe = (l) => l[Math.floor(Math.random() * l.length)];
 
 export function confettis() {
   if (calme()) return;
@@ -184,81 +184,4 @@ export function carteFamille(o) {
   panneau.addEventListener("click", (e) => { const n = e.target.closest("[data-etape]")?.dataset.etape; if (n === undefined) return; marques.forEach((m) => m.classList.remove("choisi")); +n < 0 ? accueil() : suivre(+n); });
   v = cadrer(-45, 50, 1500); poser(); accueil();
   return () => cancelAnimationFrame(anime);
-}
-
-// ---------- Le quiz ----------
-const LONGUEUR = 7;
-let partie = null;
-export function quiz(o) {
-  const { P, ANECDOTES, IMAGES, connus, esc, sansAccent } = o;
-  const femme = (id) => o.genre(id, true, false, null);
-  const propose = (bon, autres) => melanger([bon, ...melanger([...new Set(autres)].filter((x) => x !== bon)).slice(0, 3)]);
-  const annee = (id) => +(P[id].y?.[0] || P[id].b?.match(/\d{4}/)?.[0] || 0);
-  const lieuNaissance = (id) => LIEUX.find(([n, , , mots = [n]]) => { const l = P[id].b?.split(", ").slice(1).join(", "); return l && mots.some((m) => l.startsWith(m)); })?.[0];
-  const sur = connus.filter((id) => !P[id].cert);
-  const GENRES = {
-    // Une histoire où la personne n'est pas nommée
-    qui() {
-      const [id, , texte, source] = unDe(ANECDOTES.filter(([id, d, t]) => d === "doc" && P[id] && !nomCite(id, t)));
-      const autres = sansNomDouble(id, ANECDOTES.map((a) => a[0]).filter((x) => P[x] && femme(x) === femme(id)));
-      return { titre: "De qui parle cette histoire?", texte, choix: propose(id, autres), bon: id, dit: (x) => o.nomCourt(x), suite: id, source };
-    },
-    ou() {
-      const id = unDe(sur.filter((x) => lieuNaissance(x) && ANECDOTES.some((a) => a[0] === x)));
-      const bon = lieuNaissance(id);
-      return { titre: `Où est ${o.genre(id, "née", "né", "né")} ${o.nomCourt(id)}?`, texte: o.annees(id), choix: propose(bon, LIEUX.slice(0, 30).map((l) => l[0])), bon, dit: (x) => x, suite: id, mot: `C'est écrit dans sa fiche : ${P[id].b}.` };
-    },
-    image() {
-      const photos = IMAGES.filter((i) => i.devine), i = unDe(photos);
-      return { titre: "Quel est cet endroit?", image: i, choix: propose(i.devine, photos.map((x) => x.devine)), bon: i.devine, dit: (x) => x, mot: i.legende };
-    },
-    premier() {
-      const l = melanger(sur.filter((id) => annee(id) && ANECDOTES.some((a) => a[0] === id)));
-      const choix = [];
-      for (const id of l) if (choix.length < 3 && choix.every((x) => Math.abs(annee(x) - annee(id)) > 14 && o.nomCourt(x) !== o.nomCourt(id))) choix.push(id);
-      const bon = choix.reduce((a, b) => (annee(a) < annee(b) ? a : b));
-      return { titre: "Qui est né en premier?", choix, bon, dit: (x) => o.nomCourt(x), suite: bon, mot: choix.sort((a, b) => annee(a) - annee(b)).map((x) => `${o.nomCourt(x)}, ${annee(x)}`).join(" ; ") + "." };
-    },
-    lien() {
-      const proches = connus.filter((id) => id !== o.RACINE && / de Marc-Antoine$/.test(o.parente(id)));
-      const id = unDe(proches), bon = o.parente(id);
-      return { titre: `Qui est ${o.nomCourt(id)}?`, choix: propose(bon, proches.map(o.parente)), bon, dit: (x) => x, suite: id, mot: "" };
-    },
-  };
-  function nomCite(id, t) { const mots = sansAccent(t).split(/[^a-z]+/); return sansAccent(o.nom(id)).split(/[^a-z]+/).some((m) => m.length > 3 && mots.includes(m)); }
-  function sansNomDouble(id, l) { const vus = new Set([o.nomCourt(id)]); return melanger([...new Set(l)]).filter((x) => !vus.has(o.nomCourt(x)) && vus.add(o.nomCourt(x))); }
-  function nouvelle() {
-    const sortes = melanger(["qui", "qui", "image", "image", "ou", "premier", "lien"]), vues = new Set(), questions = [];
-    for (const s of sortes) { let q, n = 0; do q = GENRES[s](); while (vues.has(q.bon) && n++ < 20); vues.add(q.bon); questions.push(q); }
-    partie = { questions, n: 0, points: 0, choisi: null };
-  }
-  function dessiner() {
-    const { questions, n, points, choisi } = partie;
-    if (n >= questions.length) return bilan();
-    const q = questions[n], fini = choisi !== null;
-    o.main.innerHTML = `<section class="quiz"><h1 class="cache">Le quiz de la famille</h1>
-      <div class="avancement"><span>Question ${n + 1} de ${LONGUEUR}</span><span>${points} ${points > 1 ? "points" : "point"}</span></div><div class="barre"><i style="width:${((n + (fini ? 1 : 0)) / LONGUEUR) * 100}%"></i></div>
-      ${q.image ? `<img class="photo" src="${esc(q.image.src)}" alt="Photo à deviner">` : ""}<h2>${esc(q.titre)}</h2>${q.texte ? `<p class="indice">${esc(q.texte)}</p>` : ""}
-      <div class="choix">${q.choix.map((c, i) => `<button data-choix="${i}" class="${fini ? (c === q.bon ? "bon" : c === choisi ? "mauvais" : "eteint") : ""}" ${fini ? "disabled" : ""}>${esc(q.dit(c))}</button>`).join("")}</div>
-      <div aria-live="polite">${fini ? `<div class="verdict"><b>${choisi === q.bon ? unDe(["Bravo!", "Exact!", "Bien vu!"]) : `Bonne réponse : ${esc(q.dit(q.bon))}`}</b>${q.mot ? `<p>${esc(q.mot)}</p>` : ""}${q.suite ? `<a class="de" href="#p-${q.suite}">${o.medaillon(q.suite)}<span><b>${esc(o.nomCourt(q.suite))}</b>${esc(o.parente(q.suite))}</span></a>` : ""}<button class="gros" data-suivante>${n + 1 < LONGUEUR ? "Question suivante" : "Voir mon résultat"}</button></div>` : ""}</div></section>`;
-    if (fini) o.main.querySelector(".verdict").scrollIntoView({ block: "nearest", behavior: calme() ? "instant" : "smooth" });
-  }
-  function bilan() {
-    const p = partie.points;
-    let record = 0;
-    try { record = +localStorage.getItem("record-quiz") || 0; localStorage.setItem("record-quiz", Math.max(record, p)); } catch { /* stockage refusé */ }
-    o.main.innerHTML = `<section class="quiz bilan"><h1>${p} sur ${LONGUEUR}</h1><p>${p === LONGUEUR ? "Parfait! Vous connaissez la famille sur le bout des doigts." : p > 3 ? "Beau résultat! La famille n'a presque plus de secrets pour vous." : "Un bon début. Lisez quelques histoires et réessayez!"}</p>${record ? `<p class="pale">Votre record : ${Math.max(record, p)}</p>` : ""}<button class="gros" data-rejouer>Rejouer</button><a class="bouton" href="#histoires">Lire des histoires</a></section>`;
-    if (p > 3) confettis();
-    partie = null;
-  }
-  o.main.onclick = (e) => {
-    const b = e.target.closest("button");
-    if (!b) return;
-    if (b.dataset.choix !== undefined) { const q = partie.questions[partie.n]; partie.choisi = q.choix[b.dataset.choix]; if (partie.choisi === q.bon) partie.points++; dessiner(); }
-    else if ("suivante" in b.dataset) { partie.n++; partie.choisi = null; dessiner(); scrollTo(0, 0); }
-    else if ("rejouer" in b.dataset) { nouvelle(); dessiner(); scrollTo(0, 0); }
-  };
-  if (!partie) nouvelle();
-  dessiner();
-  return () => { o.main.onclick = null; };
 }
