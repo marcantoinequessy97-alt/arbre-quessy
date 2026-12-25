@@ -4,6 +4,7 @@ import { ANECDOTES, DEGRES } from "./anecdotes.js";
 import { PORTRAITS, IMAGES } from "./photos.js";
 import { voyage, carteFamille } from "./interactif.js";
 import { quiz } from "./quiz.js";
+import { celebrites } from "./celebrites.js";
 import { ongletAdn, signatureDe } from "./adn.js";
 
 const $ = (s) => document.querySelector(s);
@@ -156,6 +157,7 @@ const TUILES = [
   ["#carte", "acadie", "La carte", "Suivre leur trajet", 1],
   ["#voyage", "canot", "Le voyage", "13 générations en images", 2],
   ["#quiz", "habitant", "Le quiz", "Jouer seul ou à deux", 3],
+  ["#celebrites", "quebec", "Les célébrités", "Vos cousins connus", 1],
 ];
 const DIAPOS = ["habitant", "kinsale", "canot", "eboulements3", "chutes", "glaces"];
 function vueAccueil() {
@@ -534,7 +536,7 @@ addEventListener("pageshow", (e) => { if (e.persisted) verifierVersion(); });
 addEventListener("hashchange", () => verifierVersion());
 
 // ---------- Navigation ----------
-// Adresses : #accueil, #arbre, #p-roger (fiche), #f-roger (famille), #chercher, #histoires, #roger, #voyage, #carte, #quiz, #adn, #complet. Les anciennes marchent encore.
+// Adresses : #accueil, #arbre, #p-roger (fiche), #f-roger (famille), #chercher, #histoires, #roger, #voyage, #carte, #quiz, #adn, #celebrites, #complet. Les anciennes marchent encore.
 const ANCIENNES = { personnes: "chercher", lignees: "chercher", anecdotes: "histoires" };
 let premiere = true, quitter = null;
 const outils = { P, RACINE, ANECDOTES, IMAGES, main, connus, esc, sansAccent, nom, nomCourt, genre, parente, annees, medaillon, image, imageDe, ligne, enfant };
@@ -550,6 +552,7 @@ function router() {
   else if (page === "voyage") { quitter = voyage(outils); titre = "Le voyage des Quessy"; onglet = "histoires"; }
   else if (page === "carte") { quitter = carteFamille(outils); titre = "La carte de la famille"; }
   else if (page === "quiz") { quitter = quiz(outils); titre = "Le quiz de la famille"; onglet = "accueil"; }
+  else if (page === "celebrites") { celebrites(outils, id); titre = "Célébrités"; }
   else if (page === "adn") { ongletAdn(outils, id); titre = "Ce que dit l'ADN"; }
   else if (!page || page === "accueil") { vueAccueil(); onglet = "accueil"; }
   else if (page === "complet") { quitter = vueComplet(); titre = "Tout l'arbre"; onglet = "arbre"; }
